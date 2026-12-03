@@ -1,0 +1,53 @@
+# Istikan
+
+Yasin's mobile web app for learning spoken Iraqi Arabic (Baghdadi), named after the small Iraqi tea glass. For his own learning first (goal: A2, alongside real conversation), possibly public later. Claude builds and maintains it; Yasin uses it and asks for changes.
+
+Live: https://istikan.y3uraba.workers.dev. Repo: 3uraba/istikan (private). What was done last and what's next: `docs/HANDOFF.md`. Content format, research and sources: `docs/proposal.md`. Test script for Yasin: `docs/morning-survey.md`.
+
+Run `git pull` before reading or changing anything.
+
+## How it fits together
+
+- Astro static site (`src/`), no React, served as a Cloudflare Worker with static assets only (`wrangler.jsonc`: `build.command` is `npm run build`, output `dist/`). No backend, no accounts.
+- Pages: `/` (units and lessons), `/lesson/<id>/`, `/review/` (daily spaced review), `/phrasebook/`, `/settings/`, `/check/` (printable list of phrases marked for a native speaker), `404`.
+- `src/scripts/runner.ts` runs lessons and reviews. `src/lib/match.ts` marks answers (Arabizi normaliser: 3/ع, 7/ح, 5/kh, 8/gh, 9/ص, 6/ط, 2/ء, ee/i, oo/u, doubled letters; Arabic compared without harakat or tatweel, with alef, ta marbuta and alef maqsura forms treated as the same; near-misses shown as "nearly right"). `src/lib/srs.ts` is Leitner spaced review (1, 2, 4, 8, 16, 32 days; wrong goes back to box 1; redoing a lesson doesn't move phrases). `src/lib/store.ts` keeps progress in localStorage on the device; Settings can save and load a backup file. `src/lib/types.ts` defines phrases, steps, lessons and units.
+- Offline: hand-written service worker `src/pages/sw.js.ts`. Change its cache version when cached files change.
+- `vault/` is an Obsidian vault generated from content and code on every build (`scripts/build-vault.mjs`). Don't edit generated notes; `vault/Mine/` is Yasin's and never overwritten.
+- `scripts/copy-audio.mjs` copies recordings from `content/iraqi-baghdadi/audio/` into the site at build time.
+
+## Content
+
+- Everything learned is JSON in `content/iraqi-baghdadi/`: `dialect.json` (name, units, Arabizi table), `units/NN-name/unit.json` (title, summary, lesson order), `phrases.json` (the unit's phrase bank), `lessons/NN-name.json` (steps that refer to phrase ids). Adding lessons means editing content, not code.
+- Phrase fields: `id, ar, arabizi, arabiziAlt[], en, literal, addressee (m|f|pl|null), speaker (m|f|null), register (informal|neutral|formal), forms, use, avoid, dialectNote, check, checkNote, audio, tags[]`. Full description in `docs/proposal.md`.
+- Step types: `teach`, `choose`, `match`, `build`, `type`, `listen` (hidden until the phrase has audio), `pattern`, `dialogue`.
+- Rules:
+  - Baghdadi (Muslim Baghdadi) Iraqi, not MSA and not Gulf/Saudi. Say in `dialectNote` where Iraqi differs.
+  - Arabic always with harakat. Every phrase has Arabizi, English, and when to use it and when not to.
+  - Anything Claude is less than sure of gets `"check": true` and a `checkNote` saying what's in doubt. Never present a guess as correct Iraqi. Research new phrases and add sources to `docs/proposal.md`.
+  - No text-to-speech. Audio is real recordings only: put the file in `content/iraqi-baghdadi/audio/` and set `"audio": "file.m4a"`.
+  - Lessons 5 to 8 minutes with 4 to 7 new phrases. Teach, then recognise (choose, match), then produce (build, type); end each lesson with production. Never test a phrase before it's taught. A short dialogue per lesson; a `pattern` step once three examples of a rule have been seen.
+
+## Look
+
+- Same cosy notebook style as Yasin's CS revision site: cream paper, warm ink, one terracotta accent used sparingly, Fraunces (display), DM Sans (body), JetBrains Mono (labels), Noto Naskh Arabic for Arabic, always right-to-left and larger than the Latin text.
+- All design values live in `src/styles/tokens.css`; `scripts/check-style.mjs` fails the build if raw colours, sizes, fonts, durations, easings, shadows or gradients appear elsewhere, or if anything but transform and opacity animates.
+- Rows with hairlines, no shadows, no gradients, no emoji, no exclamation marks, sentence case. Taps at least 44px, inputs at least 16px. Decorative motion off under reduced motion.
+- Don't change the visual identity without showing Yasin a preview first.
+
+## Checks
+
+- `npm test` (Vitest: marking, scheduling, no two phrases that look the same to the marker) and `npm run build` (runs `check-style`, `check-content`, the vault, audio copy, Astro). Both must pass before pushing.
+- `check-content` rejects unknown phrase ids, missing fields, Arabic fields without Arabic letters, a phrase tested before it's taught, build steps whose Arabic and Arabizi words don't line up, and lessons estimated over 10 minutes.
+- Open changed screens at 390 x 844, 320 wide and desktop and look at them before saying a change is done. Say what wasn't verified.
+
+## Not yet (ask Yasin first)
+
+Accounts, a server or database, AI marking or chat (token cost), payments, a second dialect (Saudi later, same format), text-to-speech.
+
+## Working with Yasin
+
+Blunt and short. Push back before doing something if a better long-term option exists: the problem, the better option, the cost of each. Ask a few specific questions when a request is unclear. Never put passwords or keys in the repo or chat.
+
+## Status
+
+v1 is live: Unit 1, Greetings (34 phrases, 6 lessons and a review), phrasebook, daily review, settings, offline, `/check/` list. 6 phrases are marked for a native speaker; no recordings yet. Next steps are in `docs/HANDOFF.md`.
