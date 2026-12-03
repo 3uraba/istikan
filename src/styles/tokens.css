@@ -57,6 +57,10 @@
   --hair: 1px;
   --focus: 2px;
   --bar: 0.375rem;
+  --dot: 0.7rem;
+  --box: 1.25rem;
+  --mark: 4rem;
+  --focus-gap: 3px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);

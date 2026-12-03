@@ -1,0 +1,10 @@
+---
+import type { Phrase } from '../lib/types';
+interface Props { p: Phrase; big?: boolean }
+const { p, big = false } = Astro.props;
+---
+<div class:list={['ph', { 'ph--big': big }]}>
+  <span class="ar" lang="ar" dir="rtl">{p.ar}</span>
+  <span class="az az--tuck">{p.arabizi}</span>
+  <span class="en">{p.en}</span>
+</div>

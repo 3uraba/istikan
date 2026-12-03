@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { units, lessonUrl, variety } from '../lib/content';
+---
+<Base tab="learn">
+  <div class="stack-l">
+    <section class="stack">
+      <h1 class="h-xl">Spoken Iraqi, <em>one glass at a time</em></h1>
+      <p class="muted small">{variety}. Short lessons in Arabic script, Arabizi and English.</p>
+      <div class="panel stack" data-today hidden>
+        <p class="spec">Today</p>
+        <p data-today-text></p>
+        <a class="btn btn--accent btn--wide" data-today-btn href="/">Start</a>
+      </div>
+    </section>
+    {units.map((u) => (
+      <section class="stack">
+        <div>
+          <p class="spec">Unit {u.order}</p>
+          <h2 class="h-l">{u.title}</h2>
+          <p class="muted small">{u.summary}</p>
+        </div>
+        <ol class="rows">
+          {u.lessonData.map((l, i) => (
+            <li>
+              <a class="row" href={lessonUrl(l.id)} data-lesson={l.id}>
+                <span>
+                  <span class="row__title">{i + 1}. {l.title}</span><br />
+                  <span class="row__meta">{l.minutes} min · {l.teaches.length ? `${l.teaches.length} phrases` : 'mixed practice'}</span>
+                </span>
+                <span class="dot" aria-hidden="true"></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <p class="xs muted">Phrases marked <span class="label label--check">check</span> still need a native speaker to confirm them. <a href="/check/">See the list</a>.</p>
+  </div>
+</Base>
+<script>
+  import { load } from '../lib/store';
+  import { dueIds } from '../lib/srs';
+  const s = load();
+  const rows = [...document.querySelectorAll<HTMLAnchorElement>('[data-lesson]')];
+  let next: HTMLAnchorElement | undefined;
+  for (const r of rows) {
+    const done = s.lessons[r.dataset.lesson!];
+    if (done) { r.querySelector('.dot')!.classList.add('dot--done'); r.querySelector('.row__meta')!.append(' · done'); }
+    else next ??= r;
+  }
+  const due = dueIds(s.cards).length;
+  const box = document.querySelector<HTMLElement>('[data-today]')!;
+  const text = box.querySelector('[data-today-text]')!;
+  const btn = box.querySelector<HTMLAnchorElement>('[data-today-btn]')!;
+  if (due > 0) { text.textContent = `${due} phrase${due === 1 ? '' : 's'} due for review.`; btn.textContent = 'Review now'; btn.href = '/review/'; }
+  else if (next) { text.textContent = `Next: ${next.querySelector('.row__title')!.textContent}`; btn.textContent = Object.keys(s.lessons).length ? 'Continue' : 'Start the first lesson'; btn.href = next.href; }
+  else { text.textContent = 'Nothing due. Every lesson is done; come back tomorrow for review.'; btn.textContent = 'Open the phrasebook'; btn.href = '/phrasebook/'; }
+  box.hidden = false;
+</script>

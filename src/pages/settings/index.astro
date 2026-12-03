@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { arabiziTable } from '../../lib/content';
+---
+<Base title="Settings" tab="settings">
+  <div class="stack-l">
+    <h1 class="h-xl">Settings</h1>
+    <section class="stack">
+      <h2 class="h-l">Show first</h2>
+      <div class="rows" role="radiogroup" aria-label="Show first">
+        <label class="choice"><input type="radio" name="show" value="both" /> <span>Arabic and Arabizi together<br /><span class="xs muted">Arabic large, Arabizi under it, English last.</span></span></label>
+        <label class="choice"><input type="radio" name="show" value="arabizi" /> <span>Arabizi first<br /><span class="xs muted">Arabizi large, Arabic smaller.</span></span></label>
+        <label class="choice"><input type="radio" name="show" value="ar" /> <span>Arabic script only<br /><span class="xs muted">Arabizi hidden until you tap Show Arabizi.</span></span></label>
+      </div>
+      <label class="choice"><input type="checkbox" name="fade" /> <span>Fade out Arabizi as you learn<br /><span class="xs muted">Hides Arabizi for a phrase once you've got it right three times in review.</span></span></label>
+    </section>
+    <section class="stack">
+      <h2 class="h-l">Arabizi letters</h2>
+      <div class="rows">
+        {arabiziTable.map((r) => (
+          <div class="row"><span><span class="row__title">{r.arabizi}</span> <span class="small muted">{r.note}</span></span><span class="ar" lang="ar" dir="rtl">{r.letter}</span></div>
+        ))}
+      </div>
+    </section>
+    <section class="stack">
+      <h2 class="h-l">Your progress</h2>
+      <p class="small muted">Progress is saved on this device only. Save a backup file to keep it safe or move it to another phone.</p>
+      <div class="stack">
+        <button class="btn btn--quiet btn--wide" type="button" data-export>Save a backup file</button>
+        <label class="btn btn--quiet btn--wide">Load a backup file<input type="file" accept="application/json" data-import hidden /></label>
+        <button class="btn btn--quiet btn--wide" type="button" data-reset>Reset all progress</button>
+      </div>
+      <p class="small" role="status" data-msg></p>
+    </section>
+    <section class="stack">
+      <h2 class="h-l">About the content</h2>
+      <p class="small">Iraqi Arabic as spoken in Baghdad. Phrases marked <span class="label label--check">check</span> have not yet been confirmed by a native speaker. <a href="/check/">See the list to send to one</a>.</p>
+    </section>
+  </div>
+</Base>
+<script>
+  import { load, update, save, reset, applySettings, type Show } from '../../lib/store';
+  const s = load();
+  const radios = [...document.querySelectorAll<HTMLInputElement>('input[name=show]')];
+  const fade = document.querySelector<HTMLInputElement>('input[name=fade]')!;
+  const msg = document.querySelector('[data-msg]')!;
+  radios.forEach((r) => { r.checked = r.value === s.settings.show; r.addEventListener('change', () => applySettings(update((x) => { x.settings.show = r.value as Show; }))); });
+  fade.checked = s.settings.fade;
+  fade.addEventListener('change', () => update((x) => { x.settings.fade = fade.checked; }));
+  document.querySelector('[data-export]')!.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `istikan-backup-${new Date().toLocaleDateString('en-CA')}.json` });
+    a.click(); URL.revokeObjectURL(a.href);
+    msg.textContent = 'Backup saved.';
+  });
+  document.querySelector<HTMLInputElement>('[data-import]')!.addEventListener('change', async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (data?.v !== 1 || typeof data.cards !== 'object') throw new Error('shape');
+      save(data); msg.textContent = 'Backup loaded.'; applySettings();
+    } catch { msg.textContent = 'That file is not an Istikan backup.'; }
+  });
+  document.querySelector('[data-reset]')!.addEventListener('click', () => {
+    if (confirm('Reset all progress on this device? This cannot be undone.')) { reset(); msg.textContent = 'Progress reset.'; }
+  });
+</script>

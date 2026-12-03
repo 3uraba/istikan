@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Phrase from '../../components/Phrase.astro';
+import { units } from '../../lib/content';
+const ADDR: Record<string, string> = { m: 'to a man', f: 'to a woman', pl: 'to a group' };
+const SPK: Record<string, string> = { m: 'said by a man', f: 'said by a woman' };
+const FORM: Record<string, string> = { m: 'To a man', f: 'Woman', pl: 'To a group' };
+---
+<Base title="Phrasebook" tab="phrases">
+  <div class="stack">
+    <h1 class="h-xl">Phrasebook</h1>
+    <p class="muted small" data-count>Every phrase from the lessons you have done.</p>
+    <input class="search" type="search" placeholder="Search in English, Arabizi or Arabic" aria-label="Search phrases" data-search />
+    <label class="choice small"><input type="checkbox" data-all /> Show phrases from lessons not done yet</label>
+    {units.map((u) => (
+      <section class="stack" data-unit>
+        <h2 class="spec">Unit {u.order}: {u.title}</h2>
+        <div class="rows">
+          {u.phrases.map((p) => (
+            <details class="entry" data-id={p.id} data-text={`${p.en} ${p.arabizi} ${p.arabiziAlt.join(' ')} ${p.ar} ${p.tags.join(' ')}`.toLowerCase()}>
+              <summary><Phrase p={p} /></summary>
+              <dl>
+                {p.literal && <><dt>literally</dt><dd>{p.literal}</dd></>}
+                {(p.addressee || p.speaker || p.register !== 'neutral') && <><dt>who</dt><dd>{[p.addressee && ADDR[p.addressee], p.speaker && SPK[p.speaker], p.register !== 'neutral' && p.register].filter(Boolean).join(', ')}</dd></>}
+                {Object.entries(p.forms).map(([k, f]) => <><dt>{p.speaker && k === 'f' ? 'said by a woman' : FORM[k].toLowerCase()}</dt><dd><span class="ar" lang="ar" dir="rtl">{f!.ar}</span> {f!.arabizi}</dd></>)}
+                {p.use && <><dt>when</dt><dd>{p.use}</dd></>}
+                {p.avoid && <><dt>avoid</dt><dd>{p.avoid}</dd></>}
+                {p.dialectNote && <><dt>dialect</dt><dd>{p.dialectNote}</dd></>}
+                {p.check && <><dt>status</dt><dd><span class="label label--check">check with a native speaker</span> {p.checkNote}</dd></>}
+              </dl>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="muted small" data-empty hidden>No phrases match.</p>
+  </div>
+</Base>
+<script>
+  import { load } from '../../lib/store';
+  const s = load();
+  const entries = [...document.querySelectorAll<HTMLElement>('[data-id]')];
+  const search = document.querySelector<HTMLInputElement>('[data-search]')!;
+  const all = document.querySelector<HTMLInputElement>('[data-all]')!;
+  const count = document.querySelector('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const learned = (id: string) => !!s.cards[id];
+  const nLearned = entries.filter((e) => learned(e.dataset.id!)).length;
+  if (!nLearned) all.checked = true;
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const e of entries) {
+      const ok = (all.checked || learned(e.dataset.id!)) && (!q || e.dataset.text!.includes(q));
+      e.hidden = !ok; if (ok) shown++;
+    }
+    document.querySelectorAll<HTMLElement>('[data-unit]').forEach((u) => (u.hidden = !u.querySelector('[data-id]:not([hidden])')));
+    empty.hidden = shown > 0;
+    count.textContent = nLearned ? `${nLearned} phrase${nLearned === 1 ? '' : 's'} learned so far. Tap one for when to use it.` : 'No lessons done yet, so this shows every phrase. Tap one for when to use it.';
+  };
+  search.addEventListener('input', apply);
+  all.addEventListener('change', apply);
+  apply();
+</script>

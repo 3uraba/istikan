@@ -1,0 +1,52 @@
+---
+import '../styles/app.css';
+interface Props { title?: string; tab?: 'learn' | 'review' | 'phrases' | 'settings'; bare?: boolean }
+const { title, tab, bare = false } = Astro.props;
+const tabs = [
+  { id: 'learn', href: '/', label: 'Learn' },
+  { id: 'review', href: '/review/', label: 'Review' },
+  { id: 'phrases', href: '/phrasebook/', label: 'Phrases' },
+  { id: 'settings', href: '/settings/', label: 'Settings' },
+];
+---
+<!doctype html>
+<html lang="en" data-show="both">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title ? `${title} · Istikan` : 'Istikan · spoken Iraqi Arabic'}</title>
+    <meta name="description" content="Short lessons in spoken Iraqi (Baghdadi) Arabic, in Arabic script, Arabizi and English." />
+    <meta name="theme-color" content="#f6efe1" /><!-- check-style-ignore: browser chrome needs a literal colour -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Istikan" />
+    <script is:inline>
+      try { const s = JSON.parse(localStorage.getItem('istikan:v1') || 'null'); if (s && s.settings) document.documentElement.dataset.show = s.settings.show; } catch {}
+      if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+    </script>
+  </head>
+  <body>
+    {bare ? <slot /> : (
+      <>
+        <header class="wrap top">
+          <a class="logo" href="/">Isti<em>kan</em></a>
+          <span class="spec" data-streak></span>
+        </header>
+        <main class="wrap"><slot /></main>
+        <nav class="tabs" aria-label="Main">
+          <ul>
+            {tabs.map((t) => <li><a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>{t.label}</a></li>)}
+          </ul>
+        </nav>
+      </>
+    )}
+  </body>
+</html>
+<script>
+  import { load } from '../lib/store';
+  const el = document.querySelector('[data-streak]');
+  const s = load();
+  if (el && s.streak.days > 0) el.textContent = `${s.streak.days} day${s.streak.days === 1 ? '' : 's'} in a row`;
+</script>

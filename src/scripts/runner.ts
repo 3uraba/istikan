@@ -1,0 +1,326 @@
+// Runs a lesson or a review session in the browser. Plain DOM, no framework.
+import type { Phrase, Step, Form } from '../lib/types';
+import { checkArabic, checkArabizi, normArabic, type Mark } from '../lib/match';
+import { load, update, markPractised, type State } from '../lib/store';
+import { review, isDue } from '../lib/srs';
+
+type Opts = {
+  steps: Step[];
+  bank: Record<string, Phrase>;
+  mode: 'lesson' | 'review';
+  lessonId?: string;
+  teaches?: string[];
+  nextHref: string;
+  nextLabel: string;
+};
+
+// ---------- tiny DOM helpers ----------
+type Child = Node | string | null | undefined | false;
+function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string | boolean | undefined> = {}, ...kids: Child[]) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === false) continue;
+    if (k === 'class') el.className = String(v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids) if (c) el.append(c);
+  return el;
+}
+const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const words = (s: string) => s.replace(/[؟?،,.!]/g, '').trim().split(/\s+/);
+const audioUrl = (p: Phrase) => (p.audio ? `/audio/${p.audio}` : '');
+
+let state: State = load();
+
+/** A phrase in up to three ways. Respects "show first" and the fade-Arabizi setting. */
+function phraseEl(p: Phrase | Form & { en?: string; id?: string }, opt: { big?: boolean; en?: boolean; only?: 'ar' | 'arabizi' } = {}) {
+  const card = 'id' in p && p.id ? state.cards[p.id] : undefined;
+  const faded = state.settings.fade && !!card && card.box >= 3;
+  const tucked = state.settings.show === 'ar' || faded;
+  const wrap = h('div', { class: `ph${opt.big ? ' ph--big' : ''}` });
+  if (opt.only !== 'arabizi') wrap.append(h('span', { class: 'ar', lang: 'ar', dir: 'rtl' }, p.ar));
+  if (opt.only !== 'ar') {
+    const az = h('span', { class: `az${opt.only === 'arabizi' ? '' : ' az--tuck'}${faded && opt.only !== 'arabizi' ? ' az--faded' : ''}` }, p.arabizi);
+    wrap.append(az);
+    if (tucked && opt.only !== 'arabizi') {
+      const btn = h('button', { class: 'reveal', type: 'button' }, 'Show Arabizi');
+      btn.addEventListener('click', () => { az.classList.remove('az--tuck', 'az--faded'); az.style.display = 'block'; btn.remove(); });
+      wrap.append(btn);
+    }
+  }
+  if (opt.en !== false && 'en' in p && p.en) wrap.append(h('span', { class: 'en' }, p.en));
+  return wrap;
+}
+
+function audioBtn(p: Phrase) {
+  if (!p.audio) return null;
+  const a = new Audio(audioUrl(p));
+  const b = h('button', { class: 'btn btn--quiet', type: 'button' }, 'Play');
+  b.addEventListener('click', () => { a.currentTime = 0; void a.play(); });
+  return b;
+}
+
+const ADDR: Record<string, string> = { m: 'to a man', f: 'to a woman', pl: 'to a group' };
+const SPK: Record<string, string> = { m: 'said by a man', f: 'said by a woman' };
+
+// ---------- runner ----------
+export function run(o: Opts) {
+  const root = document.querySelector<HTMLElement>('[data-runner]')!;
+  const stage = root.querySelector<HTMLElement>('.stage')!;
+  const footer = root.querySelector<HTMLElement>('.footer')!;
+  const bar = root.querySelector<HTMLElement>('.progress span')!;
+
+  const queue: Step[] = o.steps.filter((s) => s.type !== 'listen' || !!o.bank[s.phrase]?.audio);
+  const retried = new Map<Step, number>();
+  const firstTry = new Map<string, boolean>(); // phrase id -> right every time so far
+  let done = 0;
+  let scored = 0;
+  let scoredRight = 0;
+
+  const record = (ids: string[], right: boolean, first: boolean) => {
+    for (const id of ids) {
+      if (!firstTry.has(id)) firstTry.set(id, right);
+      else if (!right) firstTry.set(id, false);
+    }
+    if (first) { scored++; if (right) scoredRight++; }
+    if (o.mode === 'review' && first) {
+      state = update((s) => { for (const id of ids) s.cards[id] = review(s.cards[id], right); });
+    }
+  };
+
+  const setProgress = () => { bar.style.transform = `scaleX(${done / (done + queue.length || 1)})`; };
+
+  function footerContinue(label = 'Continue') {
+    footer.className = 'footer';
+    footer.replaceChildren(h('div', { class: 'wrap' }, (() => { const b = h('button', { class: 'btn btn--wide', type: 'button' }, label); b.addEventListener('click', next); setTimeout(() => b.focus({ preventScroll: true }), 0); return b; })()));
+  }
+
+  function footerCheck(onCheck: () => void, enabled = false) {
+    footer.className = 'footer';
+    const b = h('button', { class: 'btn btn--wide', type: 'button', disabled: !enabled }, 'Check');
+    b.addEventListener('click', onCheck);
+    footer.replaceChildren(h('div', { class: 'wrap' }, b));
+    return b;
+  }
+
+  function verdict(step: Step, mark: Mark['result'], answer: Node | null, why?: string) {
+    const right = mark !== 'wrong';
+    const first = !retried.has(step);
+    if (!right) {
+      const n = retried.get(step) ?? 0;
+      if (n < 2) { retried.set(step, n + 1); queue.push(step); }
+    }
+    footer.className = `footer is-${mark}`;
+    const title = mark === 'right' ? 'Right' : mark === 'near' ? 'Nearly, counted as right' : 'Not quite';
+    const b = h('button', { class: `btn btn--wide${right ? '' : ' btn--accent'}`, type: 'button' }, 'Continue');
+    b.addEventListener('click', next);
+    footer.replaceChildren(h('div', { class: 'wrap' },
+      h('p', { class: 'verdict', role: 'status' }, title),
+      answer || why ? h('div', { class: 'feedback small stack' }, answer, why && h('p', { class: 'muted' }, why)) : null,
+      b));
+    setTimeout(() => b.focus({ preventScroll: true }), 0);
+    return first;
+  }
+
+  const answerLine = (label: string, p: Phrase) => h('div', {}, h('p', { class: 'spec' }, label), phraseEl(p));
+  const whyFor = (step: { why?: string }, p: Phrase) => step.why || p.dialectNote || '';
+
+  // ----- step renderers -----
+  function teach(step: Extract<Step, { type: 'teach' }>) {
+    const p = o.bank[step.phrase];
+    const labels = [
+      p.register !== 'neutral' && h('span', { class: 'label' }, p.register),
+      p.addressee && h('span', { class: 'label' }, ADDR[p.addressee]),
+      p.speaker && h('span', { class: 'label' }, SPK[p.speaker]),
+      p.check && h('span', { class: 'label label--check', title: p.checkNote }, 'check with a native speaker'),
+    ].filter(Boolean) as HTMLElement[];
+    const forms = Object.entries(p.forms).map(([k, f]) => h('p', { class: 'small' }, h('span', { class: 'muted' }, k === 'f' ? (p.speaker ? 'Said by a woman: ' : 'To a woman: ') : k === 'pl' ? 'To a group: ' : 'To a man: '), h('span', { class: 'ar', lang: 'ar', dir: 'rtl' }, f!.ar), ` ${f!.arabizi}`));
+    stage.replaceChildren(
+      h('p', { class: 'prompt' }, 'New phrase'),
+      h('div', { class: 'stack' },
+        phraseEl(p, { big: true }),
+        labels.length ? h('div', { class: 'tiles' }, ...labels) : null,
+        audioBtn(p),
+        p.literal && h('p', { class: 'small' }, h('span', { class: 'muted' }, 'Literally: '), p.literal),
+        ...forms,
+        p.use && h('p', { class: 'small' }, p.use),
+        p.avoid && h('p', { class: 'small' }, h('span', { class: 'muted' }, 'Avoid: '), p.avoid),
+        p.dialectNote && h('p', { class: 'small note' }, p.dialectNote)));
+    if (!firstTry.has(p.id)) firstTry.set(p.id, true);
+    footerContinue('Got it');
+  }
+
+  function choose(step: Extract<Step, { type: 'choose' }> | Extract<Step, { type: 'listen' }>) {
+    const p = o.bank[step.phrase];
+    const show = step.type === 'listen' ? 'audio' : step.show ?? 'ar';
+    const pool = shuffle(Object.values(o.bank).filter((q) => q.id !== p.id && q.en !== p.en));
+    const optIds = 'options' in step && step.options ? step.options : pool.slice(0, 3).map((q) => q.id);
+    const options = shuffle([p, ...optIds.map((id) => o.bank[id])]);
+    const prompt = show === 'en' ? 'Which is this in Iraqi Arabic?' : show === 'audio' ? 'Listen. What does it mean?' : 'What does this mean?';
+    const shown = show === 'en' ? h('p', { class: 'h-l' }, p.en)
+      : show === 'audio' ? audioBtn(p)
+      : phraseEl(p, { big: true, en: false, only: show === 'arabizi' ? 'arabizi' : undefined });
+    const box = h('div', { class: 'options' });
+    const btns = options.map((q) => {
+      const b = h('button', { class: 'opt', type: 'button' }, show === 'en' ? phraseEl(q, { en: false }) : q.en);
+      b.addEventListener('click', () => {
+        btns.forEach((x) => (x.disabled = true));
+        const right = q.id === p.id;
+        b.classList.add(right ? 'is-right' : 'is-wrong');
+        if (!right) btns[options.indexOf(p)].classList.add('is-right');
+        const first = verdict(step, right ? 'right' : 'wrong', right ? null : answerLine('Answer', p), right ? '' : whyFor(step as { why?: string }, p));
+        record([p.id], right, first);
+      });
+      box.append(b);
+      return b;
+    });
+    stage.replaceChildren(h('p', { class: 'prompt' }, prompt), shown, box);
+    footer.className = 'footer';
+    footer.replaceChildren(h('div', { class: 'wrap' }, h('p', { class: 'small muted' }, 'Tap an answer.')));
+  }
+
+  function match(step: Extract<Step, { type: 'match' }>) {
+    const ps = step.phrases.map((id) => o.bank[id]);
+    let picked: { id: string; el: HTMLButtonElement; side: 'l' | 'r' } | null = null;
+    let left = ps.length;
+    let mistakes = false;
+    const mk = (p: Phrase, side: 'l' | 'r') => {
+      const b = h('button', { class: 'opt', type: 'button', 'aria-pressed': 'false' }, side === 'l' ? phraseEl(p, { en: false }) : p.en);
+      b.addEventListener('click', () => {
+        if (!picked || picked.side === side) {
+          if (picked) picked.el.setAttribute('aria-pressed', 'false');
+          picked = { id: p.id, el: b, side };
+          b.setAttribute('aria-pressed', 'true');
+          return;
+        }
+        if (picked.id === p.id) {
+          [picked.el, b].forEach((x) => { x.classList.add('is-right', 'is-gone'); x.setAttribute('aria-pressed', 'false'); });
+          picked = null;
+          if (--left === 0) {
+            const first = verdict(step, mistakes ? 'wrong' : 'right', null, mistakes ? 'Some pairs took more than one go. They will come back.' : '');
+            record(step.phrases, !mistakes, first);
+          }
+        } else {
+          mistakes = true;
+          const other = picked.el;
+          [other, b].forEach((x) => { x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake', 'is-wrong'); x.addEventListener('animationend', () => x.classList.remove('is-wrong', 'shake'), { once: true }); x.setAttribute('aria-pressed', 'false'); });
+          picked = null;
+        }
+      });
+      return b;
+    };
+    stage.replaceChildren(
+      h('p', { class: 'prompt' }, 'Match the pairs'),
+      h('div', { class: 'match' }, h('div', {}, ...shuffle(ps).map((p) => mk(p, 'l'))), h('div', {}, ...shuffle(ps).map((p) => mk(p, 'r')))));
+    footer.className = 'footer';
+    footer.replaceChildren(h('div', { class: 'wrap' }, h('p', { class: 'small muted' }, 'Tap one on each side.')));
+  }
+
+  function build(step: Extract<Step, { type: 'build' }>) {
+    const p = o.bank[step.phrase];
+    const target = words(p.ar).map((ar, i) => ({ ar, arabizi: words(p.arabizi)[i] }));
+    const tiles = shuffle([...target, ...(step.extra ?? [])]);
+    const answer = h('div', { class: 'tiles answer', 'aria-label': 'Your answer' });
+    const bank = h('div', { class: 'tiles bank' });
+    const chosen: { t: Form; src: HTMLButtonElement; el: HTMLButtonElement }[] = [];
+    const check = footerCheck(() => {
+      const right = chosen.map((c) => normArabic(c.t.ar)).join(' ') === target.map((t) => normArabic(t.ar)).join(' ');
+      [...answer.children, ...bank.children].forEach((x) => ((x as HTMLButtonElement).disabled = true));
+      const first = verdict(step, right ? 'right' : 'wrong', right ? null : answerLine('Answer', p), right ? '' : whyFor(step, p));
+      record([p.id], right, first);
+    });
+    const tileEl = (t: Form) => h('button', { class: 'tile', type: 'button' }, h('span', { class: 'ar', lang: 'ar', dir: 'rtl' }, t.ar), h('span', { class: 'az' }, t.arabizi));
+    for (const t of tiles) {
+      const src = tileEl(t);
+      src.addEventListener('click', () => {
+        const el = tileEl(t);
+        const item = { t, src, el };
+        el.addEventListener('click', () => { chosen.splice(chosen.indexOf(item), 1); el.remove(); src.classList.remove('is-used'); check.disabled = !chosen.length; });
+        chosen.push(item); answer.append(el); src.classList.add('is-used'); check.disabled = false;
+      });
+      bank.append(src);
+    }
+    stage.replaceChildren(h('p', { class: 'prompt' }, 'Build this in Iraqi Arabic'), h('p', { class: 'h-l' }, p.en), answer, bank);
+  }
+
+  function type(step: Extract<Step, { type: 'type' }>) {
+    const p = o.bank[step.phrase];
+    const ar = step.answerIn === 'ar';
+    const input = h('input', { class: 'field', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', dir: ar ? 'rtl' : 'ltr', lang: ar ? 'ar' : 'en', 'aria-label': ar ? 'Your answer in Arabic' : 'Your answer in Arabizi', enterkeyhint: 'done' }) as HTMLInputElement;
+    const submit = () => {
+      if (!input.value.trim() || input.disabled) return;
+      input.disabled = true;
+      const m = ar ? checkArabic(input.value, p.ar) : checkArabizi(input.value, p);
+      const note = m.result === 'near' ? `Written properly: ${p.arabizi}. The numbers stand for sounds English doesn't have (3 = ع, 7 = ح).` : m.result === 'wrong' ? whyFor(step, p) : '';
+      const first = verdict(step, m.result, m.result === 'right' ? null : answerLine(m.result === 'near' ? 'Spelling' : 'Answer', p), note);
+      record([p.id], m.result !== 'wrong', first);
+    };
+    const check = footerCheck(submit);
+    input.addEventListener('input', () => (check.disabled = !input.value.trim()));
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+    stage.replaceChildren(
+      h('p', { class: 'prompt' }, ar ? 'Type this in Arabic script' : 'Type this in Arabizi'),
+      h('p', { class: 'h-l' }, p.en),
+      input,
+      h('p', { class: 'hint xs muted' }, ar ? 'Harakat are optional.' : 'Spelling is flexible: 3, 7, 5 or kh, ee or i all work.'));
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function pattern(step: Extract<Step, { type: 'pattern' }>) {
+    stage.replaceChildren(
+      h('p', { class: 'prompt' }, 'Pattern'),
+      h('div', { class: 'stack' }, h('p', { class: 'note' }, step.text), h('div', { class: 'rows' }, ...step.phrases.map((id) => h('div', { class: 'row' }, phraseEl(o.bank[id]))))));
+    footerContinue();
+  }
+
+  function dialogue(step: Extract<Step, { type: 'dialogue' }>) {
+    const speakers = [...new Set(step.lines.map((l) => l.who))];
+    stage.replaceChildren(
+      h('p', { class: 'prompt' }, step.title ? `Conversation: ${step.title.toLowerCase()}` : 'Conversation'),
+      h('div', { class: 'dialogue' }, ...step.lines.map((l, i) => {
+        const el = h('div', { class: `line${speakers.indexOf(l.who) === 1 ? ' line--b' : ''}` }, h('p', { class: 'spec' }, l.who), phraseEl(o.bank[l.phrase]));
+        el.style.animationDelay = `calc(var(--d-fast) * ${i})`;
+        return el;
+      })));
+    footerContinue();
+  }
+
+  function finish() {
+    bar.style.transform = 'scaleX(1)';
+    const total = scored;
+    let added = 0;
+    state = update((s) => {
+      if (o.mode === 'lesson' && o.lessonId) {
+        for (const id of o.teaches ?? []) { if (!s.cards[id]) added++; s.cards[id] = review(s.cards[id], firstTry.get(id) !== false); }
+        for (const [id, ok] of firstTry) if (!(o.teaches ?? []).includes(id) && s.cards[id] && isDue(s.cards[id])) s.cards[id] = review(s.cards[id], ok);
+        s.lessons[o.lessonId] = { done: Date.now(), firstTry: scoredRight, total };
+      }
+      markPractised(s);
+    });
+    const mark = document.querySelector('#done-mark')!.cloneNode(true) as SVGElement;
+    mark.removeAttribute('id'); mark.removeAttribute('hidden');
+    stage.replaceChildren(h('div', { class: 'stack', style: 'text-align:center' },
+      mark,
+      h('h1', { class: 'h-xl' }, o.mode === 'lesson' ? 'Lesson done' : 'Review done'),
+      total ? h('p', {}, `${scoredRight} of ${total} right first time.`) : null,
+      added ? h('p', { class: 'muted small' }, `${added} new phrases will come back for review tomorrow.`) : null,
+      h('p', { class: 'muted small' }, `${state.streak.days} day${state.streak.days === 1 ? '' : 's'} in a row.`)));
+    footer.className = 'footer';
+    const go = h('a', { class: 'btn btn--accent btn--wide', href: o.nextHref }, o.nextLabel);
+    footer.replaceChildren(h('div', { class: 'wrap stack' }, go, h('a', { class: 'btn btn--quiet btn--wide', href: '/' }, 'Back to lessons')));
+    go.focus({ preventScroll: true });
+  }
+
+  function next() {
+    setProgress();
+    const step = queue.shift();
+    if (!step) return finish();
+    done++;
+    window.scrollTo({ top: 0 });
+    stage.classList.remove('rise'); void stage.offsetWidth;
+    ({ teach, choose, listen: choose, match, build, type, pattern, dialogue } as Record<string, (s: never) => void>)[step.type](step as never);
+    stage.classList.add('rise');
+  }
+
+  next();
+}

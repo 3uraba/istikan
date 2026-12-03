@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Runner from '../../components/Runner.astro';
+import { allPhrases } from '../../lib/content';
+const bank = Object.fromEntries(allPhrases.map((p) => [p.id, p]));
+---
+<Base title="Review" bare>
+  <Runner title="Daily review" />
+  <script type="application/json" id="data" set:html={JSON.stringify(bank)} />
+</Base>
+<script>
+  import { run } from '../../scripts/runner';
+  import { load } from '../../lib/store';
+  import { dueIds } from '../../lib/srs';
+  import type { Phrase, Step } from '../../lib/types';
+
+  const bank: Record<string, Phrase> = JSON.parse(document.getElementById('data')!.textContent!);
+  const s = load();
+  const started = Object.keys(s.cards).filter((id) => bank[id]);
+  let ids = dueIds(s.cards).filter((id) => bank[id]).slice(0, 15);
+  const extra = new URLSearchParams(location.search).has('all');
+  if (!ids.length && extra) ids = started.sort(() => Math.random() - 0.5).slice(0, 15);
+
+  if (!ids.length) {
+    const stage = document.querySelector('.stage')!;
+    const footer = document.querySelector('.footer')!;
+    stage.innerHTML = started.length
+      ? '<div class="stack"><h1 class="h-xl">Nothing due</h1><p class="muted">Everything you have started is fresh. Phrases come back after 1, 2, 4, 8, 16 and 32 days.</p></div>'
+      : '<div class="stack"><h1 class="h-xl">Nothing to review yet</h1><p class="muted">Finish a lesson and its phrases will start coming back here.</p></div>';
+    footer.innerHTML = started.length
+      ? '<div class="wrap stack"><a class="btn btn--wide" href="/review/?all">Practise anyway</a><a class="btn btn--quiet btn--wide" href="/">Back to lessons</a></div>'
+      : '<div class="wrap"><a class="btn btn--accent btn--wide" href="/">Go to lessons</a></div>';
+  } else {
+    // Mix recognition and recall: meaning from Arabic, Arabic from English, then typing.
+    const kinds = (id: string, i: number): Step => {
+      const box = s.cards[id]?.box ?? 0;
+      if (box >= 2 && i % 2 === 0) return { type: 'type', phrase: id, from: 'en', answerIn: 'arabizi' };
+      return i % 3 === 1 ? { type: 'choose', phrase: id, show: 'en' } : { type: 'choose', phrase: id, show: 'ar' };
+    };
+    run({ steps: ids.map(kinds), bank, mode: 'review', nextHref: '/', nextLabel: 'Back to lessons' });
+  }
+</script>

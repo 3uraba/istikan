@@ -1,0 +1,18 @@
+---
+// Shell for a lesson or review session. src/scripts/runner.ts fills the stage.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<div class="runner" data-runner>
+  <div class="wrap runbar">
+    <a class="close" href="/" aria-label="Leave and go back to lessons">Close</a>
+    <div class="progress" role="progressbar" aria-label={title}><span></span></div>
+  </div>
+  <div class="wrap stage" aria-live="polite"></div>
+  <div class="footer"></div>
+</div>
+<svg id="done-mark" class="done-mark" hidden viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M22 12h20M23 12c0 8 3 11 3 17s-5 9-5 16c0 6 5 9 11 9s11-3 11-9c0-7-5-10-5-16s3-9 3-17" />
+  <path d="M14 56h36" />
+  <path d="M27 38c2 1 8 1 10 0" />
+</svg>
