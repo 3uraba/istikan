@@ -8,7 +8,7 @@ const course = units.map((u) => ({ id: u.id, order: u.order, title: u.title, les
   <div class="home">
     <section class="hero">
       <p class="small muted" data-date>{variety}</p>
-      <h1 class="display" data-headline>Spoken Iraqi, <em>one glass at a time.</em></h1>
+      <h1 class="display" data-headline>Next up: <em>{course[0].lessons[0].name.toLowerCase()}.</em></h1>
       <div class="hero__cta">
         <a class="btn" href={course[0].lessons[0].href} data-next>Start the first lesson</a>
         <p class="small muted" data-next-sub>Short lessons in Arabic script, Arabizi and English.</p>
@@ -251,8 +251,8 @@ const course = units.map((u) => ({ id: u.id, order: u.order, title: u.title, les
     btn.textContent = 'Review now'; btn.href = '/review/';
     sub.textContent = n?.lesson ? `Then: ${n.lesson.name.toLowerCase()}.` : '';
   } else if (n?.lesson) {
-    headline.innerHTML = started ? `${greet} Next up: <em></em>` : `Spoken Iraqi, <em>one glass at a time.</em>`;
-    if (started) headline.querySelector('em')!.textContent = `${n.lesson.name.toLowerCase()}.`;
+    headline.innerHTML = `${greet} Next up: <em></em>`;
+    headline.querySelector('em')!.textContent = `${n.lesson.name.toLowerCase()}.`;
     btn.textContent = started ? `Carry on with lesson ${n.lesson.title.split('.')[0]}` : 'Start the first lesson';
     btn.href = n.lesson.href;
     sub.textContent = started ? `Unit ${n.unit.order}, ${n.unit.title.toLowerCase()}.` : 'Already know some? Take the checkpoint to test out.';
