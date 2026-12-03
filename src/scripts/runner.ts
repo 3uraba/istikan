@@ -73,6 +73,8 @@ export function run(o: Opts) {
   const queue: Step[] = o.steps.filter((s) => s.type !== 'listen' || !!o.bank[s.phrase]?.audio);
   const retried = new Map<Step, number>();
   const firstTry = new Map<string, boolean>(); // phrase id -> right every time so far
+  // Wrong options come from phrases already seen, preferring ones that share a tag (shlonak vs shlonich).
+  const seen = new Set<string>(o.mode === 'review' ? Object.keys(state.cards) : Object.keys(state.cards).filter((id) => o.bank[id]));
   let done = 0;
   let scored = 0;
   let scoredRight = 0;
@@ -139,7 +141,7 @@ export function run(o: Opts) {
       h('p', { class: 'prompt' }, 'New phrase'),
       h('div', { class: 'stack' },
         phraseEl(p, { big: true }),
-        labels.length ? h('div', { class: 'tiles' }, ...labels) : null,
+        labels.length ? h('div', { class: 'labels' }, ...labels) : null,
         audioBtn(p),
         p.literal && h('p', { class: 'small' }, h('span', { class: 'muted' }, 'Literally: '), p.literal),
         ...forms,
@@ -147,13 +149,16 @@ export function run(o: Opts) {
         p.avoid && h('p', { class: 'small' }, h('span', { class: 'muted' }, 'Avoid: '), p.avoid),
         p.dialectNote && h('p', { class: 'small note' }, p.dialectNote)));
     if (!firstTry.has(p.id)) firstTry.set(p.id, true);
+    seen.add(p.id);
     footerContinue('Got it');
   }
 
   function choose(step: Extract<Step, { type: 'choose' }> | Extract<Step, { type: 'listen' }>) {
     const p = o.bank[step.phrase];
     const show = step.type === 'listen' ? 'audio' : step.show ?? 'ar';
-    const pool = shuffle(Object.values(o.bank).filter((q) => q.id !== p.id && q.en !== p.en));
+    const others = Object.values(o.bank).filter((q) => q.id !== p.id && q.en !== p.en);
+    const rank = (q: Phrase) => (seen.has(q.id) ? 0 : 2) + (q.tags.some((t) => p.tags.includes(t)) ? 0 : 1);
+    const pool = shuffle(others).sort((a, b) => rank(a) - rank(b));
     const optIds = 'options' in step && step.options ? step.options : pool.slice(0, 3).map((q) => q.id);
     const options = shuffle([p, ...optIds.map((id) => o.bank[id])]);
     const prompt = show === 'en' ? 'Which is this in Iraqi Arabic?' : show === 'audio' ? 'Listen. What does it mean?' : 'What does this mean?';

@@ -60,6 +60,7 @@
   --dot: 0.7rem;
   --box: 1.25rem;
   --mark: 4rem;
+  --table-min: 32rem;
   --focus-gap: 3px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);

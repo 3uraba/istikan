@@ -57,6 +57,7 @@ a.row:active { transform: translateX(var(--s-1)); }
 .dot--due { background: var(--amber); border-color: var(--amber); }
 
 .panel { background: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--r-m); padding: var(--s-4); }
+.labels { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
 .label { display: inline-block; font-family: var(--mono); font-size: var(--t-xs); font-weight: var(--w-strong); color: var(--muted); border: var(--hair) solid var(--line); border-radius: var(--r-pill); padding: 0 var(--s-2); }
 .label--check { color: var(--amber); border-color: currentColor; }
 
@@ -68,7 +69,9 @@ a.row:active { transform: translateX(var(--s-1)); }
 .ph .en { order: 3; color: var(--muted); }
 :root[data-show='arabizi'] .ph .az { order: 0; font-size: var(--t-l); }
 :root[data-show='arabizi'] .ph .ar { font-size: var(--t-ar-s); }
+.ph--big { align-items: center; text-align: center; padding-block: var(--s-4); }
 .ph--big .ar { font-size: var(--t-ar-l); }
+.ph--big .reveal { align-self: center; }
 .ph--big .az { font-size: var(--t-l); }
 :root[data-show='arabizi'] .ph--big .ar { font-size: var(--t-ar-m); }
 :root[data-show='ar'] .ph .az.az--tuck, .ph .az.az--faded { display: none; }
@@ -131,7 +134,8 @@ a.row:active { transform: translateX(var(--s-1)); }
 .entry dd { margin: 0; }
 .choice { display: flex; align-items: center; gap: var(--s-3); min-height: var(--tap); padding-block: var(--s-2); border-bottom: var(--hair) solid var(--line); cursor: pointer; }
 .choice input { width: var(--box); height: var(--box); accent-color: var(--accent); flex: none; }
-table.check { width: 100%; border-collapse: collapse; font-size: var(--t-s); }
+.scroll-x { overflow-x: auto; }
+table.check { min-width: var(--table-min); width: 100%; border-collapse: collapse; font-size: var(--t-s); }
 table.check th, table.check td { text-align: start; vertical-align: top; padding: var(--s-2); border-bottom: var(--hair) solid var(--line); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(var(--s-2)); } to { opacity: 1; transform: none; } }

@@ -18,7 +18,7 @@ self.addEventListener('install', (e) => {
       const res = await fetch(url, { cache: 'reload' });
       if (!res.ok) continue;
       const html = await res.clone().text();
-      for (const m of html.matchAll(/\/_astro\/[^"')\s]+/g)) assets.add(m[0]);
+      for (const part of html.split('/_astro/').slice(1)) assets.add('/_astro/' + part.slice(0, part.search(/["') >]/)));
       await cache.put(url, res);
     }
     await Promise.all([...assets].map((a) => cache.add(a).catch(() => {})));

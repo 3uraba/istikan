@@ -8,14 +8,14 @@ const flagged = units.flatMap((u) => u.phrases.filter((p) => p.check).map((p) =>
     <h1 class="h-xl">For a native speaker</h1>
     <p class="small">These {flagged.length} phrases need checking by someone who speaks Baghdadi Arabic. For each one: is it right, is it natural, and is the spelling as you would write it? Corrections go in the content files (content/iraqi-baghdadi/units/…/phrases.json), field by field.</p>
     <p class="noprint"><button class="btn btn--quiet" type="button" onclick="print()">Print this list</button></p>
-    <table class="check">
+    <div class="scroll-x"><table class="check">
       <thead><tr><th>Arabic</th><th>Arabizi</th><th>English</th><th>Question</th></tr></thead>
       <tbody>
         {flagged.map(({ p }) => (
           <tr><td class="ar" lang="ar" dir="rtl">{p.ar}</td><td>{p.arabizi}</td><td>{p.en}</td><td>{p.checkNote}</td></tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
     <p class="small muted">Every other phrase is worth a quick look too: the whole unit is in the phrasebook.</p>
   </div>
 </Base>
