@@ -36,6 +36,7 @@ for (const dialect of fs.readdirSync(ROOT)) {
     if (!u) continue;
     if (u.id !== unitId) err(ufile, `id should be "${unitId}"`);
     for (const k of ['title', 'summary']) if (typeof u[k] !== 'string' || !u[k]) err(ufile, `missing ${k}`);
+    if (!Array.isArray(u.canDo) || u.canDo.length < 2 || u.canDo.some((c) => typeof c !== 'string' || !c)) err(ufile, 'canDo needs 2 or more "you can..." lines');
 
     const pfile = path.join(udir, 'phrases.json');
     const phrases = read(pfile) ?? [];

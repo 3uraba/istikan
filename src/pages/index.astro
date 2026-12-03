@@ -1,60 +1,338 @@
 ---
 import Base from '../layouts/Base.astro';
 import { units, lessonUrl, variety } from '../lib/content';
+import { TARGETS } from '../lib/progress';
+const course = units.map((u) => ({ id: u.id, order: u.order, title: u.title, lessons: u.lessonData.map((l, i) => ({ id: l.id, href: lessonUrl(l.id), title: `${i + 1}. ${l.title}`, name: l.title, teaches: l.teaches })), checkpoint: `/checkpoint/${u.id}/` }));
 ---
-<Base tab="learn">
-  <div class="stack-l">
-    <section class="stack">
-      <h1 class="h-xl">Spoken Iraqi, <em>one glass at a time</em></h1>
-      <p class="muted small">{variety}. Short lessons in Arabic script, Arabizi and English.</p>
-      <div class="panel stack" data-today hidden>
-        <p class="spec">Today</p>
-        <p data-today-text></p>
-        <a class="btn btn--accent btn--wide" data-today-btn href="/">Start</a>
+<Base tab="learn" wide>
+  <div class="home">
+    <section class="hero">
+      <p class="small muted" data-date>{variety}</p>
+      <h1 class="display" data-headline>Spoken Iraqi, <em>one glass at a time.</em></h1>
+      <div class="hero__cta">
+        <a class="btn" href={course[0].lessons[0].href} data-next>Start the first lesson</a>
+        <p class="small muted" data-next-sub>Short lessons in Arabic script, Arabizi and English.</p>
       </div>
     </section>
-    {units.map((u) => (
-      <section class="stack">
+
+    <aside class="home__side">
+      <section class="card today" aria-label="Today">
+        <div class="today__stat"><span class="today__num" data-streak-num>0</span><span class="xs muted">day streak</span></div>
         <div>
-          <p class="spec">Unit {u.order}</p>
-          <h2 class="h-l">{u.title}</h2>
-          <p class="muted small">{u.summary}</p>
+          <div class="today__head"><span class="xs muted">Today</span><span class="xs" data-goal-text>0 / 20</span></div>
+          <div class="today__bar" aria-hidden="true"><i data-goal-bar></i></div>
+          <p class="xs muted today__note" data-goal-note>Answers count towards your daily target.</p>
         </div>
-        <ol class="rows">
-          {u.lessonData.map((l, i) => (
+        <a class="btn btn--quiet btn--wide today__btn" href="/review/" data-review>Daily review</a>
+      </section>
+
+      <section class="card week" aria-labelledby="h-week">
+        <div class="week__head"><h2 class="spec" id="h-week">Your week</h2><span class="xs muted" data-week-total></span></div>
+        <ol class="week__bars" data-week aria-hidden="true"></ol>
+        <p class="xs muted" data-frozen hidden>The dashed day was forgiven: one missed day a week doesn't break your streak.</p>
+        <dl class="week__stats">
+          <div><dt class="xs muted">Right this week</dt><dd data-week-acc>none yet</dd></div>
+          <div><dt class="xs muted">Phrases known</dt><dd data-known>0</dd></div>
+        </dl>
+      </section>
+
+      <section class="card stack" data-keep hidden>
+        <h2 class="spec">Keep your progress</h2>
+        <p class="small" data-install hidden>Safari can clear a website's saved progress after a week without a visit. Add Istikan to your home screen: tap Share, then Add to Home Screen.</p>
+        <p class="small" data-backup hidden></p>
+        <div class="keep__btns">
+          <a class="btn btn--quiet" href="/settings/#backup" data-backup-btn hidden>Save a backup</a>
+          <button class="btn btn--quiet" type="button" data-install-hide hidden>Done that</button>
+        </div>
+      </section>
+    </aside>
+
+    <div class="home__main">
+      <section class="tiles" aria-label="Practise">
+        <a class="tile tile--feature" href={course[0].lessons[0].href} data-feature>
+          <span class="spec tile__kicker" data-feature-kicker>Next lesson</span>
+          <span class="tile__title" data-feature-title>{course[0].lessons[0].name}</span>
+          <span class="tile__sub" data-feature-sub>About 6 minutes</span>
+          <span class="tile__go">Start</span>
+        </a>
+        <a class="tile" href="/review/">
+          <span class="spec tile__kicker">Daily review</span>
+          <span class="tile__title" data-tile-due>Nothing due</span>
+          <span class="tile__sub">Up to 15 phrases</span>
+        </a>
+        <a class="tile" href={course[0].checkpoint} data-tile-check>
+          <span class="spec tile__kicker">Checkpoint</span>
+          <span class="tile__title" data-tile-check-title>Test out of unit 1</span>
+          <span class="tile__sub">12 questions, pass with 10</span>
+        </a>
+        <a class="tile" href="/phrasebook/">
+          <span class="spec tile__kicker">Phrasebook</span>
+          <span class="tile__title">Every phrase</span>
+          <span class="tile__sub">Search, with notes on use</span>
+        </a>
+        <a class="tile" href="/review/?all">
+          <span class="spec tile__kicker">Practise</span>
+          <span class="tile__title">Mixed round</span>
+          <span class="tile__sub">Anything you've started</span>
+        </a>
+        <a class="tile tile--target" href="/settings/">
+          <span class="spec tile__kicker">Daily target</span>
+          <span class="tile__title" data-tile-target>20 answers</span>
+          <span class="tile__sub">Change it in Settings</span>
+        </a>
+      </section>
+
+      {units.map((u) => (
+        <section class="unit" data-unit={u.id}>
+          <div class="unit__head">
+            <div>
+              <p class="spec">Unit {u.order} · <span data-unit-count>0 of {u.lessonData.length}</span></p>
+              <h2 class="h-xl">{u.title}</h2>
+              <p class="muted small">{u.summary}</p>
+            </div>
+            <div class="cando">
+              <p class="spec">By the end you can</p>
+              <ul class="small">{u.canDo.map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </div>
+          <ol class="rows">
+            {u.lessonData.map((l, i) => (
+              <li>
+                <a class="row" href={lessonUrl(l.id)} data-lesson={l.id}>
+                  <span>
+                    <span class="row__title">{i + 1}. {l.title}</span><br />
+                    <span class="row__meta">{l.minutes} min · {l.teaches.length ? `${l.teaches.length} phrases` : 'mixed practice'}</span>
+                  </span>
+                  <span class="dot" aria-hidden="true"></span>
+                </a>
+              </li>
+            ))}
             <li>
-              <a class="row" href={lessonUrl(l.id)} data-lesson={l.id}>
+              <a class="row row--check" href={`/checkpoint/${u.id}/`} data-check={u.id}>
                 <span>
-                  <span class="row__title">{i + 1}. {l.title}</span><br />
-                  <span class="row__meta">{l.minutes} min · {l.teaches.length ? `${l.teaches.length} phrases` : 'mixed practice'}</span>
+                  <span class="row__title">Checkpoint</span><br />
+                  <span class="row__meta" data-check-meta>12 questions · pass to finish the unit, or take it now to test out</span>
                 </span>
                 <span class="dot" aria-hidden="true"></span>
               </a>
             </li>
-          ))}
-        </ol>
-      </section>
-    ))}
-    <p class="xs muted">Phrases marked <span class="label label--check">check</span> still need a native speaker to confirm them. <a href="/check/">See the list</a>.</p>
+          </ol>
+        </section>
+      ))}
+      <p class="xs muted">Phrases marked <span class="label label--check">check</span> still need a native speaker to confirm them. <a href="/check/">See the list</a>.</p>
+    </div>
   </div>
+  <script type="application/json" id="course" set:html={JSON.stringify({ course, targets: TARGETS })} />
 </Base>
-<script>
-  import { load } from '../lib/store';
-  import { dueIds } from '../lib/srs';
-  const s = load();
-  const rows = [...document.querySelectorAll<HTMLAnchorElement>('[data-lesson]')];
-  let next: HTMLAnchorElement | undefined;
-  for (const r of rows) {
-    const done = s.lessons[r.dataset.lesson!];
-    if (done) { r.querySelector('.dot')!.classList.add('dot--done'); r.querySelector('.row__meta')!.append(' · done'); }
-    else next ??= r;
+
+<style>
+  /* Phones: one column, the stats split up so lessons aren't pushed far down. */
+  .home { display: flex; flex-direction: column; gap: var(--s-3); }
+  .hero { order: 0; display: grid; gap: var(--s-3); padding-block: var(--s-4) var(--s-3); }
+  .home__side { display: contents; }
+  .today { order: 1; }
+  [data-keep] { order: 2; }
+  .home__main { order: 3; min-width: 0; margin-top: var(--s-4); }
+  .week { order: 4; }
+  .tile.tile--target { display: none; }
+  .display { font-family: var(--display); font-size: var(--t-display); font-weight: var(--w-display); line-height: var(--lh-tight); letter-spacing: var(--track-display); font-variation-settings: 'SOFT' 100; text-wrap: balance; max-width: 16ch; }
+  .display em { font-style: italic; font-weight: var(--w-accent); color: var(--accent); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; margin-top: var(--s-2); }
+
+  .card { background: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--r-l); padding: var(--s-4); }
+  .today { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-4); align-items: center; }
+  .today__stat { display: grid; justify-items: center; gap: var(--stat-gap); }
+  .today__num { font-family: var(--display); font-size: var(--t-xl); font-weight: var(--w-display); line-height: var(--lh-one); color: var(--accent); }
+  .today__head { display: flex; justify-content: space-between; margin-bottom: var(--s-2); }
+  .today__bar { height: var(--goal); border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
+  .today__bar i { display: block; height: 100%; background: var(--right); transform: scaleX(0); transform-origin: left; transition: transform var(--d-slow) var(--ease); }
+  .today__note { margin-top: var(--s-2); }
+  .today__btn { grid-column: 1 / -1; }
+
+  .week { display: grid; gap: var(--s-3); }
+  .week__head { display: flex; justify-content: space-between; align-items: baseline; }
+  .week__bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-2); align-items: end; height: var(--week-box); }
+  .week__bars :global(li) { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-1); height: 100%; text-align: center; }
+  .week__bars :global(i) { display: block; height: calc(var(--h, 0) * var(--week-h)); min-height: var(--week-min); border-radius: var(--r-s); background: var(--line); }
+  .week__bars :global(.is-part i) { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .week__bars :global(.is-met i) { background: var(--accent); }
+  .week__bars :global(.is-frozen i) { height: var(--week-h); background: transparent; border: var(--hair) dashed var(--muted); }
+  .week__bars :global(span) { font-size: var(--t-xs); color: var(--muted); }
+  .week__bars :global(.is-today span) { color: var(--ink); font-weight: var(--w-strong); }
+  .week__stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin: 0; padding-top: var(--s-3); border-top: var(--hair) solid var(--line); }
+  .week__stats dd { margin: 0; font-family: var(--display); font-size: var(--t-l); font-weight: var(--w-display); }
+  .keep__btns { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+  .tiles { display: grid; gap: var(--s-3); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--s-6); }
+  .tile { display: grid; align-content: start; gap: var(--s-1); min-height: var(--tile-min); padding: var(--s-3) var(--s-4); text-decoration: none; background: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--r-l); transition: transform var(--d-fast) var(--ease-back); }
+  .tile:active { transform: scale(0.98); }
+  @media (hover: hover) { .tile:hover { transform: translateY(calc(-1 * var(--s-1))); } }
+  .tile__title { font-family: var(--display); font-size: var(--t-l); font-weight: var(--w-display); line-height: var(--lh-snug); font-variation-settings: 'SOFT' 100; }
+  .tile__sub { font-size: var(--t-xs); color: var(--muted); }
+  .tile--feature { grid-column: 1 / -1; min-height: var(--tile-feature); background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tile--feature .tile__kicker, .tile--feature .tile__sub { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+  .tile--feature .tile__title { font-size: var(--t-xl); }
+  .tile__go { align-self: end; justify-self: start; margin-top: var(--s-3); padding: var(--s-2) var(--s-4); border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font-weight: var(--w-strong); font-size: var(--t-s); }
+
+  .unit { margin-bottom: var(--s-6); }
+  .home__main > .xs { margin-bottom: var(--s-5); }
+  .unit__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-4); }
+  .cando ul { display: grid; gap: var(--s-1); margin-top: var(--s-2); }
+  .cando li { padding-left: var(--s-3); border-left: var(--focus) solid var(--line); }
+  .cando li.is-done { border-left-color: var(--right); }
+  .row--check .row__title { font-family: var(--display); font-variation-settings: 'SOFT' 100; }
+  .row.is-next .row__title { color: var(--accent); }
+
+  @media (min-width: 48rem) { /* check-style-ignore */
+    .tile.tile--target { display: grid; }
+    .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tile--feature { grid-column: span 2; grid-row: span 2; }
+    .unit__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
   }
+  @media (min-width: 64rem) { /* check-style-ignore */
+    .home { display: grid; gap: 0 var(--s-6); grid-template-columns: minmax(0, 1fr) var(--sidebar); grid-template-areas: 'hero side' 'main side'; align-items: start; }
+    .hero { grid-area: hero; padding-block: var(--s-6) var(--s-5); }
+    .home__side { grid-area: side; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: var(--s-4); padding-top: var(--s-6); }
+    .home__main { grid-area: main; margin-top: 0; }
+  }
+</style>
+
+<script>
+  import { load, update, isIOS, isStandalone } from '../lib/store';
+  import { dueIds } from '../lib/srs';
+  import { streak, week, dayKey } from '../lib/progress';
+
+  type L = { id: string; href: string; title: string; name: string; teaches: string[] };
+  type U = { id: string; order: number; title: string; lessons: L[]; checkpoint: string };
+  const { course } = JSON.parse(document.getElementById('course')!.textContent!) as { course: U[] };
+  const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
+  const s = load();
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  // Date line
+  const now = new Date();
+  $('[data-date]').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  // Course progress: lessons done, checkpoints passed, the next thing to do.
+  let next: { lesson?: L; unit: U; check?: boolean } | null = null;
+  for (const u of course) {
+    const sec = $(`[data-unit="${u.id}"]`);
+    let done = 0;
+    for (const l of u.lessons) {
+      const row = $(`[data-lesson="${l.id}"]`, sec);
+      const rec = s.lessons[l.id];
+      if (rec) { done++; row.querySelector('.dot')!.classList.add('dot--done'); row.querySelector('.row__meta')!.append(rec.tested ? ' · tested out' : ' · done'); }
+      else if (!next) { next = { lesson: l, unit: u }; row.classList.add('is-next'); }
+    }
+    $('[data-unit-count]', sec).textContent = `${done} of ${u.lessons.length} lessons`;
+    const cp = s.units[u.id];
+    const crow = $(`[data-check="${u.id}"]`, sec);
+    if (cp?.passed) {
+      crow.querySelector('.dot')!.classList.add('dot--done');
+      $('[data-check-meta]', crow).textContent = `Passed · best ${cp.best} of ${cp.total}`;
+      sec.querySelectorAll('.cando li').forEach((li) => li.classList.add('is-done'));
+    } else {
+      if (cp) $('[data-check-meta]', crow).textContent = `Best so far ${cp.best} of ${cp.total} · pass with 10`;
+      if (!next) { next = { unit: u, check: true }; crow.classList.add('is-next'); }
+    }
+  }
+
+  // Headline, button and feature tile
   const due = dueIds(s.cards).length;
-  const box = document.querySelector<HTMLElement>('[data-today]')!;
-  const text = box.querySelector('[data-today-text]')!;
-  const btn = box.querySelector<HTMLAnchorElement>('[data-today-btn]')!;
-  if (due > 0) { text.textContent = `${due} phrase${due === 1 ? '' : 's'} due for review.`; btn.textContent = 'Review now'; btn.href = '/review/'; }
-  else if (next) { text.textContent = `Next: ${next.querySelector('.row__title')!.textContent}`; btn.textContent = Object.keys(s.lessons).length ? 'Continue' : 'Start the first lesson'; btn.href = next.href; }
-  else { text.textContent = 'Nothing due. Every lesson is done; come back tomorrow for review.'; btn.textContent = 'Open the phrasebook'; btn.href = '/phrasebook/'; }
-  box.hidden = false;
+  const started = Object.keys(s.lessons).length > 0;
+  const headline = $('[data-headline]');
+  const btn = $<HTMLAnchorElement>('[data-next]');
+  const sub = $('[data-next-sub]');
+  const feature = $<HTMLAnchorElement>('[data-feature]');
+  const greet = now.getHours() < 12 ? 'Morning.' : now.getHours() < 18 ? 'Afternoon.' : 'Evening.';
+  const n = next as { lesson?: L; unit: U; check?: boolean } | null;
+  if (due > 0) {
+    headline.innerHTML = `${greet} <em>${plural(due, 'phrase')}</em> due for review.`;
+    btn.textContent = 'Review now'; btn.href = '/review/';
+    sub.textContent = n?.lesson ? `Then: ${n.lesson.name.toLowerCase()}.` : '';
+  } else if (n?.lesson) {
+    headline.innerHTML = started ? `${greet} Next up: <em></em>` : `Spoken Iraqi, <em>one glass at a time.</em>`;
+    if (started) headline.querySelector('em')!.textContent = `${n.lesson.name.toLowerCase()}.`;
+    btn.textContent = started ? `Carry on with lesson ${n.lesson.title.split('.')[0]}` : 'Start the first lesson';
+    btn.href = n.lesson.href;
+    sub.textContent = started ? `Unit ${n.unit.order}, ${n.unit.title.toLowerCase()}.` : 'Already know some? Take the checkpoint to test out.';
+  } else if (n?.check) {
+    headline.innerHTML = `${greet} Time for the <em>${n.unit.title.toLowerCase()} checkpoint.</em>`;
+    btn.textContent = 'Take the checkpoint'; btn.href = n.unit.checkpoint; sub.textContent = '12 questions, pass with 10.';
+  } else {
+    headline.innerHTML = `${greet} <em>Nothing due.</em> Every unit is done.`;
+    btn.textContent = 'Practise anyway'; btn.href = '/review/?all'; sub.textContent = 'New units are on the way.';
+  }
+  if (n?.lesson) {
+    feature.href = n.lesson.href;
+    $('[data-feature-kicker]').textContent = `Unit ${n.unit.order} · lesson ${n.lesson.title.split('.')[0]}`;
+    $('[data-feature-title]').textContent = n.lesson.name;
+    $('[data-feature-sub]').textContent = n.lesson.teaches.length ? `${plural(n.lesson.teaches.length, 'new phrase')}` : 'Mixed practice';
+  } else if (n?.check) {
+    feature.href = n.unit.checkpoint;
+    $('[data-feature-kicker]').textContent = `Unit ${n.unit.order}`;
+    $('[data-feature-title]').textContent = 'Checkpoint';
+    $('[data-feature-sub]').textContent = '12 questions, pass with 10';
+  } else {
+    feature.href = '/review/?all';
+    $('[data-feature-kicker]').textContent = 'All done';
+    $('[data-feature-title]').textContent = 'Mixed practice';
+    $('[data-feature-sub]').textContent = 'Keep phrases fresh';
+  }
+  $('[data-tile-due]').textContent = due ? `${plural(due, 'phrase')} due` : 'Nothing due';
+  const firstOpen = course.find((u) => !s.units[u.id]?.passed);
+  if (firstOpen) {
+    $<HTMLAnchorElement>('[data-tile-check]').href = firstOpen.checkpoint;
+    const begun = firstOpen.lessons.some((l) => s.lessons[l.id]);
+    $('[data-tile-check-title]').textContent = begun ? `Finish unit ${firstOpen.order}` : `Test out of unit ${firstOpen.order}`;
+  } else {
+    const last = course[course.length - 1];
+    $<HTMLAnchorElement>('[data-tile-check]').href = last.checkpoint;
+    $('[data-tile-check-title]').textContent = `Retake unit ${last.order}`;
+  }
+
+  // Today, streak and week
+  const target = s.settings.target;
+  $('[data-tile-target]').textContent = `${target} answers`;
+  const today = s.days[dayKey()]?.n ?? 0;
+  const st = streak(s.days);
+  $('[data-streak-num]').textContent = String(st.days);
+  $('[data-goal-text]').textContent = `${Math.min(today, target)} / ${target}`;
+  requestAnimationFrame(() => { $('[data-goal-bar]').style.transform = `scaleX(${Math.min(1, today / target)})`; });
+  $('[data-goal-note]').textContent = today >= target ? 'Target done for today.' : st.days > 0 && !st.today ? `Answer one question today to keep your ${plural(st.days, 'day')}.` : `${target - today} answers to go. Change the target in Settings.`;
+  const review = $<HTMLAnchorElement>('[data-review]');
+  if (due) { review.textContent = `Review ${plural(due, 'phrase')}`; review.classList.replace('btn--quiet', 'btn--accent'); }
+  const days = week(s.days, target);
+  const max = Math.max(target, ...days.map((d) => d.n));
+  $('[data-week]').replaceChildren(...days.map((d) => {
+    const li = document.createElement('li');
+    li.className = [d.met && 'is-met', !d.met && d.n > 0 && 'is-part', st.frozen.includes(d.key) && 'is-frozen', d.isToday && 'is-today'].filter(Boolean).join(' ');
+    li.innerHTML = '<i></i><span></span>';
+    li.querySelector('i')!.style.setProperty('--h', String(d.n / max));
+    li.querySelector('span')!.textContent = d.label;
+    return li;
+  }));
+  $('[data-frozen]').hidden = !days.some((d) => st.frozen.includes(d.key));
+  const met = days.filter((d) => d.met).length;
+  $('[data-week-total]').textContent = `target hit ${met} of 7 days`;
+  const answered = days.reduce((a, d) => a + d.n, 0);
+  if (answered) $('[data-week-acc]').textContent = `${Math.round((100 * days.reduce((a, d) => a + d.right, 0)) / answered)}%`;
+  $('[data-known]').textContent = String(Object.values(s.cards).filter((c) => c.box >= 3).length);
+
+  // Keep progress: home-screen prompt on iPhone Safari, and a backup reminder once there's something to lose.
+  const keep = $('[data-keep]');
+  const showInstall = isIOS() && !isStandalone() && !s.settings.hideInstall;
+  const hasProgress = Object.keys(s.cards).length > 0;
+  const stale = hasProgress && Date.now() - s.lastBackup > 7 * 86_400_000;
+  if (showInstall) { $('[data-install]').hidden = false; $('[data-install-hide]').hidden = false; }
+  if (stale) {
+    $('[data-backup]').hidden = false; $('[data-backup-btn]').hidden = false;
+    $('[data-backup]').textContent = s.lastBackup ? `Last backup ${new Date(s.lastBackup).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}. Progress lives on this device only.` : 'No backup yet. Progress lives on this device only.';
+  }
+  keep.hidden = !showInstall && !stale;
+  $('[data-install-hide]').addEventListener('click', () => {
+    update((x) => { x.settings.hideInstall = true; });
+    $('[data-install]').hidden = true; $('[data-install-hide]').hidden = true;
+    keep.hidden = !stale;
+  });
 </script>

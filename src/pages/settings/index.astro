@@ -1,10 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { arabiziTable } from '../../lib/content';
+import { TARGETS } from '../../lib/progress';
 ---
 <Base title="Settings" tab="settings">
   <div class="stack-l">
     <h1 class="h-xl">Settings</h1>
+    <section class="stack">
+      <h2 class="h-l">Daily target</h2>
+      <p class="small muted">Answers a day. Every question you answer counts, in lessons, review and checkpoints. Your streak counts days with at least one answer; one missed day a week is forgiven.</p>
+      <div class="rows" role="radiogroup" aria-label="Daily target">
+        {TARGETS.map((t, i) => <label class="choice"><input type="radio" name="target" value={t} /> <span>{t} answers<br /><span class="xs muted">{['About 5 minutes', 'About 10 minutes, a lesson or a review', 'About 15 minutes', 'About 25 minutes'][i]}</span></span></label>)}
+      </div>
+    </section>
     <section class="stack">
       <h2 class="h-l">Show first</h2>
       <div class="rows" role="radiogroup" aria-label="Show first">
@@ -22,7 +30,7 @@ import { arabiziTable } from '../../lib/content';
         ))}
       </div>
     </section>
-    <section class="stack">
+    <section class="stack" id="backup">
       <h2 class="h-l">Your progress</h2>
       <p class="small muted">Progress is saved on this device only. Save a backup file to keep it safe or move it to another phone.</p>
       <div class="stack">
@@ -45,10 +53,11 @@ import { arabiziTable } from '../../lib/content';
   const fade = document.querySelector<HTMLInputElement>('input[name=fade]')!;
   const msg = document.querySelector('[data-msg]')!;
   radios.forEach((r) => { r.checked = r.value === s.settings.show; r.addEventListener('change', () => applySettings(update((x) => { x.settings.show = r.value as Show; }))); });
+  document.querySelectorAll<HTMLInputElement>('input[name=target]').forEach((r) => { r.checked = Number(r.value) === s.settings.target; r.addEventListener('change', () => update((x) => { x.settings.target = Number(r.value); })); });
   fade.checked = s.settings.fade;
   fade.addEventListener('change', () => update((x) => { x.settings.fade = fade.checked; }));
   document.querySelector('[data-export]')!.addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(update((x) => { x.lastBackup = Date.now(); }), null, 2)], { type: 'application/json' });
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `istikan-backup-${new Date().toLocaleDateString('en-CA')}.json` });
     a.click(); URL.revokeObjectURL(a.href);
     msg.textContent = 'Backup saved.';

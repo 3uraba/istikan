@@ -17,6 +17,7 @@ input, textarea, select { font-size: var(--t-input); }
 [hidden] { display: none !important; }
 
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.page { max-width: var(--max); }
 main.wrap { padding-block: var(--s-4) calc(var(--tap) + var(--s-6)); }
 .stack > * + * { margin-top: var(--s-3); }
 .stack-l > * + * { margin-top: var(--s-5); }
@@ -35,6 +36,20 @@ main.wrap { padding-block: var(--s-4) calc(var(--tap) + var(--s-6)); }
 .tabs ul { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, var(--max)); margin-inline: auto; }
 .tabs a { display: flex; align-items: center; justify-content: center; min-height: calc(var(--tap) + var(--s-2)); font-family: var(--mono); font-size: var(--t-xs); font-weight: var(--w-strong); color: var(--muted); text-decoration: none; }
 .tabs a[aria-current='page'] { color: var(--accent); }
+.topnav { display: none; }
+.topnav ul { display: flex; gap: var(--s-4); }
+.topnav a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; color: var(--ink); }
+.topnav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: var(--focus); font-weight: var(--w-strong); }
+@media (hover: hover) { .topnav a:hover { text-decoration: underline; } }
+
+/* Desktop: wide pages, nav in the header instead of the bottom bar. Media queries can't read tokens. */
+@media (min-width: 64rem) { /* check-style-ignore */
+  .wrap--wide { width: min(100% - 2 * var(--gutter), var(--max-wide)); }
+  main.wrap { padding-bottom: var(--s-6); }
+  .tabs, .top__streak { display: none; }
+  .topnav { display: block; }
+  .top { padding-top: var(--s-4); }
+}
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: var(--tap); padding: var(--s-2) var(--s-4); border: var(--hair) solid var(--ink); border-radius: var(--r-pill); background: var(--ink); color: var(--paper); font-weight: var(--w-strong); font-size: var(--t-s); text-decoration: none; cursor: pointer; transition: transform var(--d-fast) var(--ease-back), opacity var(--d-fast) var(--ease); }

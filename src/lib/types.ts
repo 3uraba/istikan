@@ -15,5 +15,5 @@ export type Step =
   | { type: 'pattern'; text: string; phrases: string[] }
   | { type: 'dialogue'; title?: string; lines: { who: string; phrase: string }[] };
 export type Lesson = { id: string; title: string; minutes: number; teaches: string[]; steps: Step[] };
-export type Unit = { id: string; order: number; title: string; summary: string; lessons: string[] };
+export type Unit = { id: string; order: number; title: string; summary: string; canDo: string[]; lessons: string[] };
 export type ArabiziRow = { letter: string; arabizi: string; note: string };

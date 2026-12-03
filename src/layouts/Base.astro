@@ -1,7 +1,7 @@
 ---
 import '../styles/app.css';
-interface Props { title?: string; tab?: 'learn' | 'review' | 'phrases' | 'settings'; bare?: boolean }
-const { title, tab, bare = false } = Astro.props;
+interface Props { title?: string; tab?: 'learn' | 'review' | 'phrases' | 'settings'; bare?: boolean; wide?: boolean }
+const { title, tab, bare = false, wide = false } = Astro.props;
 const tabs = [
   { id: 'learn', href: '/', label: 'Learn' },
   { id: 'review', href: '/review/', label: 'Review' },
@@ -30,11 +30,16 @@ const tabs = [
   <body>
     {bare ? <slot /> : (
       <>
-        <header class="wrap top">
+        <header class="wrap wrap--wide top">
           <a class="logo" href="/">Isti<em>kan</em></a>
-          <span class="spec" data-streak></span>
+          <span class="spec top__streak" data-streak></span>
+          <nav class="topnav" aria-label="Main">
+            <ul>
+              {tabs.map((t) => <li><a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>{t.label}</a></li>)}
+            </ul>
+          </nav>
         </header>
-        <main class="wrap"><slot /></main>
+        <main class="wrap wrap--wide">{wide ? <slot /> : <div class="page"><slot /></div>}</main>
         <nav class="tabs" aria-label="Main">
           <ul>
             {tabs.map((t) => <li><a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>{t.label}</a></li>)}
@@ -45,8 +50,10 @@ const tabs = [
   </body>
 </html>
 <script>
-  import { load } from '../lib/store';
+  import { load, askPersist } from '../lib/store';
+  import { streak } from '../lib/progress';
   const el = document.querySelector('[data-streak]');
-  const s = load();
-  if (el && s.streak.days > 0) el.textContent = `${s.streak.days} day${s.streak.days === 1 ? '' : 's'} in a row`;
+  const n = streak(load().days).days;
+  if (el && n > 0) el.textContent = `${n} day${n === 1 ? '' : 's'} in a row`;
+  askPersist();
 </script>

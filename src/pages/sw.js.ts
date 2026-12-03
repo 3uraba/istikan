@@ -1,8 +1,8 @@
 // Generates /sw.js at build time with the list of pages to keep offline.
-import { lessonList, lessonUrl } from '../lib/content';
+import { lessonList, lessonUrl, units } from '../lib/content';
 
 export function GET() {
-  const pages = ['/', '/review/', '/phrasebook/', '/settings/', '/check/', ...lessonList.map(({ lesson }) => lessonUrl(lesson.id))];
+  const pages = ['/', '/review/', '/phrasebook/', '/settings/', '/check/', ...lessonList.map(({ lesson }) => lessonUrl(lesson.id)), ...units.map((u) => `/checkpoint/${u.id}/`)];
   const version = `istikan-${Date.now()}`;
   const body = `// Offline support. Pages: network first, so updates arrive; fall back to cache when offline.
 // Built files under /_astro/ have hashed names, so they are cached forever.

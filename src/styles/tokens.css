@@ -27,7 +27,7 @@
   --t-m: 1.0625rem;
   --t-l: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
   --t-xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.2rem);
-  --t-display: clamp(2.3rem, 1.5rem + 4vw, 3.8rem);
+  --t-display: clamp(2.1rem, 1.4rem + 3.4vw, 4rem);
   --t-ar-s: 1.375rem;   /* Arabic is set larger than Latin so harakat stay readable */
   --t-ar-m: 1.75rem;
   --t-ar-l: clamp(2.2rem, 1.8rem + 2vw, 2.9rem);
@@ -36,6 +36,7 @@
   --w-display: 600;
   --w-accent: 500;
   --lh-tight: 1.04;
+  --lh-one: 1;
   --lh-snug: 1.18;
   --lh-body: 1.55;
   --lh-arabic: 1.9;
@@ -54,9 +55,19 @@
   --s-6: 4rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --max: 40rem;
+  --max-wide: 78rem;   /* desktop pages, like the CS revision site */
+  --sidebar: 22rem;
+  --tile-min: 7.5rem;
+  --tile-feature: 12rem;
+  --week-h: 4rem;
+  --week-box: 5.5rem;
+  --week-min: 3px;
+  --goal: 0.5rem;
+  --stat-gap: 0.15rem;
 
   --r-s: 0.625rem;
   --r-m: 0.875rem;
+  --r-l: 1.25rem;
   --r-pill: 99rem;
   --tap: 2.75rem;
   --hair: 1px;

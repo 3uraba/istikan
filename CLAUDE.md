@@ -9,15 +9,18 @@ Run `git pull` before reading or changing anything.
 ## How it fits together
 
 - Astro static site (`src/`), no React, served as a Cloudflare Worker with static assets only (`wrangler.jsonc`: `build.command` is `npm run build`, output `dist/`). No backend, no accounts.
-- Pages: `/` (units and lessons), `/lesson/<id>/`, `/review/` (daily spaced review), `/phrasebook/`, `/settings/`, `/check/` (printable list of phrases marked for a native speaker), `404`.
-- `src/scripts/runner.ts` runs lessons and reviews. `src/lib/match.ts` marks answers (Arabizi normaliser: 3/ع, 7/ح, 5/kh, 8/gh, 9/ص, 6/ط, 2/ء, ee/i, oo/u, doubled letters; Arabic compared without harakat or tatweel, with alef, ta marbuta and alef maqsura forms treated as the same; near-misses shown as "nearly right"). `src/lib/srs.ts` is Leitner spaced review (1, 2, 4, 8, 16, 32 days; wrong goes back to box 1; redoing a lesson doesn't move phrases). `src/lib/store.ts` keeps progress in localStorage on the device; Settings can save and load a backup file. `src/lib/types.ts` defines phrases, steps, lessons and units.
+- Pages: `/` (home: next-up headline, tiles, today/week panel, units with can-do lines and lessons), `/lesson/<id>/`, `/checkpoint/<unit>/` (unit test; also used to test out of a unit early), `/review/` (daily spaced review), `/phrasebook/`, `/settings/` (daily target, display, backup), `/check/` (printable list of phrases marked for a native speaker), `404`.
+- Layout: phones get one column and a bottom tab bar; from 64rem wide pages use `--max-wide` with the nav in the header, home becomes main column plus sticky right panel (copied from the CS revision site's home). Lessons and checkpoints stay one narrow column; options can be picked with keys 1 to 4.
+- Targets and streak: `src/lib/progress.ts` (pure, tested). Every first-try answer is logged per day in `state.days`. Daily target (answers, set in Settings, default 20). Streak = days with at least one answer; one missed day per 7 days is forgiven (shown dashed in the week chart).
+- Checkpoints: `src/lib/checkpoint.ts`. 12 questions from the unit spread across its lessons (choose both ways, every third typed in Arabizi), pass at 80%. A pass marks undone lessons as tested out and gives every unit phrase a review card (right: 4 days, wrong: today, not asked: 2 days); existing cards are untouched. A fail only records the try.
+- `src/scripts/runner.ts` runs lessons and reviews. `src/lib/match.ts` marks answers (Arabizi normaliser: 3/ع, 7/ح, 5/kh, 8/gh, 9/ص, 6/ط, 2/ء, ee/i, oo/u, doubled letters; Arabic compared without harakat or tatweel, with alef, ta marbuta and alef maqsura forms treated as the same; near-misses shown as "nearly right"). `src/lib/srs.ts` is Leitner spaced review (1, 2, 4, 8, 16, 32 days; wrong goes back to box 1; redoing a lesson doesn't move phrases). `src/lib/store.ts` keeps progress in localStorage on the device (key `istikan:v1`: settings, cards, lessons, units, days, lastBackup); Settings can save and load a backup file. Home asks for persistent storage, prompts iPhone Safari users to add to home screen (Safari can clear storage after 7 days unused) and reminds about backups after 7 days. `src/lib/types.ts` defines phrases, steps, lessons and units.
 - Offline: hand-written service worker `src/pages/sw.js.ts`. Change its cache version when cached files change.
 - `vault/` is an Obsidian vault generated from content and code on every build (`scripts/build-vault.mjs`). Don't edit generated notes; `vault/Mine/` is Yasin's and never overwritten.
 - `scripts/copy-audio.mjs` copies recordings from `content/iraqi-baghdadi/audio/` into the site at build time.
 
 ## Content
 
-- Everything learned is JSON in `content/iraqi-baghdadi/`: `dialect.json` (name, units, Arabizi table), `units/NN-name/unit.json` (title, summary, lesson order), `phrases.json` (the unit's phrase bank), `lessons/NN-name.json` (steps that refer to phrase ids). Adding lessons means editing content, not code.
+- Everything learned is JSON in `content/iraqi-baghdadi/`: `dialect.json` (name, units, Arabizi table), `units/NN-name/unit.json` (title, summary, `canDo` lines, lesson order), `phrases.json` (the unit's phrase bank), `lessons/NN-name.json` (steps that refer to phrase ids). Adding lessons means editing content, not code.
 - Phrase fields: `id, ar, arabizi, arabiziAlt[], en, literal, addressee (m|f|pl|null), speaker (m|f|null), register (informal|neutral|formal), forms, use, avoid, dialectNote, check, checkNote, audio, tags[]`. Full description in `docs/proposal.md`.
 - Step types: `teach`, `choose`, `match`, `build`, `type`, `listen` (hidden until the phrase has audio), `pattern`, `dialogue`.
 - Rules:
@@ -50,4 +53,4 @@ Blunt and short. Push back before doing something if a better long-term option e
 
 ## Status
 
-v1 is live: Unit 1, Greetings (34 phrases, 6 lessons and a review), phrasebook, daily review, settings, offline, `/check/` list. 6 phrases are marked for a native speaker; no recordings yet. Next steps are in `docs/HANDOFF.md`.
+Live: Unit 1, Greetings (34 phrases, 6 lessons and a review, checkpoint), phrasebook, daily review, daily target, streak with weekly freeze, week chart, checkpoints with test-out, desktop layout, settings, offline, `/check/` list. 6 phrases are marked for a native speaker; no recordings yet. Next steps are in `docs/HANDOFF.md`.

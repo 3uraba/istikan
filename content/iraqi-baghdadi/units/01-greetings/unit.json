@@ -3,6 +3,11 @@
   "order": 1,
   "title": "Greetings",
   "summary": "Say hello and goodbye, ask how someone is, and thank people the Iraqi way.",
+  "canDo": [
+    "Greet someone and answer a greeting, at any time of day",
+    "Ask how someone is and say how you are, to a man or a woman",
+    "Say yes, no, please, thank you and sorry"
+  ],
   "lessons": [
     "01-hello",
     "02-morning-goodbye",

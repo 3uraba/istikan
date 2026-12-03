@@ -1,17 +1,20 @@
 // Runs a lesson or a review session in the browser. Plain DOM, no framework.
 import type { Phrase, Step, Form } from '../lib/types';
 import { checkArabic, checkArabizi, normArabic, type Mark } from '../lib/match';
-import { load, update, markPractised, type State } from '../lib/store';
+import { load, update, countAnswer, type State } from '../lib/store';
 import { review, isDue } from '../lib/srs';
+import { streak, dayKey } from '../lib/progress';
 
 type Opts = {
   steps: Step[];
   bank: Record<string, Phrase>;
-  mode: 'lesson' | 'review' | 'practice'; // practice: nothing is scheduled
+  mode: 'lesson' | 'review' | 'practice' | 'checkpoint'; // practice: nothing is scheduled; checkpoint: onFinish decides
   lessonId?: string;
   teaches?: string[];
   nextHref: string;
   nextLabel: string;
+  /** Checkpoints: called once at the end with every phrase's first-try result; returns what the done screen says. */
+  onFinish?: (r: { firstTry: Map<string, boolean>; right: number; total: number }) => { title: string; lines: string[]; nextHref: string; nextLabel: string; links?: { href: string; label: string }[] };
 };
 
 // ---------- tiny DOM helpers ----------
@@ -84,10 +87,12 @@ export function run(o: Opts) {
       if (!firstTry.has(id)) firstTry.set(id, right);
       else if (!right) firstTry.set(id, false);
     }
-    if (first) { scored++; if (right) scoredRight++; }
-    if (o.mode === 'review' && first) {
-      state = update((s) => { for (const id of ids) if (!s.cards[id] || isDue(s.cards[id])) s.cards[id] = review(s.cards[id], right); });
-    }
+    if (!first) return;
+    scored++; if (right) scoredRight++;
+    state = update((s) => {
+      countAnswer(s, right);
+      if (o.mode === 'review') for (const id of ids) if (!s.cards[id] || isDue(s.cards[id])) s.cards[id] = review(s.cards[id], right);
+    });
   };
 
   const setProgress = () => { bar.style.transform = `scaleX(${done / (done + queue.length || 1)})`; };
@@ -180,7 +185,7 @@ export function run(o: Opts) {
     });
     stage.replaceChildren(h('p', { class: 'prompt' }, prompt), shown, box);
     footer.className = 'footer';
-    footer.replaceChildren(h('div', { class: 'wrap' }, h('p', { class: 'small muted' }, 'Tap an answer.')));
+    footer.replaceChildren(h('div', { class: 'wrap' }, h('p', { class: 'small muted' }, matchMedia('(hover: hover) and (pointer: fine)').matches ? `Click or press 1 to ${options.length}.` : 'Tap an answer.')));
   }
 
   function match(step: Extract<Step, { type: 'match' }>) {
@@ -307,18 +312,25 @@ export function run(o: Opts) {
         }
         s.lessons[o.lessonId] = { done: Date.now(), firstTry: scoredRight, total };
       }
-      markPractised(s);
     });
+    const cp = o.onFinish?.({ firstTry, right: scoredRight, total });
+    if (cp) state = load();
+    const today = state.days[dayKey()]?.n ?? 0;
+    const target = state.settings.target;
+    const st = streak(state.days).days;
     const mark = document.querySelector('#done-mark')!.cloneNode(true) as SVGElement;
     mark.removeAttribute('id'); mark.removeAttribute('hidden');
     stage.replaceChildren(h('div', { class: 'stack', style: 'text-align:center' },
       mark,
-      h('h1', { class: 'h-xl' }, o.mode === 'lesson' ? 'Lesson done' : 'Review done'),
+      h('h1', { class: 'h-xl' }, cp ? cp.title : o.mode === 'lesson' ? 'Lesson done' : 'Review done'),
       total ? h('p', {}, `${scoredRight} of ${total} right first time.`) : null,
+      ...(cp ? cp.lines.map((l) => h('p', { class: 'muted small' }, l)) : []),
+      ...(cp?.links ?? []).map((l) => h('p', { class: 'small' }, h('a', { href: l.href }, l.label))),
       added ? h('p', { class: 'muted small' }, `${added} new phrases will come back for review tomorrow.`) : null,
-      h('p', { class: 'muted small' }, `${state.streak.days} day${state.streak.days === 1 ? '' : 's'} in a row.`)));
+      h('p', { class: 'muted small' }, today >= target ? `Today's target done: ${today} answers.` : `${today} of ${target} answers today.`),
+      h('p', { class: 'muted small' }, `${st} day${st === 1 ? '' : 's'} in a row.`)));
     footer.className = 'footer';
-    const go = h('a', { class: 'btn btn--accent btn--wide', href: o.nextHref }, o.nextLabel);
+    const go = h('a', { class: 'btn btn--accent btn--wide', href: cp?.nextHref ?? o.nextHref }, cp?.nextLabel ?? o.nextLabel);
     footer.replaceChildren(h('div', { class: 'wrap stack' }, go, h('a', { class: 'btn btn--quiet btn--wide', href: '/' }, 'Back to lessons')));
     go.focus({ preventScroll: true });
   }
@@ -333,6 +345,16 @@ export function run(o: Opts) {
     ({ teach, choose, listen: choose, match, build, type, pattern, dialogue } as Record<string, (s: never) => void>)[step.type](step as never);
     stage.classList.add('rise');
   }
+
+  // Keyboard: 1 to 9 pick an answer when there's a list of options.
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).matches('input, textarea')) return;
+    const n = Number(e.key);
+    if (!n) return;
+    const opts = [...stage.querySelectorAll<HTMLButtonElement>('.options .opt')];
+    const b = opts[n - 1];
+    if (b && !b.disabled) { e.preventDefault(); b.click(); }
+  });
 
   next();
 }

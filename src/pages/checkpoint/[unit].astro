@@ -1,0 +1,50 @@
+---
+// A unit's checkpoint: the test at the end of a unit, also taken early to test out of it.
+import Base from '../../layouts/Base.astro';
+import Runner from '../../components/Runner.astro';
+import { units, lessonUrl } from '../../lib/content';
+
+export function getStaticPaths() {
+  return units.map((u, i) => ({ params: { unit: u.id }, props: { unit: u, next: units[i + 1] } }));
+}
+const { unit, next } = Astro.props;
+const data = {
+  unitId: unit.id, title: unit.title, lessons: unit.lessonData, phrases: unit.phrases,
+  lessonLinks: Object.fromEntries(unit.lessonData.map((l) => [l.id, { href: lessonUrl(l.id), title: l.title }])),
+  next: next ? { href: lessonUrl(next.lessonData[0].id), label: `Start unit ${next.order}: ${next.title.toLowerCase()}` } : null,
+};
+---
+<Base title={`${unit.title} checkpoint`} bare>
+  <Runner title={`${unit.title} checkpoint`} />
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+</Base>
+<script>
+  import { run } from '../../scripts/runner';
+  import { update } from '../../lib/store';
+  import { pickPhrases, checkpointSteps, applyCheckpoint, PASS } from '../../lib/checkpoint';
+  import type { Lesson, Phrase } from '../../lib/types';
+
+  const d: { unitId: string; title: string; lessons: Lesson[]; phrases: Phrase[]; lessonLinks: Record<string, { href: string; title: string }>; next: { href: string; label: string } | null } = JSON.parse(document.getElementById('data')!.textContent!);
+  const bank = Object.fromEntries(d.phrases.map((p) => [p.id, p]));
+  const ids = pickPhrases(d.lessons);
+  run({
+    steps: checkpointSteps(ids), bank, mode: 'checkpoint', nextHref: '/', nextLabel: 'Back to lessons',
+    onFinish: ({ firstTry, right, total }) => {
+      let r = { passed: false, missed: [] as string[] };
+      update((s) => { r = applyCheckpoint(s, d.unitId, d.lessons, d.phrases, firstTry, right, total); });
+      const need = Math.ceil(total * PASS);
+      if (r.passed) return {
+        title: `${d.title}: passed`,
+        lines: [r.missed.length ? 'The ones you missed come back in review today.' : 'Every phrase in the unit is now in your review.', 'Lessons you skipped are marked done; you can still open them.'],
+        nextHref: d.next?.href ?? '/review/', nextLabel: d.next?.label ?? 'Go to review',
+      };
+      const lessons = d.lessons.filter((l) => l.teaches.some((id) => r.missed.includes(id)));
+      return {
+        title: 'Not this time',
+        lines: [`You need ${need} of ${total} to pass. These lessons cover what you missed:`],
+        links: lessons.map((l) => ({ href: d.lessonLinks[l.id].href, label: d.lessonLinks[l.id].title })),
+        nextHref: lessons[0] ? d.lessonLinks[lessons[0].id].href : '/', nextLabel: lessons[0] ? `Do ${lessons[0].title.toLowerCase()}` : 'Back to lessons',
+      };
+    },
+  });
+</script>
