@@ -1,5 +1,6 @@
 ---
 import '../styles/app.css';
+import Heron from '../components/Heron.astro';
 interface Props { title?: string; tab?: 'learn' | 'review' | 'phrases' | 'settings'; bare?: boolean; wide?: boolean }
 const { title, tab, bare = false, wide = false } = Astro.props;
 const tabs = [
@@ -28,10 +29,11 @@ const tabs = [
     </script>
   </head>
   <body>
+    <Heron corner={bare} />
     {bare ? <slot /> : (
       <>
         <header class="wrap wrap--wide top">
-          <a class="logo" href="/">Isti<em>kan</em></a>
+          <a class="logo" href="/">Isti<em>kan</em> <span class="ar logo__ar" lang="ar">استكان</span></a>
           <span class="spec top__streak" data-streak></span>
           <nav class="topnav" aria-label="Main">
             <ul>
@@ -52,8 +54,10 @@ const tabs = [
 <script>
   import { load, askPersist } from '../lib/store';
   import { streak } from '../lib/progress';
+  import { startHeron } from '../scripts/heron';
   const el = document.querySelector('[data-streak]');
   const n = streak(load().days).days;
   if (el && n > 0) el.textContent = `${n} day${n === 1 ? '' : 's'} in a row`;
   askPersist();
+  startHeron();
 </script>

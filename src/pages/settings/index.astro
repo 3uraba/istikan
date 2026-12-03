@@ -21,6 +21,7 @@ import { TARGETS } from '../../lib/progress';
         <label class="choice"><input type="radio" name="show" value="ar" /> <span>Arabic script only<br /><span class="xs muted">Arabizi hidden until you tap Show Arabizi.</span></span></label>
       </div>
       <label class="choice"><input type="checkbox" name="fade" /> <span>Fade out Arabizi as you learn<br /><span class="xs muted">Hides Arabizi for a phrase once you've got it right three times in review.</span></span></label>
+      <label class="choice"><input type="checkbox" name="heron" /> <span>Show the heron<br /><span class="xs muted">A small white heron that walks with you, hops when you're right and dozes when you stop.</span></span></label>
     </section>
     <section class="stack">
       <h2 class="h-l">Arabizi letters</h2>
@@ -56,6 +57,9 @@ import { TARGETS } from '../../lib/progress';
   document.querySelectorAll<HTMLInputElement>('input[name=target]').forEach((r) => { r.checked = Number(r.value) === s.settings.target; r.addEventListener('change', () => update((x) => { x.settings.target = Number(r.value); })); });
   fade.checked = s.settings.fade;
   fade.addEventListener('change', () => update((x) => { x.settings.fade = fade.checked; }));
+  const heron = document.querySelector<HTMLInputElement>('input[name=heron]')!;
+  heron.checked = s.settings.heron;
+  heron.addEventListener('change', () => { update((x) => { x.settings.heron = heron.checked; }); const h = document.querySelector<HTMLElement>('[data-heron]'); if (h && !heron.checked) h.hidden = true; });
   document.querySelector('[data-export]')!.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(update((x) => { x.lastBackup = Date.now(); }), null, 2)], { type: 'application/json' });
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `istikan-backup-${new Date().toLocaleDateString('en-CA')}.json` });

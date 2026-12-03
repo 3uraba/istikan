@@ -1,199 +1,119 @@
 ---
+// Home, laid out like a notebook spread: today on the left page (the istikan fills with the day's
+// answers), the contents of the course on the right. Phones get one column, today first.
 import Base from '../layouts/Base.astro';
-import { units, lessonUrl, variety } from '../lib/content';
-import { TARGETS } from '../lib/progress';
-const course = units.map((u) => ({ id: u.id, order: u.order, title: u.title, lessons: u.lessonData.map((l, i) => ({ id: l.id, href: lessonUrl(l.id), title: `${i + 1}. ${l.title}`, name: l.title, teaches: l.teaches })), checkpoint: `/checkpoint/${u.id}/` }));
+import Glass from '../components/Glass.astro';
+import { units, lessonUrl } from '../lib/content';
+const course = units.map((u) => ({
+  id: u.id, order: u.order, title: u.title, checkpoint: `/checkpoint/${u.id}/`,
+  lessons: u.lessonData.map((l, i) => ({ id: l.id, href: lessonUrl(l.id), n: i + 1, name: l.title, minutes: l.minutes, teaches: l.teaches })),
+}));
+const phrases = units.flatMap((u) => u.phrases.map((p) => ({ id: p.id, ar: p.ar, arabizi: p.arabizi, en: p.en, unit: u.id })));
+const first = course[0].lessons[0];
 ---
 <Base tab="learn" wide>
-  <div class="home">
-    <section class="hero">
-      <p class="small muted" data-date>{variety}</p>
-      <h1 class="display" data-headline>Next up: <em>{course[0].lessons[0].name.toLowerCase()}.</em></h1>
-      <div class="hero__cta">
-        <a class="btn" href={course[0].lessons[0].href} data-next>Start the first lesson</a>
-        <p class="small muted" data-next-sub>Short lessons in Arabic script, Arabizi and English.</p>
-      </div>
-    </section>
+  <div class="spread">
+    <section class="today" aria-label="Today">
+      <p class="spec" data-date>Today</p>
 
-    <aside class="home__side">
-      <section class="card today" aria-label="Today">
-        <div class="today__stat"><span class="today__num" data-streak-num>0</span><span class="xs muted">day streak</span></div>
-        <div>
-          <div class="today__head"><span class="xs muted">Today</span><span class="xs" data-goal-text>0 / 20</span></div>
-          <div class="today__bar" aria-hidden="true"><i data-goal-bar></i></div>
-          <p class="xs muted today__note" data-goal-note>Answers count towards your daily target.</p>
+      <div class="cup">
+        <Glass id="home" />
+        <div class="cup__text">
+          <p class="cup__count"><span data-count>0</span> <span class="cup__of">of <span data-target>20</span></span></p>
+          <p class="small muted" data-goal-note>answers today. The glass fills as you go.</p>
+          <p class="small cup__streak"><em data-streak-num>0 days</em> in a row</p>
+          <ol class="dots" data-week aria-label="This week"></ol>
+          <p class="xs muted" data-frozen hidden>The dashed day was forgiven: one missed day a week doesn't break your streak.</p>
         </div>
-        <a class="btn btn--quiet btn--wide today__btn" href="/review/" data-review>Daily review</a>
-      </section>
+      </div>
 
-      <section class="card week" aria-labelledby="h-week">
-        <div class="week__head"><h2 class="spec" id="h-week">Your week</h2><span class="xs muted" data-week-total></span></div>
-        <ol class="week__bars" data-week aria-hidden="true"></ol>
-        <p class="xs muted" data-frozen hidden>The dashed day was forgiven: one missed day a week doesn't break your streak.</p>
-        <dl class="week__stats">
-          <div><dt class="xs muted">Right this week</dt><dd data-week-acc>none yet</dd></div>
-          <div><dt class="xs muted">Phrases known</dt><dd data-known>0</dd></div>
-        </dl>
-      </section>
+      <div class="next">
+        <p class="spec" data-next-kicker>Next</p>
+        <h1 class="h-xl" data-next-title>{first.name}</h1>
+        <p class="small muted" data-next-sub>Unit 1, lesson 1 · {first.teaches.length} new phrases · {first.minutes} min</p>
+        <div class="btns">
+          <a class="btn btn--accent" href={first.href} data-next>Start</a>
+          <a class="btn btn--quiet" href="/review/?all" data-review>Practise</a>
+        </div>
+      </div>
 
-      <section class="card stack" data-keep hidden>
-        <h2 class="spec">Keep your progress</h2>
+      <div class="pod" data-pod>
+        <p class="spec">Phrase of the day</p>
+        <p class="ar pod__ar" lang="ar" data-pod-ar></p>
+        <p><strong data-pod-az></strong> <span class="muted" data-pod-en></span></p>
+      </div>
+
+      <section class="keep stack" data-keep hidden>
+        <p class="spec">Keep your progress</p>
         <p class="small" data-install hidden>Safari can clear a website's saved progress after a week without a visit. Add Istikan to your home screen: tap Share, then Add to Home Screen.</p>
         <p class="small" data-backup hidden></p>
-        <div class="keep__btns">
+        <div class="btns">
           <a class="btn btn--quiet" href="/settings/#backup" data-backup-btn hidden>Save a backup</a>
           <button class="btn btn--quiet" type="button" data-install-hide hidden>Done that</button>
         </div>
       </section>
-    </aside>
+    </section>
 
-    <div class="home__main">
-      <section class="tiles" aria-label="Practise">
-        <a class="tile tile--feature" href={course[0].lessons[0].href} data-feature>
-          <span class="spec tile__kicker" data-feature-kicker>Next lesson</span>
-          <span class="tile__title" data-feature-title>{course[0].lessons[0].name}</span>
-          <span class="tile__sub" data-feature-sub>About 6 minutes</span>
-          <span class="tile__go">Start</span>
-        </a>
-        <a class="tile" href="/review/">
-          <span class="spec tile__kicker">Daily review</span>
-          <span class="tile__title" data-tile-due>Nothing due</span>
-          <span class="tile__sub">Up to 15 phrases</span>
-        </a>
-        <a class="tile" href={course[0].checkpoint} data-tile-check>
-          <span class="spec tile__kicker">Checkpoint</span>
-          <span class="tile__title" data-tile-check-title>Test out of unit 1</span>
-          <span class="tile__sub">12 questions, pass with 10</span>
-        </a>
-        <a class="tile" href="/phrasebook/">
-          <span class="spec tile__kicker">Phrasebook</span>
-          <span class="tile__title">Every phrase</span>
-          <span class="tile__sub">Search, with notes on use</span>
-        </a>
-        <a class="tile" href="/review/?all">
-          <span class="spec tile__kicker">Practise</span>
-          <span class="tile__title">Mixed round</span>
-          <span class="tile__sub">Anything you've started</span>
-        </a>
-        <a class="tile tile--target" href="/settings/">
-          <span class="spec tile__kicker">Daily target</span>
-          <span class="tile__title" data-tile-target>20 answers</span>
-          <span class="tile__sub">Change it in Settings</span>
-        </a>
-      </section>
-
+    <section class="contents" aria-labelledby="h-contents">
+      <h2 class="spec" id="h-contents">Contents</h2>
       {units.map((u) => (
         <section class="unit" data-unit={u.id}>
-          <div class="unit__head">
-            <div>
-              <p class="spec">Unit {u.order} · <span data-unit-count>0 of {u.lessonData.length}</span></p>
-              <h2 class="h-xl">{u.title}</h2>
-              <p class="muted small">{u.summary}</p>
-            </div>
-            <div class="cando">
-              <p class="spec">By the end you can</p>
-              <ul class="small">{u.canDo.map((c) => <li>{c}</li>)}</ul>
-            </div>
-          </div>
-          <ol class="rows">
+          <p class="unit__h"><span class="h-l">{u.order} · {u.title}</span><span class="spec" data-unit-count>0 of {u.lessonData.length}</span></p>
+          <ul class="cando xs muted">{u.canDo.map((c) => <li>{c}</li>)}</ul>
+          <ol class="toc">
             {u.lessonData.map((l, i) => (
-              <li>
-                <a class="row" href={lessonUrl(l.id)} data-lesson={l.id}>
-                  <span>
-                    <span class="row__title">{i + 1}. {l.title}</span><br />
-                    <span class="row__meta">{l.minutes} min · {l.teaches.length ? `${l.teaches.length} phrases` : 'mixed practice'}</span>
-                  </span>
-                  <span class="dot" aria-hidden="true"></span>
-                </a>
-              </li>
+              <li><a href={lessonUrl(l.id)} data-lesson={l.id}><span class="toc__t">{i + 1}. {l.title}</span><i aria-hidden="true"></i><span class="spec toc__s">{l.minutes} min</span></a></li>
             ))}
-            <li>
-              <a class="row row--check" href={`/checkpoint/${u.id}/`} data-check={u.id}>
-                <span>
-                  <span class="row__title">Checkpoint</span><br />
-                  <span class="row__meta" data-check-meta>12 questions · pass to finish the unit, or take it now to test out</span>
-                </span>
-                <span class="dot" aria-hidden="true"></span>
-              </a>
-            </li>
+            <li class="toc__cp"><a href={`/checkpoint/${u.id}/`} data-check={u.id}><span class="toc__t">Checkpoint</span><i aria-hidden="true"></i><span class="spec toc__s">test out</span></a></li>
           </ol>
         </section>
       ))}
-      <p class="xs muted">Phrases marked <span class="label label--check">check</span> still need a native speaker to confirm them. <a href="/check/">See the list</a>.</p>
-    </div>
+      <p class="xs muted note">Phrases marked <span class="label label--check">check</span> still need a native speaker to confirm them. <a href="/check/">See the list</a>.</p>
+    </section>
   </div>
-  <script type="application/json" id="course" set:html={JSON.stringify({ course, targets: TARGETS })} />
+  <script type="application/json" id="home-data" set:html={JSON.stringify({ course, phrases })} />
 </Base>
 
 <style>
-  /* Phones: one column, the stats split up so lessons aren't pushed far down. */
-  .home { display: flex; flex-direction: column; gap: var(--s-3); }
-  .hero { order: 0; display: grid; gap: var(--s-3); padding-block: var(--s-4) var(--s-3); }
-  .home__side { display: contents; }
-  .today { order: 1; }
-  [data-keep] { order: 2; }
-  .home__main { order: 3; min-width: 0; margin-top: var(--s-4); }
-  .week { order: 4; }
-  .tile.tile--target { display: none; }
-  .display { font-family: var(--display); font-size: var(--t-display); font-weight: var(--w-display); line-height: var(--lh-tight); letter-spacing: var(--track-display); font-variation-settings: 'SOFT' 100; text-wrap: balance; max-width: 16ch; }
-  .display em { font-style: italic; font-weight: var(--w-accent); color: var(--accent); }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; margin-top: var(--s-2); }
+  .spread { display: grid; gap: var(--s-6); padding-block: var(--s-4) var(--s-6); }
+  .today { display: grid; gap: var(--s-5); align-content: start; }
+  .cup { display: flex; gap: var(--s-4); align-items: center; }
+  .cup__text { display: grid; gap: var(--s-1); min-width: 0; }
+  .cup__count { font-family: var(--display); font-size: var(--t-display); font-weight: var(--w-display); line-height: var(--lh-one); font-variation-settings: 'SOFT' 100; }
+  .cup__of { font-size: var(--t-xl); color: var(--muted); }
+  .cup__streak em { font-family: var(--display); font-size: var(--t-l); font-style: italic; color: var(--accent); }
+  .dots { display: flex; gap: var(--s-2); margin-top: var(--s-2); }
+  .dots :global(li) { display: grid; justify-items: center; gap: var(--s-1); }
+  .dots :global(i) { display: block; width: var(--s-3); height: var(--s-3); border-radius: var(--r-pill); border: var(--focus) solid var(--line); }
+  .dots :global(.is-part i) { border-color: var(--accent); }
+  .dots :global(.is-met i) { border-color: var(--accent); background: var(--accent); }
+  .dots :global(.is-frozen i) { border-style: dashed; border-color: var(--muted); }
+  .dots :global(span) { font-family: var(--mono); font-size: var(--t-xs); color: var(--muted); }
+  .dots :global(.is-today span) { color: var(--ink); font-weight: var(--w-strong); }
 
-  .card { background: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--r-l); padding: var(--s-4); }
-  .today { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3) var(--s-4); align-items: center; }
-  .today__stat { display: grid; justify-items: center; gap: var(--stat-gap); }
-  .today__num { font-family: var(--display); font-size: var(--t-xl); font-weight: var(--w-display); line-height: var(--lh-one); color: var(--accent); }
-  .today__head { display: flex; justify-content: space-between; margin-bottom: var(--s-2); }
-  .today__bar { height: var(--goal); border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
-  .today__bar i { display: block; height: 100%; background: var(--right); transform: scaleX(0); transform-origin: left; transition: transform var(--d-slow) var(--ease); }
-  .today__note { margin-top: var(--s-2); }
-  .today__btn { grid-column: 1 / -1; }
+  .next, .pod, .keep { padding-top: var(--s-4); border-top: var(--hair) solid var(--line); }
+  .next { display: grid; gap: var(--s-2); }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+  .pod { display: grid; gap: var(--s-2); }
+  .pod__ar { font-size: var(--t-ar-l); text-align: right; }
 
-  .week { display: grid; gap: var(--s-3); }
-  .week__head { display: flex; justify-content: space-between; align-items: baseline; }
-  .week__bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-2); align-items: end; height: var(--week-box); }
-  .week__bars :global(li) { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-1); height: 100%; text-align: center; }
-  .week__bars :global(i) { display: block; height: calc(var(--h, 0) * var(--week-h)); min-height: var(--week-min); border-radius: var(--r-s); background: var(--line); }
-  .week__bars :global(.is-part i) { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-  .week__bars :global(.is-met i) { background: var(--accent); }
-  .week__bars :global(.is-frozen i) { height: var(--week-h); background: transparent; border: var(--hair) dashed var(--muted); }
-  .week__bars :global(span) { font-size: var(--t-xs); color: var(--muted); }
-  .week__bars :global(.is-today span) { color: var(--ink); font-weight: var(--w-strong); }
-  .week__stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin: 0; padding-top: var(--s-3); border-top: var(--hair) solid var(--line); }
-  .week__stats dd { margin: 0; font-family: var(--display); font-size: var(--t-l); font-weight: var(--w-display); }
-  .keep__btns { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .unit { margin-top: var(--s-5); }
+  .unit__h { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+  .cando { display: grid; gap: var(--stat-gap); margin: var(--s-1) 0 var(--s-2); }
+  .unit.is-passed .cando { color: var(--right); }
+  .toc a { display: flex; align-items: baseline; gap: var(--s-2); min-height: var(--tap); padding-block: var(--s-2); text-decoration: none; }
+  .toc i { flex: 1; min-width: var(--s-4); border-bottom: var(--hair) dotted var(--muted); }
+  @media (hover: hover) { .toc a:hover .toc__t { text-decoration: underline; } }
+  .toc a.is-done .toc__s { color: var(--right); }
+  .toc a.is-next .toc__t { color: var(--accent); font-weight: var(--w-strong); }
+  .toc__cp .toc__t { font-family: var(--display); font-style: italic; font-variation-settings: 'SOFT' 100; }
+  .note { margin-top: var(--s-5); }
 
-  .tiles { display: grid; gap: var(--s-3); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--s-6); }
-  .tile { display: grid; align-content: start; gap: var(--s-1); min-height: var(--tile-min); padding: var(--s-3) var(--s-4); text-decoration: none; background: var(--surface); border: var(--hair) solid var(--line); border-radius: var(--r-l); transition: transform var(--d-fast) var(--ease-back); }
-  .tile:active { transform: scale(0.98); }
-  @media (hover: hover) { .tile:hover { transform: translateY(calc(-1 * var(--s-1))); } }
-  .tile__title { font-family: var(--display); font-size: var(--t-l); font-weight: var(--w-display); line-height: var(--lh-snug); font-variation-settings: 'SOFT' 100; }
-  .tile__sub { font-size: var(--t-xs); color: var(--muted); }
-  .tile--feature { grid-column: 1 / -1; min-height: var(--tile-feature); background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .tile--feature .tile__kicker, .tile--feature .tile__sub { color: color-mix(in srgb, var(--paper) 70%, transparent); }
-  .tile--feature .tile__title { font-size: var(--t-xl); }
-  .tile__go { align-self: end; justify-self: start; margin-top: var(--s-3); padding: var(--s-2) var(--s-4); border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font-weight: var(--w-strong); font-size: var(--t-s); }
-
-  .unit { margin-bottom: var(--s-6); }
-  .home__main > .xs { margin-bottom: var(--s-5); }
-  .unit__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-4); }
-  .cando ul { display: grid; gap: var(--s-1); margin-top: var(--s-2); }
-  .cando li { padding-left: var(--s-3); border-left: var(--focus) solid var(--line); }
-  .cando li.is-done { border-left-color: var(--right); }
-  .row--check .row__title { font-family: var(--display); font-variation-settings: 'SOFT' 100; }
-  .row.is-next .row__title { color: var(--accent); }
-
-  @media (min-width: 48rem) { /* check-style-ignore */
-    .tile.tile--target { display: grid; }
-    .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .tile--feature { grid-column: span 2; grid-row: span 2; }
-    .unit__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
-  }
   @media (min-width: 64rem) { /* check-style-ignore */
-    .home { display: grid; gap: 0 var(--s-6); grid-template-columns: minmax(0, 1fr) var(--sidebar); grid-template-areas: 'hero side' 'main side'; align-items: start; }
-    .hero { grid-area: hero; padding-block: var(--s-6) var(--s-5); }
-    .home__side { grid-area: side; display: grid; gap: var(--s-3); align-content: start; position: sticky; top: var(--s-4); padding-top: var(--s-6); }
-    .home__main { grid-area: main; margin-top: 0; }
+    .spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding-top: var(--s-5); }
+    .today { padding-right: var(--s-6); border-right: var(--hair) solid var(--line); }
+    .contents { padding-left: var(--s-6); }
+    .unit:first-of-type { margin-top: var(--s-3); }
   }
 </style>
 
@@ -202,128 +122,103 @@ const course = units.map((u) => ({ id: u.id, order: u.order, title: u.title, les
   import { dueIds } from '../lib/srs';
   import { streak, week, dayKey } from '../lib/progress';
 
-  type L = { id: string; href: string; title: string; name: string; teaches: string[] };
-  type U = { id: string; order: number; title: string; lessons: L[]; checkpoint: string };
-  const { course } = JSON.parse(document.getElementById('course')!.textContent!) as { course: U[] };
+  type L = { id: string; href: string; n: number; name: string; minutes: number; teaches: string[] };
+  type U = { id: string; order: number; title: string; checkpoint: string; lessons: L[] };
+  type P = { id: string; ar: string; arabizi: string; en: string; unit: string };
+  const { course, phrases } = JSON.parse(document.getElementById('home-data')!.textContent!) as { course: U[]; phrases: P[] };
   const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
-  const s = load();
   const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const s = load();
 
-  // Date line
-  const now = new Date();
-  $('[data-date]').textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('[data-date]').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
-  // Course progress: lessons done, checkpoints passed, the next thing to do.
-  let next: { lesson?: L; unit: U; check?: boolean } | null = null;
+  // ---- contents: done, tested out, next, checkpoints ----
+  let next: { unit: U; lesson?: L } | null = null;
   for (const u of course) {
     const sec = $(`[data-unit="${u.id}"]`);
     let done = 0;
     for (const l of u.lessons) {
-      const row = $(`[data-lesson="${l.id}"]`, sec);
+      const a = $(`[data-lesson="${l.id}"]`, sec);
       const rec = s.lessons[l.id];
-      if (rec) { done++; row.querySelector('.dot')!.classList.add('dot--done'); row.querySelector('.row__meta')!.append(rec.tested ? ' · tested out' : ' · done'); }
-      else if (!next) { next = { lesson: l, unit: u }; row.classList.add('is-next'); }
+      if (rec) { done++; a.classList.add('is-done'); $('.toc__s', a).textContent = rec.tested ? 'tested out' : 'done'; }
+      else if (!next) { next = { unit: u, lesson: l }; a.classList.add('is-next'); $('.toc__s', a).textContent = 'next'; }
     }
-    $('[data-unit-count]', sec).textContent = `${done} of ${u.lessons.length} lessons`;
+    $('[data-unit-count]', sec).textContent = `${done} of ${u.lessons.length}`;
     const cp = s.units[u.id];
-    const crow = $(`[data-check="${u.id}"]`, sec);
-    if (cp?.passed) {
-      crow.querySelector('.dot')!.classList.add('dot--done');
-      $('[data-check-meta]', crow).textContent = `Passed · best ${cp.best} of ${cp.total}`;
-      sec.querySelectorAll('.cando li').forEach((li) => li.classList.add('is-done'));
-    } else {
-      if (cp) $('[data-check-meta]', crow).textContent = `Best so far ${cp.best} of ${cp.total} · pass with 10`;
-      if (!next) { next = { unit: u, check: true }; crow.classList.add('is-next'); }
+    const ca = $(`[data-check="${u.id}"]`, sec);
+    if (cp?.passed) { sec.classList.add('is-passed'); ca.classList.add('is-done'); $('.toc__s', ca).textContent = `passed ${cp.best}/${cp.total}`; }
+    else {
+      if (done) $('.toc__s', ca).textContent = cp ? `best ${cp.best}/${cp.total}` : '12 questions';
+      if (!next) { next = { unit: u }; ca.classList.add('is-next'); }
     }
   }
 
-  // Headline, button and feature tile
+  // ---- next up ----
   const due = dueIds(s.cards).length;
-  const started = Object.keys(s.lessons).length > 0;
-  const headline = $('[data-headline]');
+  const n = next as { unit: U; lesson?: L } | null;
   const btn = $<HTMLAnchorElement>('[data-next]');
-  const sub = $('[data-next-sub]');
-  const feature = $<HTMLAnchorElement>('[data-feature]');
-  const greet = now.getHours() < 12 ? 'Morning.' : now.getHours() < 18 ? 'Afternoon.' : 'Evening.';
-  const n = next as { lesson?: L; unit: U; check?: boolean } | null;
-  if (due > 0) {
-    headline.innerHTML = `${greet} <em>${plural(due, 'phrase')}</em> due for review.`;
-    btn.textContent = 'Review now'; btn.href = '/review/';
-    sub.textContent = n?.lesson ? `Then: ${n.lesson.name.toLowerCase()}.` : '';
-  } else if (n?.lesson) {
-    headline.innerHTML = `${greet} Next up: <em></em>`;
-    headline.querySelector('em')!.textContent = `${n.lesson.name.toLowerCase()}.`;
-    btn.textContent = started ? `Carry on with lesson ${n.lesson.title.split('.')[0]}` : 'Start the first lesson';
-    btn.href = n.lesson.href;
-    sub.textContent = started ? `Unit ${n.unit.order}, ${n.unit.title.toLowerCase()}.` : 'Already know some? Take the checkpoint to test out.';
-  } else if (n?.check) {
-    headline.innerHTML = `${greet} Time for the <em>${n.unit.title.toLowerCase()} checkpoint.</em>`;
-    btn.textContent = 'Take the checkpoint'; btn.href = n.unit.checkpoint; sub.textContent = '12 questions, pass with 10.';
-  } else {
-    headline.innerHTML = `${greet} <em>Nothing due.</em> Every unit is done.`;
-    btn.textContent = 'Practise anyway'; btn.href = '/review/?all'; sub.textContent = 'New units are on the way.';
-  }
+  const rev = $<HTMLAnchorElement>('[data-review]');
+  const started = Object.keys(s.lessons).length > 0;
   if (n?.lesson) {
-    feature.href = n.lesson.href;
-    $('[data-feature-kicker]').textContent = `Unit ${n.unit.order} · lesson ${n.lesson.title.split('.')[0]}`;
-    $('[data-feature-title]').textContent = n.lesson.name;
-    $('[data-feature-sub]').textContent = n.lesson.teaches.length ? `${plural(n.lesson.teaches.length, 'new phrase')}` : 'Mixed practice';
-  } else if (n?.check) {
-    feature.href = n.unit.checkpoint;
-    $('[data-feature-kicker]').textContent = `Unit ${n.unit.order}`;
-    $('[data-feature-title]').textContent = 'Checkpoint';
-    $('[data-feature-sub]').textContent = '12 questions, pass with 10';
+    $('[data-next-kicker]').textContent = started ? 'Next' : 'Start here';
+    $('[data-next-title]').textContent = n.lesson.name;
+    $('[data-next-sub]').textContent = `Unit ${n.unit.order}, lesson ${n.lesson.n} · ${n.lesson.teaches.length ? plural(n.lesson.teaches.length, 'new phrase') : 'mixed practice'} · ${n.lesson.minutes} min`;
+    btn.textContent = started ? 'Continue' : 'Start'; btn.href = n.lesson.href;
+  } else if (n) {
+    $('[data-next-kicker]').textContent = `Unit ${n.unit.order}`;
+    $('[data-next-title]').textContent = 'Checkpoint';
+    $('[data-next-sub]').textContent = '12 questions, pass with 10.';
+    btn.textContent = 'Take the checkpoint'; btn.href = n.unit.checkpoint;
   } else {
-    feature.href = '/review/?all';
-    $('[data-feature-kicker]').textContent = 'All done';
-    $('[data-feature-title]').textContent = 'Mixed practice';
-    $('[data-feature-sub]').textContent = 'Keep phrases fresh';
+    $('[data-next-kicker]').textContent = 'All done';
+    $('[data-next-title]').textContent = 'Every unit is finished';
+    $('[data-next-sub]').textContent = 'Keep phrases fresh while new units are written.';
+    btn.textContent = 'Practise'; btn.href = '/review/?all';
   }
-  $('[data-tile-due]').textContent = due ? `${plural(due, 'phrase')} due` : 'Nothing due';
-  const firstOpen = course.find((u) => !s.units[u.id]?.passed);
-  if (firstOpen) {
-    $<HTMLAnchorElement>('[data-tile-check]').href = firstOpen.checkpoint;
-    const begun = firstOpen.lessons.some((l) => s.lessons[l.id]);
-    $('[data-tile-check-title]').textContent = begun ? `Finish unit ${firstOpen.order}` : `Test out of unit ${firstOpen.order}`;
-  } else {
-    const last = course[course.length - 1];
-    $<HTMLAnchorElement>('[data-tile-check]').href = last.checkpoint;
-    $('[data-tile-check-title]').textContent = `Retake unit ${last.order}`;
-  }
+  if (due) { rev.textContent = `Review ${due} due`; rev.href = '/review/'; }
+  else if (!started) $('[data-next-sub]').append(' Already know some? Take a checkpoint to test out.');
 
-  // Today, streak and week
+  // ---- today: the istikan, streak, week ----
   const target = s.settings.target;
-  $('[data-tile-target]').textContent = `${target} answers`;
   const today = s.days[dayKey()]?.n ?? 0;
   const st = streak(s.days);
-  $('[data-streak-num]').textContent = String(st.days);
-  $('[data-goal-text]').textContent = `${Math.min(today, target)} / ${target}`;
-  requestAnimationFrame(() => { $('[data-goal-bar]').style.transform = `scaleX(${Math.min(1, today / target)})`; });
-  $('[data-goal-note]').textContent = today >= target ? 'Target done for today.' : st.days > 0 && !st.today ? `Answer one question today to keep your ${plural(st.days, 'day')}.` : `${target - today} answers to go. Change the target in Settings.`;
-  const review = $<HTMLAnchorElement>('[data-review]');
-  if (due) { review.textContent = `Review ${plural(due, 'phrase')}`; review.classList.replace('btn--quiet', 'btn--accent'); }
+  $('[data-count]').textContent = String(today);
+  $('[data-target]').textContent = String(target);
+  const level = Math.min(1, today / target);
+  const TOP = 26, BOTTOM = 147;
+  requestAnimationFrame(() => {
+    $<SVGGElement>('[data-tea]').style.transform = `translateY(${-(BOTTOM - TOP) * level}px)`;
+    $<SVGGElement>('[data-steam]').setAttribute('opacity', level >= 1 ? '1' : '0');
+  });
+  $('[data-goal-note]').textContent = today >= target
+    ? 'answers today. Target done; the tea is ready.'
+    : st.days > 0 && !st.today ? `answers today. One answer keeps your ${plural(st.days, 'day')} going.` : 'answers today. The glass fills as you go.';
+  $('[data-streak-num]').textContent = plural(st.days, 'day');
   const days = week(s.days, target);
-  const max = Math.max(target, ...days.map((d) => d.n));
   $('[data-week]').replaceChildren(...days.map((d) => {
     const li = document.createElement('li');
     li.className = [d.met && 'is-met', !d.met && d.n > 0 && 'is-part', st.frozen.includes(d.key) && 'is-frozen', d.isToday && 'is-today'].filter(Boolean).join(' ');
     li.innerHTML = '<i></i><span></span>';
-    li.querySelector('i')!.style.setProperty('--h', String(d.n / max));
     li.querySelector('span')!.textContent = d.label;
+    li.title = `${d.n} answers`;
     return li;
   }));
   $('[data-frozen]').hidden = !days.some((d) => st.frozen.includes(d.key));
-  const met = days.filter((d) => d.met).length;
-  $('[data-week-total]').textContent = `target hit ${met} of 7 days`;
-  const answered = days.reduce((a, d) => a + d.n, 0);
-  if (answered) $('[data-week-acc]').textContent = `${Math.round((100 * days.reduce((a, d) => a + d.right, 0)) / answered)}%`;
-  $('[data-known]').textContent = String(Object.values(s.cards).filter((c) => c.box >= 3).length);
 
-  // Keep progress: home-screen prompt on iPhone Safari, and a backup reminder once there's something to lose.
+  // ---- phrase of the day: one you've met if possible, the same all day ----
+  const met = phrases.filter((p) => s.cards[p.id]);
+  const pool = met.length ? met : phrases.filter((p) => p.unit === course[0].id);
+  let h = 0;
+  for (const c of dayKey()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const pod = pool[h % pool.length];
+  $('[data-pod-ar]').textContent = pod.ar;
+  $('[data-pod-az]').textContent = pod.arabizi;
+  $('[data-pod-en]').textContent = pod.en;
+
+  // ---- keep your progress ----
   const keep = $('[data-keep]');
   const showInstall = isIOS() && !isStandalone() && !s.settings.hideInstall;
-  const hasProgress = Object.keys(s.cards).length > 0;
-  const stale = hasProgress && Date.now() - s.lastBackup > 7 * 86_400_000;
+  const stale = Object.keys(s.cards).length > 0 && Date.now() - s.lastBackup > 7 * 86_400_000;
   if (showInstall) { $('[data-install]').hidden = false; $('[data-install-hide]').hidden = false; }
   if (stale) {
     $('[data-backup]').hidden = false; $('[data-backup-btn]').hidden = false;

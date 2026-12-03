@@ -16,7 +16,7 @@ const RULES = [
   [/(line-height|letter-spacing|font-weight)\s*:\s*-?[\d.]+\s*[;}]/, 'raw line-height, letter-spacing or weight (use a token)'],
   [/box-shadow\s*:(?!\s*none)/, 'shadow (the look has none)'],
   [/gradient\(/, 'gradient (the look has none)'],
-  [/@keyframes(?!\s+(rise|shake|settle)\b)/, 'new keyframes (only rise, shake, settle)'],
+  [/@keyframes(?!\s+(rise|shake|settle|heron-[a-z]+)\b)/, 'new keyframes (only rise, shake, settle, and heron-* for the heron)'],
   [/(transition|animation)(-property)?\s*:[^;]*\b(width|height|top|left|margin|padding|background|color)\b/, 'animates layout or colour (only transform and opacity)'],
 ];
 

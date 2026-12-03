@@ -55,7 +55,11 @@
   --s-6: 4rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --max: 40rem;
-  --max-wide: 78rem;   /* desktop pages, like the CS revision site */
+  --max-wide: 78rem;
+  --glass-w: 6.5rem;   /* istikan on home */
+  --heron-w: 3.4rem;   /* heron on most pages */
+  --heron-w-s: 2.4rem; /* heron in the corner during lessons */
+  --tabbar: 4.25rem;   /* room above the phone tab bar */   /* desktop pages, like the CS revision site */
   --sidebar: 22rem;
   --tile-min: 7.5rem;
   --tile-feature: 12rem;
@@ -84,4 +88,7 @@
   --d-fast: 180ms;
   --d-base: 420ms;
   --d-slow: 900ms;
+  --d-step: 380ms;     /* heron: one stride */
+  --d-hop: 520ms;      /* heron: hop or flap */
+  --d-breathe: 3600ms; /* heron: idle breathing and dozing */
 }

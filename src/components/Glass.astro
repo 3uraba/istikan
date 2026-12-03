@@ -1,0 +1,44 @@
+---
+// The daily target as an istikan: tulip-shaped Iraqi tea glass with a gold rim, on a saucer.
+// Tea fills to `level` (0 to 1); steam rises once the day's target is met.
+// The home script updates it live through data-tea and data-steam.
+interface Props { level?: number; id?: string }
+const { level = 0, id = 'g' } = Astro.props;
+const L = Math.max(0, Math.min(1, level));
+const TEA_TOP = 26;
+const TEA_BOTTOM = 147;
+const y = TEA_BOTTOM - (TEA_BOTTOM - TEA_TOP) * L;
+const body = 'M27 18 C29 40 45 52 45 70 C45 86 31 98 32 119 C33 140 48 148 60 148 C72 148 87 140 88 119 C89 98 75 86 75 70 C75 52 91 40 93 18 Z';
+---
+<svg class="glass" viewBox="0 0 120 176" data-glass role="img" aria-label="Today's target">
+  <defs><clipPath id={`${id}-in`}><path d={body} /></clipPath></defs>
+  <g class="glass__steam" data-steam opacity={L >= 1 ? 1 : 0}>
+    <path d="M50 12 c-4 -5 4 -8 0 -13" /><path d="M62 10 c-4 -5 4 -8 0 -13" /><path d="M74 12 c-4 -5 4 -8 0 -13" />
+  </g>
+  <ellipse class="glass__saucer" cx="60" cy="163" rx="50" ry="8" />
+  <ellipse class="glass__saucer-in" cx="60" cy="161" rx="30" ry="4" />
+  <path class="glass__foot" d="M49 148 h22 l3 8 h-28 z" />
+  <g clip-path={`url(#${id}-in)`}>
+    <g class="glass__level" data-tea style={`transform: translateY(${y - TEA_BOTTOM}px)`}>
+      <rect class="glass__tea" x="0" y={TEA_BOTTOM + 1} width="120" height="160" />
+      <rect class="glass__surface" x="0" y={TEA_BOTTOM + 1} width="120" height="2.5" />
+    </g>
+  </g>
+  <path class="glass__line" d={body} />
+  <path class="glass__shine" d="M35 28 C38 44 50 54 50 70 M38 104 C36 112 36 122 39 132" />
+  <ellipse class="glass__rim" cx="60" cy="18" rx="33" ry="3.5" />
+</svg>
+<style>
+  .glass { display: block; width: var(--glass-w); flex: none; overflow: visible; }
+  .glass__line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+  .glass__tea { fill: var(--accent); }
+  .glass__surface { fill: var(--surface); opacity: 0.45; }
+  .glass__level { transition: transform var(--d-slow) var(--ease); }
+  .glass__shine { fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; opacity: 0.7; }
+  .glass__rim { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+  .glass__foot { fill: var(--surface); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+  .glass__saucer { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+  .glass__saucer-in { fill: none; stroke: var(--line); stroke-width: 2; }
+  .glass__steam { transition: opacity var(--d-slow) var(--ease); }
+  .glass__steam path { fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; opacity: 0.5; }
+</style>

@@ -3,7 +3,7 @@ import type { Card } from './srs';
 import { dayKey, logAnswer, type DayLog } from './progress';
 
 export type Show = 'both' | 'arabizi' | 'ar';
-export type Settings = { show: Show; fade: boolean; target: number; hideInstall: boolean };
+export type Settings = { show: Show; fade: boolean; target: number; hideInstall: boolean; heron: boolean };
 export type State = {
   v: 1;
   settings: Settings;
@@ -19,7 +19,7 @@ export type State = {
 };
 
 const KEY = 'istikan:v1';
-const fresh = (): State => ({ v: 1, settings: { show: 'both', fade: false, target: 20, hideInstall: false }, cards: {}, lessons: {}, units: {}, days: {}, lastBackup: 0, streak: { last: '', days: 0 } });
+const fresh = (): State => ({ v: 1, settings: { show: 'both', fade: false, target: 20, hideInstall: false, heron: true }, cards: {}, lessons: {}, units: {}, days: {}, lastBackup: 0, streak: { last: '', days: 0 } });
 
 export function load(): State {
   try {

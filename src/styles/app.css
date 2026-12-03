@@ -28,6 +28,8 @@ main.wrap { padding-block: var(--s-4) calc(var(--tap) + var(--s-6)); }
 .h-xl { font-family: var(--display); font-size: var(--t-xl); font-weight: var(--w-display); line-height: var(--lh-snug); font-variation-settings: 'SOFT' 100; text-wrap: balance; }
 .h-l { font-family: var(--display); font-size: var(--t-l); font-weight: var(--w-display); line-height: var(--lh-snug); font-variation-settings: 'SOFT' 100; }
 .h-xl em, .logo em { font-style: italic; font-weight: var(--w-accent); color: var(--accent); }
+.logo__ar { margin-left: var(--s-2); font-size: var(--t-ar-s); font-weight: var(--w-body); color: var(--muted); }
+.logo__ar { margin-left: var(--s-2); font-size: var(--t-ar-s); font-weight: var(--w-body); color: var(--muted); }
 
 /* Header and bottom tab bar */
 .top { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); padding-top: var(--s-3); }
@@ -38,9 +40,9 @@ main.wrap { padding-block: var(--s-4) calc(var(--tap) + var(--s-6)); }
 .tabs a[aria-current='page'] { color: var(--accent); }
 .topnav { display: none; }
 .topnav ul { display: flex; gap: var(--s-4); }
-.topnav a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; color: var(--ink); }
-.topnav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: var(--focus); font-weight: var(--w-strong); }
-@media (hover: hover) { .topnav a:hover { text-decoration: underline; } }
+.topnav a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; font-family: var(--mono); font-size: var(--t-xs); font-weight: var(--w-strong); letter-spacing: var(--track-mono); color: var(--muted); }
+.topnav a[aria-current='page'] { color: var(--accent); }
+@media (hover: hover) { .topnav a:hover { color: var(--ink); } }
 
 /* Desktop: wide pages, nav in the header instead of the bottom bar. Media queries can't read tokens. */
 @media (min-width: 64rem) { /* check-style-ignore */
@@ -48,7 +50,7 @@ main.wrap { padding-block: var(--s-4) calc(var(--tap) + var(--s-6)); }
   main.wrap { padding-bottom: var(--s-6); }
   .tabs, .top__streak { display: none; }
   .topnav { display: block; }
-  .top { padding-top: var(--s-4); }
+  .top { padding-block: var(--s-4); border-bottom: var(--hair) solid var(--line); }
 }
 
 /* Buttons */

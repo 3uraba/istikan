@@ -89,10 +89,15 @@ export function run(o: Opts) {
     }
     if (!first) return;
     scored++; if (right) scoredRight++;
+    const before = state.days[dayKey()]?.n ?? 0;
     state = update((s) => {
       countAnswer(s, right);
       if (o.mode === 'review') for (const id of ids) if (!s.cards[id] || isDue(s.cards[id])) s.cards[id] = review(s.cards[id], right);
     });
+    // Tell the heron.
+    document.dispatchEvent(new CustomEvent('istikan:answer', { detail: { right } }));
+    const t = state.settings.target;
+    if (before < t && (state.days[dayKey()]?.n ?? 0) >= t) document.dispatchEvent(new CustomEvent('istikan:target'));
   };
 
   const setProgress = () => { bar.style.transform = `scaleX(${done / (done + queue.length || 1)})`; };

@@ -3,7 +3,7 @@ import { pickPhrases, checkpointSteps, applyCheckpoint, QUESTIONS } from '../src
 import { units } from '../src/lib/content';
 import type { State } from '../src/lib/store';
 
-const fresh = (): State => ({ v: 1, settings: { show: 'both', fade: false, target: 20, hideInstall: false }, cards: {}, lessons: {}, units: {}, days: {}, lastBackup: 0, streak: { last: '', days: 0 } });
+const fresh = (): State => ({ v: 1, settings: { show: 'both', fade: false, target: 20, hideInstall: false, heron: true }, cards: {}, lessons: {}, units: {}, days: {}, lastBackup: 0, streak: { last: '', days: 0 } });
 const now = Date.UTC(2026, 11, 3, 9);
 
 describe('checkpoints', () => {
