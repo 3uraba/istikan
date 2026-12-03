@@ -1,15 +1,8 @@
 {
-  "id": "01-hello-goodbye",
-  "title": "Hello and goodbye",
-  "minutes": 8,
+  "id": "02-morning-goodbye",
+  "title": "Good morning and goodbye",
+  "minutes": 6,
   "teaches": [
-    "marhaba",
-    "hala",
-    "hala-wallah",
-    "halaw",
-    "ahlan-w-sahlan",
-    "salamu-alaykum",
-    "w-alaykum-salam",
     "sabah-il-khayr",
     "sabah-in-noor",
     "masa-il-khayr",
@@ -19,37 +12,6 @@
   "steps": [
     {
       "type": "teach",
-      "phrase": "marhaba"
-    },
-    {
-      "type": "teach",
-      "phrase": "hala"
-    },
-    {
-      "type": "teach",
-      "phrase": "hala-wallah"
-    },
-    {
-      "type": "choose",
-      "phrase": "hala",
-      "show": "ar"
-    },
-    {
-      "type": "teach",
-      "phrase": "salamu-alaykum"
-    },
-    {
-      "type": "teach",
-      "phrase": "w-alaykum-salam"
-    },
-    {
-      "type": "choose",
-      "phrase": "w-alaykum-salam",
-      "show": "ar",
-      "why": "w 3alaykum issalam is only ever the reply to issalamu 3alaykum."
-    },
-    {
-      "type": "teach",
       "phrase": "sabah-il-khayr"
     },
     {
@@ -57,30 +19,23 @@
       "phrase": "sabah-in-noor"
     },
     {
-      "type": "match",
-      "phrases": [
-        "marhaba",
-        "salamu-alaykum",
-        "sabah-il-khayr",
-        "sabah-in-noor"
-      ]
+      "type": "choose",
+      "phrase": "sabah-in-noor",
+      "show": "ar",
+      "why": "sabah in-noor (morning of light) is the reply."
     },
     {
       "type": "teach",
       "phrase": "masa-il-khayr"
     },
     {
-      "type": "teach",
-      "phrase": "halaw"
-    },
-    {
-      "type": "teach",
-      "phrase": "ahlan-w-sahlan"
-    },
-    {
-      "type": "choose",
-      "phrase": "masa-il-khayr",
-      "show": "arabizi"
+      "type": "match",
+      "phrases": [
+        "sabah-il-khayr",
+        "sabah-in-noor",
+        "masa-il-khayr",
+        "hala"
+      ]
     },
     {
       "type": "teach",
@@ -98,13 +53,10 @@
       ]
     },
     {
-      "type": "match",
-      "phrases": [
-        "ma3a-s-salama",
-        "allah-wiyyak",
-        "hala",
-        "ahlan-w-sahlan"
-      ]
+      "type": "choose",
+      "phrase": "allah-wiyyak",
+      "show": "arabizi",
+      "why": "wiyya is the Iraqi word for with."
     },
     {
       "type": "dialogue",
@@ -149,14 +101,25 @@
     },
     {
       "type": "build",
+      "phrase": "masa-il-khayr",
+      "extra": [
+        {
+          "ar": "صَباح",
+          "arabizi": "sabah"
+        }
+      ],
+      "why": "masa is evening; sabah is morning."
+    },
+    {
+      "type": "build",
       "phrase": "allah-wiyyak",
       "extra": [
         {
           "ar": "مَعَ",
-          "arabizi": "ma3"
+          "arabizi": "ma3a"
         }
       ],
-      "why": "Iraqi uses wiyya for with, not ma3."
+      "why": "Iraqi uses wiyya for with, not ma3a."
     },
     {
       "type": "type",
@@ -166,7 +129,7 @@
     },
     {
       "type": "type",
-      "phrase": "hala",
+      "phrase": "sabah-in-noor",
       "from": "en",
       "answerIn": "arabizi"
     },

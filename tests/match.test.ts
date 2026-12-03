@@ -28,10 +28,21 @@ describe('Arabizi answers', () => {
     const s = checkArabizi('ma a salama', salam);
     expect(s.result).toBe('near');
   });
+  it('counts common chat spellings as nearly right', () => {
+    const near = (a: string, t: string) => expect(['right', 'near'], `${a} vs ${t}`).toContain(checkArabizi(a, { arabizi: t, arabiziAlt: [] }).result);
+    near('kullish zeen', 'kullish zeyn');
+    near('zeen il7amdulla', 'zeyn, il-7amdilla');
+    near('saba7 el khair', 'sabah il-kheir');
+    near('sabah elkheer', 'sabah il-kheir');
+    near('salam alaikum', 'issalamu 3aleykum');
+    near('ma3 alsalama', 'ma3a s-salama');
+  });
   it('rejects a different phrase', () => {
     expect(checkArabizi('shlonich', shlonak).result).toBe('wrong');
     expect(checkArabizi('', shlonak).result).toBe('wrong');
     expect(checkArabizi('masa il-khayr', khayr).result).toBe('wrong');
+    expect(checkArabizi('ana zeyn', { arabizi: 'ani zeyn', arabiziAlt: ['aani zein'] }).result).not.toBe('right');
+    expect(checkArabizi('shlonkum', shlonak).result).toBe('wrong');
   });
 });
 

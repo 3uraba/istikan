@@ -12,6 +12,8 @@ const RULES = [
   [/(transition|animation)[^;{]*?\b\d+(\.\d+)?m?s\b/, 'raw duration (use a --d-* token)'],
   [/cubic-bezier\(/, 'raw easing (use var(--ease))'],
   [/(?<![\w-])\d*\.?\d+(px|rem)\b/, 'raw size in px or rem (use a size token)'],
+  [/(?<![\w-])\d*\.?\d+em\b/, 'raw size in em (use a token)'],
+  [/(line-height|letter-spacing|font-weight)\s*:\s*-?[\d.]+\s*[;}]/, 'raw line-height, letter-spacing or weight (use a token)'],
   [/box-shadow\s*:(?!\s*none)/, 'shadow (the look has none)'],
   [/gradient\(/, 'gradient (the look has none)'],
   [/@keyframes(?!\s+(rise|shake|settle)\b)/, 'new keyframes (only rise, shake, settle)'],

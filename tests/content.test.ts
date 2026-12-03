@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { checkArabizi, checkArabic, normArabizi, normArabic } from '../src/lib/match';
+import { checkArabizi, checkArabic, normArabizi, normArabic, looseArabizi } from '../src/lib/match';
 
 const dir = 'content/iraqi-baghdadi/units/01-greetings/phrases.json';
 const phrases = JSON.parse(fs.readFileSync(dir, 'utf8'));
@@ -15,7 +15,7 @@ describe('unit 1 phrases against the marker', () => {
   it('no two phrases look the same to the marker', () => {
     const seen = new Map<string, string>();
     for (const p of phrases) {
-      for (const k of [normArabizi(p.arabizi), 'ar:' + normArabic(p.ar)]) {
+      for (const k of [normArabizi(p.arabizi), 'loose:' + looseArabizi(p.arabizi), 'ar:' + normArabic(p.ar)]) {
         expect(seen.get(k), `${p.id} collides with ${seen.get(k)}`).toBeUndefined();
         seen.set(k, p.id);
       }

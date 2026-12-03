@@ -1,19 +1,14 @@
 {
-  "id": "02-how-are-you",
+  "id": "03-how-are-you",
   "title": "How are you",
-  "minutes": 8,
+  "minutes": 6,
   "teaches": [
     "shlonak",
     "shlonich",
     "shlonkum",
     "zeyn-il-hamdilla",
     "kullish-zeyn",
-    "ani-zeyn",
-    "tamam",
-    "w-inta",
-    "shaku-maku",
-    "maku",
-    "shkhbarak"
+    "tamam"
   ],
   "steps": [
     {
@@ -44,6 +39,12 @@
       "why": "-ich (چ) means you are talking to a woman."
     },
     {
+      "type": "choose",
+      "phrase": "shlonkum",
+      "show": "arabizi",
+      "why": "-kum means you are talking to a group."
+    },
+    {
       "type": "teach",
       "phrase": "zeyn-il-hamdilla"
     },
@@ -65,47 +66,10 @@
       ]
     },
     {
-      "type": "teach",
-      "phrase": "ani-zeyn"
-    },
-    {
-      "type": "teach",
-      "phrase": "w-inta"
-    },
-    {
       "type": "choose",
-      "phrase": "ani-zeyn",
-      "show": "arabizi",
-      "why": "ani is the Iraqi word for I."
-    },
-    {
-      "type": "teach",
-      "phrase": "shaku-maku"
-    },
-    {
-      "type": "teach",
-      "phrase": "maku"
-    },
-    {
-      "type": "pattern",
-      "text": "Aku means there is and maku means there isn't. Shaku maku is literally what is there, what isn't there.",
-      "phrases": [
-        "shaku-maku",
-        "maku"
-      ]
-    },
-    {
-      "type": "teach",
-      "phrase": "shkhbarak"
-    },
-    {
-      "type": "match",
-      "phrases": [
-        "shaku-maku",
-        "maku",
-        "kullish-zeyn",
-        "w-inta"
-      ]
+      "phrase": "kullish-zeyn",
+      "show": "ar",
+      "why": "kullish is the Iraqi very."
     },
     {
       "type": "dialogue",
@@ -126,49 +90,8 @@
         {
           "who": "B",
           "phrase": "zeyn-il-hamdilla"
-        },
-        {
-          "who": "B",
-          "phrase": "w-inta"
-        },
-        {
-          "who": "A",
-          "phrase": "kullish-zeyn"
         }
       ]
-    },
-    {
-      "type": "dialogue",
-      "title": "Catching up",
-      "lines": [
-        {
-          "who": "A",
-          "phrase": "shaku-maku"
-        },
-        {
-          "who": "B",
-          "phrase": "maku"
-        },
-        {
-          "who": "B",
-          "phrase": "shkhbarak"
-        },
-        {
-          "who": "A",
-          "phrase": "tamam"
-        }
-      ]
-    },
-    {
-      "type": "build",
-      "phrase": "ani-zeyn",
-      "extra": [
-        {
-          "ar": "أنا",
-          "arabizi": "ana"
-        }
-      ],
-      "why": "Iraqi says ani, not MSA and Saudi ana."
     },
     {
       "type": "build",
@@ -183,8 +106,13 @@
     },
     {
       "type": "build",
-      "phrase": "shaku-maku",
-      "extra": []
+      "phrase": "zeyn-il-hamdilla",
+      "extra": [
+        {
+          "ar": "كُلِّش",
+          "arabizi": "kullish"
+        }
+      ]
     },
     {
       "type": "type",
@@ -194,7 +122,7 @@
     },
     {
       "type": "type",
-      "phrase": "shaku-maku",
+      "phrase": "shlonich",
       "from": "en",
       "answerIn": "arabizi"
     },

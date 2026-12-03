@@ -1,70 +1,14 @@
 {
-  "id": "03-polite-words",
-  "title": "Polite words",
-  "minutes": 8,
+  "id": "06-please-sorry",
+  "title": "Please and sorry",
+  "minutes": 5,
   "teaches": [
-    "ee",
-    "la",
-    "shukran",
-    "shukran-hwaya",
-    "mamnoon",
-    "iddallal",
-    "afwan",
     "law-sima7it",
     "raja2an",
     "asif",
     "maku-mushkila"
   ],
   "steps": [
-    {
-      "type": "teach",
-      "phrase": "ee"
-    },
-    {
-      "type": "teach",
-      "phrase": "la"
-    },
-    {
-      "type": "choose",
-      "phrase": "ee",
-      "show": "ar",
-      "why": "ee is the Iraqi yes; na3am sounds formal."
-    },
-    {
-      "type": "teach",
-      "phrase": "shukran"
-    },
-    {
-      "type": "teach",
-      "phrase": "shukran-hwaya"
-    },
-    {
-      "type": "teach",
-      "phrase": "mamnoon"
-    },
-    {
-      "type": "teach",
-      "phrase": "iddallal"
-    },
-    {
-      "type": "teach",
-      "phrase": "afwan"
-    },
-    {
-      "type": "choose",
-      "phrase": "iddallal",
-      "show": "ar",
-      "why": "iddallal (be pampered) is the warm Iraqi reply to thanks."
-    },
-    {
-      "type": "match",
-      "phrases": [
-        "shukran",
-        "shukran-hwaya",
-        "iddallal",
-        "ee"
-      ]
-    },
     {
       "type": "teach",
       "phrase": "law-sima7it"
@@ -74,8 +18,18 @@
       "phrase": "raja2an"
     },
     {
+      "type": "choose",
+      "phrase": "raja2an",
+      "show": "ar",
+      "why": "raja2an is formal; in speech say law sima7it."
+    },
+    {
       "type": "teach",
       "phrase": "asif"
+    },
+    {
+      "type": "teach",
+      "phrase": "maku-mushkila"
     },
     {
       "type": "pattern",
@@ -87,16 +41,12 @@
       ]
     },
     {
-      "type": "teach",
-      "phrase": "maku-mushkila"
-    },
-    {
       "type": "match",
       "phrases": [
         "asif",
         "maku-mushkila",
         "law-sima7it",
-        "la"
+        "raja2an"
       ]
     },
     {
@@ -137,17 +87,6 @@
     },
     {
       "type": "build",
-      "phrase": "shukran-hwaya",
-      "extra": [
-        {
-          "ar": "وايِد",
-          "arabizi": "wayid"
-        }
-      ],
-      "why": "hwaya is the Iraqi a lot; wayid is Gulf."
-    },
-    {
-      "type": "build",
       "phrase": "maku-mushkila",
       "extra": [
         {
@@ -160,11 +99,16 @@
     {
       "type": "build",
       "phrase": "law-sima7it",
-      "extra": []
+      "extra": [
+        {
+          "ar": "رَجاءً",
+          "arabizi": "raja2an"
+        }
+      ]
     },
     {
       "type": "type",
-      "phrase": "shukran",
+      "phrase": "asif",
       "from": "en",
       "answerIn": "arabizi"
     },
@@ -175,14 +119,13 @@
       "answerIn": "arabizi"
     },
     {
-      "type": "type",
-      "phrase": "ee",
-      "from": "en",
-      "answerIn": "ar"
+      "type": "choose",
+      "phrase": "maku-mushkila",
+      "show": "en"
     },
     {
       "type": "listen",
-      "phrase": "iddallal"
+      "phrase": "asif"
     }
   ]
 }

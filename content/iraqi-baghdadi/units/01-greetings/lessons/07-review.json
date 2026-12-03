@@ -1,5 +1,5 @@
 {
-  "id": "04-review",
+  "id": "07-review",
   "title": "Unit review",
   "minutes": 8,
   "teaches": [],
@@ -86,17 +86,32 @@
     {
       "type": "build",
       "phrase": "sabah-il-khayr",
-      "extra": []
+      "extra": [
+        {
+          "ar": "مَسا",
+          "arabizi": "masa"
+        }
+      ]
     },
     {
       "type": "build",
       "phrase": "maku-mushkila",
-      "extra": []
+      "extra": [
+        {
+          "ar": "ما في",
+          "arabizi": "ma fee"
+        }
+      ]
     },
     {
       "type": "choose",
       "phrase": "law-sima7it",
       "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "halaw",
+      "show": "en"
     },
     {
       "type": "type",

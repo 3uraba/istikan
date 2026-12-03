@@ -1,0 +1,151 @@
+{
+  "id": "04-whats-up",
+  "title": "What's up",
+  "minutes": 5,
+  "teaches": [
+    "ani-zeyn",
+    "w-inta",
+    "shaku-maku",
+    "maku",
+    "shkhbarak"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "ani-zeyn"
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-zeyn",
+      "show": "arabizi",
+      "why": "ani is the Iraqi word for I."
+    },
+    {
+      "type": "teach",
+      "phrase": "w-inta"
+    },
+    {
+      "type": "dialogue",
+      "title": "Asking back",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shlonak"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-zeyn"
+        },
+        {
+          "who": "B",
+          "phrase": "w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "kullish-zeyn"
+        }
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "shaku-maku"
+    },
+    {
+      "type": "teach",
+      "phrase": "maku"
+    },
+    {
+      "type": "pattern",
+      "text": "Aku means there is and maku means there isn't. Shaku maku is literally what is there, what isn't there.",
+      "phrases": [
+        "shaku-maku",
+        "maku"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "maku",
+      "show": "ar",
+      "why": "maku means there isn't, so as a reply: nothing much."
+    },
+    {
+      "type": "teach",
+      "phrase": "shkhbarak"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shaku-maku",
+        "maku",
+        "shkhbarak",
+        "w-inta"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Catching up",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shaku-maku"
+        },
+        {
+          "who": "B",
+          "phrase": "maku"
+        },
+        {
+          "who": "B",
+          "phrase": "shkhbarak"
+        },
+        {
+          "who": "A",
+          "phrase": "tamam"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ani-zeyn",
+      "extra": [
+        {
+          "ar": "أنا",
+          "arabizi": "ana"
+        }
+      ],
+      "why": "Iraqi says ani, not MSA and Saudi ana."
+    },
+    {
+      "type": "build",
+      "phrase": "shaku-maku",
+      "extra": [
+        {
+          "ar": "شْلون",
+          "arabizi": "shlon"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "shaku-maku",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-zeyn",
+      "from": "en",
+      "answerIn": "arabizi",
+      "why": "Iraqi says ani for I."
+    },
+    {
+      "type": "type",
+      "phrase": "w-inta",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "shaku-maku"
+    }
+  ]
+}

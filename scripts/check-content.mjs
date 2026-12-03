@@ -117,6 +117,9 @@ for (const dialect of fs.readdirSync(ROOT)) {
         }
       });
       for (const id of l.teaches ?? []) if (!seen.has(id) || ![...(l.steps ?? [])].some((s) => s.type === 'teach' && s.phrase === id)) err(lfile, `"${id}" is in teaches but has no teach step`);
+      const practised = new Set((l.steps ?? []).flatMap((s) => ['choose', 'build', 'type', 'match'].includes(s.type) ? (s.phrases ?? [s.phrase]) : []));
+      for (const id of l.teaches ?? []) if (!practised.has(id)) err(lfile, `"${id}" is taught but never practised (choose, match, build or type) in this lesson`);
+      (l.steps ?? []).forEach((s, i) => { if (s.type === 'build' && bank.has(s.phrase) && words(bank.get(s.phrase).ar).length + (s.extra ?? []).length < 3) err(lfile, `step ${i + 1} (build): fewer than 3 tiles tests nothing; add an extra tile`); });
       if (seconds > MAX_SECONDS) err(lfile, `estimated ${Math.round(seconds / 60)} minutes, over the 10 minute limit`);
       (l.teaches ?? []).forEach((id) => taught.add(id));
     }

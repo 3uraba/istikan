@@ -1,0 +1,137 @@
+{
+  "id": "01-hello",
+  "title": "Hello",
+  "minutes": 6,
+  "teaches": [
+    "marhaba",
+    "hala",
+    "hala-wallah",
+    "halaw",
+    "ahlan-w-sahlan",
+    "salamu-alaykum",
+    "w-alaykum-salam"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "marhaba"
+    },
+    {
+      "type": "teach",
+      "phrase": "hala"
+    },
+    {
+      "type": "choose",
+      "phrase": "hala",
+      "show": "ar",
+      "why": "hala is the casual hi; marhaba is the neutral hello."
+    },
+    {
+      "type": "teach",
+      "phrase": "hala-wallah"
+    },
+    {
+      "type": "teach",
+      "phrase": "halaw"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "marhaba",
+        "hala",
+        "hala-wallah",
+        "halaw"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "ahlan-w-sahlan"
+    },
+    {
+      "type": "teach",
+      "phrase": "salamu-alaykum"
+    },
+    {
+      "type": "teach",
+      "phrase": "w-alaykum-salam"
+    },
+    {
+      "type": "choose",
+      "phrase": "w-alaykum-salam",
+      "show": "ar",
+      "why": "w 3aleykum issalam is only ever the reply to issalamu 3aleykum."
+    },
+    {
+      "type": "choose",
+      "phrase": "ahlan-w-sahlan",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Arriving at a friend's house",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "salamu-alaykum"
+        },
+        {
+          "who": "B",
+          "phrase": "w-alaykum-salam"
+        },
+        {
+          "who": "B",
+          "phrase": "ahlan-w-sahlan"
+        },
+        {
+          "who": "A",
+          "phrase": "hala-wallah"
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "salamu-alaykum",
+        "w-alaykum-salam",
+        "ahlan-w-sahlan",
+        "halaw"
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "hala-wallah",
+      "extra": [
+        {
+          "ar": "مَرْحَبا",
+          "arabizi": "marhaba"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "salamu-alaykum",
+      "extra": [
+        {
+          "ar": "مَعَ",
+          "arabizi": "ma3a"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "hala",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "marhaba",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "hala"
+    }
+  ]
+}

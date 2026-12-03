@@ -34,11 +34,16 @@
   --w-body: 400;
   --w-strong: 600;
   --w-display: 600;
+  --w-accent: 500;
   --lh-tight: 1.04;
   --lh-snug: 1.18;
   --lh-body: 1.55;
   --lh-arabic: 1.9;
   --track-display: -0.02em;
+  --track-mono: 0.02em;
+  --underline-gap: 0.2em;
+  --dt-nudge: 0.15em;
+  --lh-tile: 1.5;
   --measure: 38rem;
 
   --s-1: 0.25rem;

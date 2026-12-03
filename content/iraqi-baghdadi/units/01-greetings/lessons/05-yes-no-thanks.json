@@ -1,0 +1,134 @@
+{
+  "id": "05-yes-no-thanks",
+  "title": "Yes, no and thanks",
+  "minutes": 6,
+  "teaches": [
+    "ee",
+    "la",
+    "shukran",
+    "shukran-hwaya",
+    "mamnoon",
+    "iddallal",
+    "afwan"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "ee"
+    },
+    {
+      "type": "teach",
+      "phrase": "la"
+    },
+    {
+      "type": "choose",
+      "phrase": "ee",
+      "show": "ar",
+      "why": "ee is the Iraqi yes; na3am sounds formal."
+    },
+    {
+      "type": "teach",
+      "phrase": "shukran"
+    },
+    {
+      "type": "teach",
+      "phrase": "shukran-hwaya"
+    },
+    {
+      "type": "teach",
+      "phrase": "mamnoon"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shukran",
+        "shukran-hwaya",
+        "mamnoon",
+        "ee"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "iddallal"
+    },
+    {
+      "type": "teach",
+      "phrase": "afwan"
+    },
+    {
+      "type": "choose",
+      "phrase": "iddallal",
+      "show": "ar",
+      "why": "iddallal (be pampered) is the warm Iraqi reply to thanks."
+    },
+    {
+      "type": "choose",
+      "phrase": "afwan",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Passing the bread",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shukran-hwaya"
+        },
+        {
+          "who": "B",
+          "phrase": "iddallal"
+        },
+        {
+          "who": "A",
+          "phrase": "mamnoon"
+        },
+        {
+          "who": "B",
+          "phrase": "afwan"
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "la",
+        "iddallal",
+        "afwan",
+        "mamnoon"
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "shukran-hwaya",
+      "extra": [
+        {
+          "ar": "وايِد",
+          "arabizi": "wayid"
+        }
+      ],
+      "why": "hwaya is the Iraqi a lot; wayid is Gulf."
+    },
+    {
+      "type": "type",
+      "phrase": "shukran",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "la",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "type",
+      "phrase": "ee",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "iddallal"
+    }
+  ]
+}

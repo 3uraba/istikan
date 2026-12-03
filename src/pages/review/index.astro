@@ -19,7 +19,8 @@ const bank = Object.fromEntries(allPhrases.map((p) => [p.id, p]));
   const started = Object.keys(s.cards).filter((id) => bank[id]);
   let ids = dueIds(s.cards).filter((id) => bank[id]).slice(0, 15);
   const extra = new URLSearchParams(location.search).has('all');
-  if (!ids.length && extra) ids = started.sort(() => Math.random() - 0.5).slice(0, 15);
+  const practising = !ids.length && extra;
+  if (practising) ids = started.sort(() => Math.random() - 0.5).slice(0, 15);
 
   if (!ids.length) {
     const stage = document.querySelector('.stage')!;
@@ -34,9 +35,10 @@ const bank = Object.fromEntries(allPhrases.map((p) => [p.id, p]));
     // Mix recognition and recall: meaning from Arabic, Arabic from English, then typing.
     const kinds = (id: string, i: number): Step => {
       const box = s.cards[id]?.box ?? 0;
+      if (box >= 4 && i % 3 === 0) return { type: 'type', phrase: id, from: 'en', answerIn: 'ar' };
       if (box >= 2 && i % 2 === 0) return { type: 'type', phrase: id, from: 'en', answerIn: 'arabizi' };
       return i % 3 === 1 ? { type: 'choose', phrase: id, show: 'en' } : { type: 'choose', phrase: id, show: 'ar' };
     };
-    run({ steps: ids.map(kinds), bank, mode: 'review', nextHref: '/', nextLabel: 'Back to lessons' });
+    run({ steps: ids.map(kinds), bank, mode: practising ? 'practice' : 'review', nextHref: '/', nextLabel: 'Back to lessons' });
   }
 </script>

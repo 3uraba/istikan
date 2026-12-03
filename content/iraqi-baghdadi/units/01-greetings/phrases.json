@@ -4,7 +4,7 @@
     "ar": "مَرْحَبا",
     "arabizi": "marhaba",
     "arabiziAlt": [],
-    "en": "Hello",
+    "en": "Hello (neutral)",
     "literal": "",
     "addressee": null,
     "speaker": null,
@@ -25,7 +25,7 @@
     "ar": "هَلا",
     "arabizi": "hala",
     "arabiziAlt": [],
-    "en": "Hi",
+    "en": "Hi (casual)",
     "literal": "",
     "addressee": null,
     "speaker": null,
@@ -72,7 +72,7 @@
     "arabiziAlt": [
       "hallaw"
     ],
-    "en": "Hi",
+    "en": "Hi (very casual)",
     "literal": "",
     "addressee": null,
     "speaker": null,
@@ -114,12 +114,14 @@
   },
   {
     "id": "salamu-alaykum",
-    "ar": "السَّلامُ عَلَيْكُم",
-    "arabizi": "issalamu 3alaykum",
+    "ar": "السَّلام عَلَيْكُم",
+    "arabizi": "issalamu 3aleykum",
     "arabiziAlt": [
       "salamu 3alaykum",
       "assalamu 3alaykum",
-      "il-salamu 3alaykum"
+      "il-salamu 3alaykum",
+      "issalamu 3alaykum",
+      "salam 3aleykum"
     ],
     "en": "Peace be upon you",
     "literal": "",
@@ -129,7 +131,7 @@
     "forms": {},
     "use": "Greeting anyone, especially when entering a room or a shop, or meeting elders.",
     "avoid": "",
-    "dialectNote": "Shared across the Arab world.",
+    "dialectNote": "Shared across the Arab world. Baghdadi says 3alēkum (ey), not MSA 3alaykum.",
     "check": false,
     "checkNote": "",
     "audio": null,
@@ -140,11 +142,12 @@
   {
     "id": "w-alaykum-salam",
     "ar": "وعَلَيْكُم السَّلام",
-    "arabizi": "w 3alaykum issalam",
+    "arabizi": "w 3aleykum issalam",
     "arabiziAlt": [
       "wa 3alaykum issalam",
       "w 3alaykum salam",
-      "wa 3alaykum assalam"
+      "wa 3alaykum assalam",
+      "w 3alaykum issalam"
     ],
     "en": "And peace be upon you",
     "literal": "",
@@ -166,11 +169,12 @@
   {
     "id": "sabah-il-khayr",
     "ar": "صَباح الخَيْر",
-    "arabizi": "sabah il-khayr",
+    "arabizi": "sabah il-kheir",
     "arabiziAlt": [
       "saba7 il-khayr",
       "sabah il khair",
-      "saba7 el5er"
+      "saba7 el5er",
+      "sabah il-khayr"
     ],
     "en": "Good morning",
     "literal": "morning of goodness",
@@ -180,7 +184,7 @@
     "forms": {},
     "use": "Until about midday.",
     "avoid": "",
-    "dialectNote": "Iraqi says il-, MSA al-.",
+    "dialectNote": "Iraqi says il- (MSA al-) and khēr (MSA khayr).",
     "check": false,
     "checkNote": "",
     "audio": null,
@@ -219,11 +223,12 @@
   {
     "id": "masa-il-khayr",
     "ar": "مَسا الخَيْر",
-    "arabizi": "masa il-khayr",
+    "arabizi": "masa il-kheir",
     "arabiziAlt": [
       "masa2 il-khayr",
       "masa il khair",
-      "masa el5er"
+      "masa el5er",
+      "masa il-khayr"
     ],
     "en": "Good evening",
     "literal": "evening of goodness",
@@ -377,12 +382,12 @@
   },
   {
     "id": "shkhbarak",
-    "ar": "شْخْبارَك؟",
-    "arabizi": "shkhbarak?",
+    "ar": "شَخْبارَك؟",
+    "arabizi": "shakhbarak?",
     "arabiziAlt": [
       "sh5barak",
-      "shkhbarek",
-      "shakhbarak"
+      "shkhbarak",
+      "shakhbarek"
     ],
     "en": "What's your news? (to a man)",
     "literal": "",
@@ -391,15 +396,15 @@
     "register": "informal",
     "forms": {
       "f": {
-        "ar": "شْخْبارِچ؟",
-        "arabizi": "shkhbarich?"
+        "ar": "شَخْبارِچ؟",
+        "arabizi": "shakhbarich?"
       }
     },
     "use": "Asking how someone has been, often after a while apart.",
     "avoid": "",
     "dialectNote": "From sh- (what) + akhbar (news).",
     "check": true,
-    "checkNote": "Is this common in Baghdad, or more Gulf?",
+    "checkNote": "Common in Baghdad or more Gulf? Is it shakhbarak or shkhbarak?",
     "audio": null,
     "tags": [
       "greeting",
@@ -449,8 +454,8 @@
     "use": "Short reply to shaku maku. Also means there isn't, in any sentence.",
     "avoid": "",
     "dialectNote": "MSA would say la yujad. Gulf says ma fee.",
-    "check": false,
-    "checkNote": "",
+    "check": true,
+    "checkNote": "Is bare maku a natural reply to shaku maku, or is maku shi / ma aku shi more usual?",
     "audio": null,
     "tags": [
       "reply",
@@ -459,7 +464,7 @@
   },
   {
     "id": "zeyn-il-hamdilla",
-    "ar": "زين، الحَمدِلله",
+    "ar": "زين، الحَمْدِلله",
     "arabizi": "zeyn, il-7amdilla",
     "arabiziAlt": [
       "zein il7amdilla",
@@ -514,8 +519,7 @@
     "arabizi": "ani zeyn",
     "arabiziAlt": [
       "aani zein",
-      "ani zain",
-      "ana zeyn"
+      "ani zain"
     ],
     "en": "I'm good",
     "literal": "",
@@ -659,7 +663,7 @@
   },
   {
     "id": "shukran-hwaya",
-    "ar": "شُكْراً هوايَة",
+    "ar": "شُكْراً هْوايَة",
     "arabizi": "shukran hwaya",
     "arabiziAlt": [
       "shukran hwaye",
@@ -702,7 +706,7 @@
     },
     "use": "Thanks, a little warmer than shukran.",
     "avoid": "",
-    "dialectNote": "Widely used in Iraq; Persian-influenced.",
+    "dialectNote": "Arabic root (m-n-n), and much more common in everyday Iraqi speech than in other dialects.",
     "check": false,
     "checkNote": "",
     "audio": null,
@@ -772,7 +776,6 @@
     "ar": "لو سِمَحِت",
     "arabizi": "law sima7it",
     "arabiziAlt": [
-      "law sama7t",
       "lo sima7it",
       "law simahit",
       "law sma7it"

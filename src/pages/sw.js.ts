@@ -38,14 +38,22 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.startsWith('/_astro/')) {
     e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-      const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); return res;
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }
+      return res;
     })));
     return;
   }
-  e.respondWith(fetch(e.request).then((res) => {
-    if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(url.pathname, copy)); }
-    return res;
-  }).catch(() => caches.match(url.pathname).then((hit) => hit || caches.match('/'))));
+  // Pages: try the network for up to 3 seconds, then use the cached copy. /lesson/x and /lesson/x/ are the same page.
+  const key = url.pathname.endsWith('/') || url.pathname.includes('.') ? url.pathname : url.pathname + '/';
+  const fromCache = () => caches.match(key).then((hit) => hit || caches.match('/'));
+  e.respondWith(new Promise((resolve) => {
+    let settled = false;
+    const timer = setTimeout(() => fromCache().then((hit) => { if (!settled && hit) { settled = true; resolve(hit); } }), 3000);
+    fetch(e.request).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(key, copy)); }
+      if (!settled) { settled = true; clearTimeout(timer); resolve(res); }
+    }).catch(() => fromCache().then((hit) => { if (!settled) { settled = true; clearTimeout(timer); resolve(hit || Response.error()); } }));
+  }));
 });
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/javascript' } });

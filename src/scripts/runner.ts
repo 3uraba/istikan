@@ -7,7 +7,7 @@ import { review, isDue } from '../lib/srs';
 type Opts = {
   steps: Step[];
   bank: Record<string, Phrase>;
-  mode: 'lesson' | 'review';
+  mode: 'lesson' | 'review' | 'practice'; // practice: nothing is scheduled
   lessonId?: string;
   teaches?: string[];
   nextHref: string;
@@ -33,14 +33,14 @@ const audioUrl = (p: Phrase) => (p.audio ? `/audio/${p.audio}` : '');
 let state: State = load();
 
 /** A phrase in up to three ways. Respects "show first" and the fade-Arabizi setting. */
-function phraseEl(p: Phrase | Form & { en?: string; id?: string }, opt: { big?: boolean; en?: boolean; only?: 'ar' | 'arabizi' } = {}) {
+function phraseEl(p: Phrase | Form & { en?: string; id?: string }, opt: { big?: boolean; en?: boolean; only?: 'ar' | 'arabizi'; tuck?: boolean } = {}) {
   const card = 'id' in p && p.id ? state.cards[p.id] : undefined;
   const faded = state.settings.fade && !!card && card.box >= 3;
-  const tucked = state.settings.show === 'ar' || faded;
+  const tucked = state.settings.show === 'ar' || faded || !!opt.tuck;
   const wrap = h('div', { class: `ph${opt.big ? ' ph--big' : ''}` });
   if (opt.only !== 'arabizi') wrap.append(h('span', { class: 'ar', lang: 'ar', dir: 'rtl' }, p.ar));
   if (opt.only !== 'ar') {
-    const az = h('span', { class: `az${opt.only === 'arabizi' ? '' : ' az--tuck'}${faded && opt.only !== 'arabizi' ? ' az--faded' : ''}` }, p.arabizi);
+    const az = h('span', { class: `az${opt.only === 'arabizi' ? '' : ' az--tuck'}${(faded || opt.tuck) && opt.only !== 'arabizi' ? ' az--faded' : ''}` }, p.arabizi);
     wrap.append(az);
     if (tucked && opt.only !== 'arabizi') {
       const btn = h('button', { class: 'reveal', type: 'button' }, 'Show Arabizi');
@@ -86,7 +86,7 @@ export function run(o: Opts) {
     }
     if (first) { scored++; if (right) scoredRight++; }
     if (o.mode === 'review' && first) {
-      state = update((s) => { for (const id of ids) s.cards[id] = review(s.cards[id], right); });
+      state = update((s) => { for (const id of ids) if (!s.cards[id] || isDue(s.cards[id])) s.cards[id] = review(s.cards[id], right); });
     }
   };
 
@@ -114,7 +114,7 @@ export function run(o: Opts) {
     }
     footer.className = `footer is-${mark}`;
     const title = mark === 'right' ? 'Right' : mark === 'near' ? 'Nearly, counted as right' : 'Not quite';
-    const b = h('button', { class: `btn btn--wide${right ? '' : ' btn--accent'}`, type: 'button' }, 'Continue');
+    const b = h('button', { class: 'btn btn--wide', type: 'button' }, 'Continue');
     b.addEventListener('click', next);
     footer.replaceChildren(h('div', { class: 'wrap' },
       h('p', { class: 'verdict', role: 'status' }, title),
@@ -148,7 +148,6 @@ export function run(o: Opts) {
         p.use && h('p', { class: 'small' }, p.use),
         p.avoid && h('p', { class: 'small' }, h('span', { class: 'muted' }, 'Avoid: '), p.avoid),
         p.dialectNote && h('p', { class: 'small note' }, p.dialectNote)));
-    if (!firstTry.has(p.id)) firstTry.set(p.id, true);
     seen.add(p.id);
     footerContinue('Got it');
   }
@@ -164,7 +163,7 @@ export function run(o: Opts) {
     const prompt = show === 'en' ? 'Which is this in Iraqi Arabic?' : show === 'audio' ? 'Listen. What does it mean?' : 'What does this mean?';
     const shown = show === 'en' ? h('p', { class: 'h-l' }, p.en)
       : show === 'audio' ? audioBtn(p)
-      : phraseEl(p, { big: true, en: false, only: show === 'arabizi' ? 'arabizi' : undefined });
+      : phraseEl(p, { big: true, en: false, only: show === 'arabizi' ? 'arabizi' : undefined, tuck: show === 'ar' });
     const box = h('div', { class: 'options' });
     const btns = options.map((q) => {
       const b = h('button', { class: 'opt', type: 'button' }, show === 'en' ? phraseEl(q, { en: false }) : q.en);
@@ -188,7 +187,7 @@ export function run(o: Opts) {
     const ps = step.phrases.map((id) => o.bank[id]);
     let picked: { id: string; el: HTMLButtonElement; side: 'l' | 'r' } | null = null;
     let left = ps.length;
-    let mistakes = false;
+    const missed = new Set<string>();
     const mk = (p: Phrase, side: 'l' | 'r') => {
       const b = h('button', { class: 'opt', type: 'button', 'aria-pressed': 'false' }, side === 'l' ? phraseEl(p, { en: false }) : p.en);
       b.addEventListener('click', () => {
@@ -202,11 +201,13 @@ export function run(o: Opts) {
           [picked.el, b].forEach((x) => { x.classList.add('is-right', 'is-gone'); x.setAttribute('aria-pressed', 'false'); });
           picked = null;
           if (--left === 0) {
-            const first = verdict(step, mistakes ? 'wrong' : 'right', null, mistakes ? 'Some pairs took more than one go. They will come back.' : '');
-            record(step.phrases, !mistakes, first);
+            const first = verdict(step, missed.size ? 'wrong' : 'right', null, missed.size ? 'Some pairs took more than one go. They will come back.' : '');
+            const ok = step.phrases.filter((id) => !missed.has(id));
+            if (ok.length) record(ok, true, first && !missed.size);
+            if (missed.size) record([...missed], false, first);
           }
         } else {
-          mistakes = true;
+          missed.add(picked.id); missed.add(p.id);
           const other = picked.el;
           [other, b].forEach((x) => { x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake', 'is-wrong'); x.addEventListener('animationend', () => x.classList.remove('is-wrong', 'shake'), { once: true }); x.setAttribute('aria-pressed', 'false'); });
           picked = null;
@@ -255,8 +256,10 @@ export function run(o: Opts) {
     const submit = () => {
       if (!input.value.trim() || input.disabled) return;
       input.disabled = true;
-      const m = ar ? checkArabic(input.value, p.ar) : checkArabizi(input.value, p);
-      const note = m.result === 'near' ? `Written properly: ${p.arabizi}. The numbers stand for sounds English doesn't have (3 = ع, 7 = ح).` : m.result === 'wrong' ? whyFor(step, p) : '';
+      const same = [p, ...Object.values(o.bank).filter((q) => q.id !== p.id && q.en === p.en)];
+      const marks = same.map((q) => (ar ? checkArabic(input.value, q.ar) : checkArabizi(input.value, q)));
+      const m = marks.find((x) => x.result === 'right') ?? marks.find((x) => x.result === 'near') ?? marks[0];
+      const note = m.result === 'near' ? `Usually written ${p.arabizi}. Numbers stand for sounds English doesn't have: 3 = ع, 7 = ح, 9 = ص, 6 = ط.` : m.result === 'wrong' ? whyFor(step, p) : '';
       const first = verdict(step, m.result, m.result === 'right' ? null : answerLine(m.result === 'near' ? 'Spelling' : 'Answer', p), note);
       record([p.id], m.result !== 'wrong', first);
     };
@@ -296,8 +299,12 @@ export function run(o: Opts) {
     let added = 0;
     state = update((s) => {
       if (o.mode === 'lesson' && o.lessonId) {
-        for (const id of o.teaches ?? []) { if (!s.cards[id]) added++; s.cards[id] = review(s.cards[id], firstTry.get(id) !== false); }
-        for (const [id, ok] of firstTry) if (!(o.teaches ?? []).includes(id) && s.cards[id] && isDue(s.cards[id])) s.cards[id] = review(s.cards[id], ok);
+        // New phrases get their first card. Phrases already scheduled only move if they were due, so redoing a lesson can't inflate intervals.
+        for (const [id, ok] of firstTry) {
+          const card = s.cards[id];
+          if (!card) { if ((o.teaches ?? []).includes(id)) { s.cards[id] = review(undefined, ok); added++; } }
+          else if (isDue(card)) s.cards[id] = review(card, ok);
+        }
         s.lessons[o.lessonId] = { done: Date.now(), firstTry: scoredRight, total };
       }
       markPractised(s);

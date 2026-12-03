@@ -4,6 +4,7 @@ import Phrase from '../../components/Phrase.astro';
 import { units } from '../../lib/content';
 const ADDR: Record<string, string> = { m: 'to a man', f: 'to a woman', pl: 'to a group' };
 const SPK: Record<string, string> = { m: 'said by a man', f: 'said by a woman' };
+const bare = (s: string) => s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
 const FORM: Record<string, string> = { m: 'To a man', f: 'Woman', pl: 'To a group' };
 ---
 <Base title="Phrasebook" tab="phrases">
@@ -17,7 +18,7 @@ const FORM: Record<string, string> = { m: 'To a man', f: 'Woman', pl: 'To a grou
         <h2 class="spec">Unit {u.order}: {u.title}</h2>
         <div class="rows">
           {u.phrases.map((p) => (
-            <details class="entry" data-id={p.id} data-text={`${p.en} ${p.arabizi} ${p.arabiziAlt.join(' ')} ${p.ar} ${p.tags.join(' ')}`.toLowerCase()}>
+            <details class="entry" data-id={p.id} data-text={`${p.en} ${p.arabizi} ${p.arabiziAlt.join(' ')} ${bare(p.ar)} ${p.tags.join(' ')}`.toLowerCase()}>
               <summary><Phrase p={p} /></summary>
               <dl>
                 {p.literal && <><dt>literally</dt><dd>{p.literal}</dd></>}
@@ -48,7 +49,7 @@ const FORM: Record<string, string> = { m: 'To a man', f: 'Woman', pl: 'To a grou
   const nLearned = entries.filter((e) => learned(e.dataset.id!)).length;
   if (!nLearned) all.checked = true;
   const apply = () => {
-    const q = search.value.trim().toLowerCase();
+    const q = search.value.trim().toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '');
     let shown = 0;
     for (const e of entries) {
       const ok = (all.checked || learned(e.dataset.id!)) && (!q || e.dataset.text!.includes(q));

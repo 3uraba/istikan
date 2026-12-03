@@ -3,5 +3,13 @@
   "order": 1,
   "title": "Greetings",
   "summary": "Say hello and goodbye, ask how someone is, and thank people the Iraqi way.",
-  "lessons": ["01-hello-goodbye", "02-how-are-you", "03-polite-words", "04-review"]
+  "lessons": [
+    "01-hello",
+    "02-morning-goodbye",
+    "03-how-are-you",
+    "04-whats-up",
+    "05-yes-no-thanks",
+    "06-please-sorry",
+    "07-review"
+  ]
 }
