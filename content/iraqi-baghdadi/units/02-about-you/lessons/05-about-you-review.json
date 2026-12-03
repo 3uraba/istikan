@@ -1,0 +1,123 @@
+{
+  "id": "05-about-you-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "shismak",
+        "min-wein-inta",
+        "tihchi-3arabi",
+        "shtishtughul"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ilsharaf-ili",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-mu-3iraqi",
+      "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "3eedha",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "ismi",
+        "ani-min-landan",
+        "ee-shwayya",
+        "ani-talib"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Meeting someone new",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shismak"
+        },
+        {
+          "who": "B",
+          "phrase": "ismi"
+        },
+        {
+          "who": "A",
+          "phrase": "min-wein-inta"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-min-landan"
+        },
+        {
+          "who": "A",
+          "phrase": "tihchi-3arabi"
+        },
+        {
+          "who": "B",
+          "phrase": "ee-shwayya"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-da-at3allam"
+        },
+        {
+          "who": "A",
+          "phrase": "tsharrafna"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "min-wein-inta",
+      "extra": [
+        {
+          "ar": "شْلون",
+          "arabizi": "shlon"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ani-da-at3allam",
+      "extra": [
+        {
+          "ar": "أتْكَلَّم",
+          "arabizi": "atkallam"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "shismich",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ma-afham",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "shtishtughul",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-3iraqi",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

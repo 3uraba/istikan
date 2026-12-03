@@ -185,3 +185,19 @@ Teaching:
 - [Settles and Meeder 2016, half-life regression (Duolingo)](https://research.duolingo.com/papers/settles.acl16.pdf)
 - [Georgetown: avoid transliteration](https://arabic.georgetown.edu/afl/)
 - [Alsinatuna journal: transliteration as fading scaffold](https://e-journal.uingusdur.ac.id/alsinatuna/article/download/16213/4048/37854)
+
+## Unit 2: About you (sources and decisions, 3 Dec 2026)
+
+Lessons: names, where you are from, speaking Arabic, work and study, review. 23 phrases, 8 marked `check`.
+
+Decisions: *shismak/shismich* (Iraqi, Wiktionary) over *ma ismak*; *ti7chi* (حچى) for speak; *da-* for doing-it-now; *mu* for not with descriptions. *min wein inta/inti* and *w inta/inti* are one phrase each with a feminine form, because the marker ignores vowels and could not tell them apart in typed answers. Age is left for the numbers unit.
+
+Marked for a native speaker: *ilsharaf ili* (common in Levantine; Baghdadi reply unconfirmed), *ani da-at3allam* (spelling of da- + verb), *3eedha* and its feminine, *shtishtughul/shtishtughlin* (built from attested *yishtughul*), *6alba* as the spoken feminine of student, *mubarmij* in everyday speech.
+
+- [Wiktionary: what is your name (Iraqi شسمك / شسمچ)](https://en.wiktionary.org/wiki/what_is_your_name)
+- [Iraq Business News / Lee & Grant, Lesson One: inta min wehn, aani mu 3iraqi](https://www.iraq-businessnews.com/2010/05/14/lesson-one-learning-iraqi-arabic/)
+- [Iraq Business News, Vocabulary: aani, ismi, tsharrafna](https://www.iraq-businessnews.com/?p=2176)
+- [Iraq Business News, Vocabulary lesson 6: yishtughul, Taliba](https://www.iraq-businessnews.com/2010/08/03/vocabulary-%e2%80%93-lesson-6/)
+- [Wiktionary: Iraqi حَ يِحْچِي (he will speak)](https://www.wiktionary.com/wiki/%D8%AD)
+- [Borderless Blogger: Baghdadi da- progressive, aku/maku](https://borderlessblogger.com/tag/iraqi/)
+- [Alkalesi, Modern Iraqi Arabic (Georgetown): present progressive da-](https://press.georgetown.edu/Book/modern-iraqi-arabic-with-mp3-files)

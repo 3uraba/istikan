@@ -1,0 +1,638 @@
+[
+  {
+    "id": "shismak",
+    "ar": "شِسْمَك؟",
+    "arabizi": "shismak?",
+    "arabiziAlt": [
+      "shismek",
+      "shesmak",
+      "shismak"
+    ],
+    "en": "What's your name? (to a man)",
+    "literal": "what (is) your name",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking a man his name, casually or politely.",
+    "avoid": "",
+    "dialectNote": "Iraqi shismak is shinu + ismak run together. Saudi says wesh ismak, Levantine shu ismak, MSA ma ismuka.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "name",
+      "question"
+    ]
+  },
+  {
+    "id": "shismich",
+    "ar": "شِسْمِچ؟",
+    "arabizi": "shismich?",
+    "arabiziAlt": [
+      "shismech",
+      "shesmich",
+      "shismij"
+    ],
+    "en": "What's your name? (to a woman)",
+    "literal": "",
+    "addressee": "f",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Same question, to a woman.",
+    "avoid": "",
+    "dialectNote": "The -ich (چ) ending marks a woman, as in shlonich. Often written شسمج.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "name",
+      "question"
+    ]
+  },
+  {
+    "id": "ismi",
+    "ar": "اِسْمي",
+    "arabizi": "ismi",
+    "arabiziAlt": [
+      "esmi",
+      "ismee"
+    ],
+    "en": "My name is ...",
+    "literal": "my name",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Say it, then your name: ismi Yasin.",
+    "avoid": "",
+    "dialectNote": "Same word across dialects. Iraqis often just say ani Yasin (I am Yasin).",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "name",
+      "reply"
+    ]
+  },
+  {
+    "id": "tsharrafna",
+    "ar": "تْشَرَّفْنا",
+    "arabizi": "tsharrafna",
+    "arabiziAlt": [
+      "itsharrafna",
+      "tsharafna",
+      "tasharrafna"
+    ],
+    "en": "Nice to meet you",
+    "literal": "we have been honoured",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "When you meet someone new, after names.",
+    "avoid": "Not for people you already know.",
+    "dialectNote": "Said across the Arab world; Iraqis drop the first vowel: tsharrafna, not tasharrafna.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "ilsharaf-ili",
+    "ar": "الشَّرَف إلي",
+    "arabizi": "ilsharaf ili",
+    "arabiziAlt": [
+      "il-sharaf ili",
+      "ishsharaf ili",
+      "alsharaf ili"
+    ],
+    "en": "The pleasure is mine",
+    "literal": "the honour (is) to me",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Reply to tsharrafna.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Common reply in Levantine Arabic. Confirm Baghdadi speakers say الشرف إلي, or something else such as \"ihna tsharrafna\".",
+    "audio": null,
+    "tags": [
+      "meeting",
+      "reply"
+    ]
+  },
+  {
+    "id": "min-wein-inta",
+    "ar": "مِن وين إنتَ؟",
+    "arabizi": "min wein inta?",
+    "arabiziAlt": [
+      "min wen inta",
+      "mnein inta",
+      "min wein enta"
+    ],
+    "en": "Where are you from? (to a man)",
+    "literal": "from where you",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "مِن وين إنتي؟",
+        "arabizi": "min wein inti?"
+      }
+    },
+    "use": "Asking where someone is from. To a woman: min wein inti?",
+    "avoid": "",
+    "dialectNote": "Iraqi wein = where, shared with Gulf and Levantine. MSA: min ayna anta.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "origin",
+      "question"
+    ]
+  },
+  {
+    "id": "ani-min-baghdad",
+    "ar": "آني مِن بَغْداد",
+    "arabizi": "ani min baghdad",
+    "arabiziAlt": [
+      "aani min baghdad",
+      "ani min baghdaad",
+      "ani mn baghdad"
+    ],
+    "en": "I'm from Baghdad",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Swap in any place: ani min landan, ani min il-basra.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "origin",
+      "reply"
+    ]
+  },
+  {
+    "id": "ani-min-landan",
+    "ar": "آني مِن لَنْدَن",
+    "arabizi": "ani min landan",
+    "arabiziAlt": [
+      "aani min landan",
+      "ani min london",
+      "ani min lundun"
+    ],
+    "en": "I'm from London",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Saying where you grew up.",
+    "avoid": "",
+    "dialectNote": "Iraqis say landan or lundun; both are fine.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "origin",
+      "reply"
+    ]
+  },
+  {
+    "id": "inta-3iraqi",
+    "ar": "إنتَ عِراقي؟",
+    "arabizi": "inta 3iraqi?",
+    "arabiziAlt": [
+      "enta 3iraqi",
+      "inta iraqi",
+      "inta 3araqi"
+    ],
+    "en": "Are you Iraqi? (to a man)",
+    "literal": "you Iraqi",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "إنتي عِراقِيَّة؟",
+        "arabizi": "inti 3iraqiyya?"
+      }
+    },
+    "use": "A yes-or-no question is the statement said with a rising voice.",
+    "avoid": "",
+    "dialectNote": "No question word needed. MSA would add hal.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "origin",
+      "question"
+    ]
+  },
+  {
+    "id": "ani-3iraqi",
+    "ar": "آني عِراقي",
+    "arabizi": "ani 3iraqi",
+    "arabiziAlt": [
+      "aani 3iraqi",
+      "ani iraqi",
+      "ani 3araqi"
+    ],
+    "en": "I'm Iraqi",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني عِراقِيَّة",
+        "arabizi": "ani 3iraqiyya"
+      }
+    },
+    "use": "Saying your nationality or heritage.",
+    "avoid": "",
+    "dialectNote": "Countries take il- (il-3iraq) but the adjective does not: 3iraqi.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "origin",
+      "reply"
+    ]
+  },
+  {
+    "id": "ani-mu-3iraqi",
+    "ar": "آني مو عِراقي",
+    "arabizi": "ani mu 3iraqi",
+    "arabiziAlt": [
+      "aani mu 3iraqi",
+      "ani moo 3iraqi",
+      "ani mo iraqi"
+    ],
+    "en": "I'm not Iraqi",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني مو عِراقِيَّة",
+        "arabizi": "ani mu 3iraqiyya"
+      }
+    },
+    "use": "Mu makes a description negative: mu zeyn, not good.",
+    "avoid": "",
+    "dialectNote": "Iraqi and Gulf use mu; Levantine mish; MSA lastu.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "origin",
+      "negative"
+    ]
+  },
+  {
+    "id": "tihchi-3arabi",
+    "ar": "تِحْچي عَرَبي؟",
+    "arabizi": "ti7chi 3arabi?",
+    "arabiziAlt": [
+      "tihchi 3arabi",
+      "te7chi 3arabi",
+      "ti7chi arabi"
+    ],
+    "en": "Do you speak Arabic? (to a man)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "تِحْچين عَرَبي؟",
+        "arabizi": "ti7chin 3arabi?"
+      }
+    },
+    "use": "Asking if someone speaks a language: ti7chi ingilizi? English?",
+    "avoid": "",
+    "dialectNote": "Iraqi uses حچى (ch) for speak. Levantine says btiHki, Gulf and Saudi titkallam, MSA tatakallam.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "language",
+      "question"
+    ]
+  },
+  {
+    "id": "ee-shwayya",
+    "ar": "إي، شْوَيَّة",
+    "arabizi": "ee, shwayya",
+    "arabiziAlt": [
+      "ee shwaya",
+      "ee shwayye",
+      "i shwayya"
+    ],
+    "en": "Yes, a little",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Honest answer while you are learning.",
+    "avoid": "",
+    "dialectNote": "Iraqi shwayya = a little; Saudi and Gulf shway, Levantine shway.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "language",
+      "reply"
+    ]
+  },
+  {
+    "id": "ani-da-at3allam",
+    "ar": "آني دَأتْعَلَّم عَرَبي",
+    "arabizi": "ani da-at3allam 3arabi",
+    "arabiziAlt": [
+      "ani dat3allam 3arabi",
+      "aani da at3allam 3arabi",
+      "ani da-at3allam arabi"
+    ],
+    "en": "I'm learning Arabic",
+    "literal": "I (am) learning Arabic",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Explains why you speak slowly. People are usually delighted.",
+    "avoid": "",
+    "dialectNote": "da- before a verb means doing it now, like -ing. Typical Baghdadi; Levantine uses 3am, MSA has no such prefix.",
+    "check": true,
+    "checkNote": "Spelling of da- with at3allam: دأتعلم, دا أتعلم or دَتعلم? Pronunciation often sounds like dat3allam.",
+    "audio": null,
+    "tags": [
+      "language",
+      "reply"
+    ]
+  },
+  {
+    "id": "ma-afham",
+    "ar": "ما أفْهَم",
+    "arabizi": "ma afham",
+    "arabiziAlt": [
+      "ma afhem",
+      "maa afham",
+      "ma afhim"
+    ],
+    "en": "I don't understand",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "When you lose the thread.",
+    "avoid": "",
+    "dialectNote": "ma before a verb makes it negative.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "language",
+      "negative"
+    ]
+  },
+  {
+    "id": "3eedha",
+    "ar": "عيدْها",
+    "arabizi": "3eedha",
+    "arabiziAlt": [
+      "3idha",
+      "eedha",
+      "3eedah"
+    ],
+    "en": "Say it again (to a man)",
+    "literal": "repeat it",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "عيديها",
+        "arabizi": "3eedeeha"
+      }
+    },
+    "use": "Asking someone to repeat. Add raja2an to soften it.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm عيدها (repeat it) is natural, and the feminine عيديها.",
+    "audio": null,
+    "tags": [
+      "language",
+      "request"
+    ]
+  },
+  {
+    "id": "shwayya-shwayya",
+    "ar": "شْوَيَّة شْوَيَّة",
+    "arabizi": "shwayya shwayya",
+    "arabiziAlt": [
+      "shwaya shwaya",
+      "shwayye shwayye",
+      "shway shway"
+    ],
+    "en": "Slowly",
+    "literal": "a little a little",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking someone to slow down; also means step by step.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "language",
+      "request"
+    ]
+  },
+  {
+    "id": "shinu-ya3ni",
+    "ar": "شِنو يَعْني؟",
+    "arabizi": "shinu ya3ni?",
+    "arabiziAlt": [
+      "shnu ya3ni",
+      "shino ya3ni",
+      "shinu yani"
+    ],
+    "en": "What does it mean?",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Point at a word or repeat it, then ask.",
+    "avoid": "",
+    "dialectNote": "Iraqi shinu = what. Saudi says wesh, Levantine shu, MSA madha.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "language",
+      "question"
+    ]
+  },
+  {
+    "id": "shtishtughul",
+    "ar": "شْتِشْتُغُل؟",
+    "arabizi": "shtishtughul?",
+    "arabiziAlt": [
+      "shtishtughl",
+      "sh-tishtughul",
+      "shtishtighil"
+    ],
+    "en": "What do you do for work? (to a man)",
+    "literal": "what do you work",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking someone's job.",
+    "avoid": "",
+    "dialectNote": "sh- (from shinu, what) joined to tishtughul, you work.",
+    "check": true,
+    "checkNote": "Built from yishtughul (attested). Confirm shtishtughul? is the natural question, or whether shinu shughlak? is more usual.",
+    "audio": null,
+    "tags": [
+      "work",
+      "question"
+    ]
+  },
+  {
+    "id": "shtishtughlin",
+    "ar": "شْتِشْتُغْلين؟",
+    "arabizi": "shtishtughlin?",
+    "arabiziAlt": [
+      "shtishtughleen",
+      "sh-tishtughlin",
+      "shtishtighlin"
+    ],
+    "en": "What do you do for work? (to a woman)",
+    "literal": "",
+    "addressee": "f",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Same question, to a woman.",
+    "avoid": "",
+    "dialectNote": "Verbs to a woman end in -in: tishtughlin, ti7chin.",
+    "check": true,
+    "checkNote": "As shtishtughul, feminine form.",
+    "audio": null,
+    "tags": [
+      "work",
+      "question"
+    ]
+  },
+  {
+    "id": "ani-talib",
+    "ar": "آني طالِب",
+    "arabizi": "ani 6alib",
+    "arabiziAlt": [
+      "ani talib",
+      "aani 6aalib",
+      "ani taleb"
+    ],
+    "en": "I'm a student",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني طالْبَة",
+        "arabizi": "ani 6alba"
+      }
+    },
+    "use": "Saying you study.",
+    "avoid": "",
+    "dialectNote": "Feminine often sounds like 6alba in speech.",
+    "check": true,
+    "checkNote": "Feminine: written طالبة; confirm it is said 6alba rather than 6aliba in Baghdad.",
+    "audio": null,
+    "tags": [
+      "work",
+      "reply"
+    ]
+  },
+  {
+    "id": "ani-ashtughul",
+    "ar": "آني أشْتُغُل",
+    "arabizi": "ani ashtughul",
+    "arabiziAlt": [
+      "aani ashtughul",
+      "ani ashtighil",
+      "ani ashtughl"
+    ],
+    "en": "I work",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Add where: ani ashtughul ib-landan.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "work",
+      "reply"
+    ]
+  },
+  {
+    "id": "ani-mubarmij",
+    "ar": "آني مُبَرْمِج",
+    "arabizi": "ani mubarmij",
+    "arabiziAlt": [
+      "aani mubarmij",
+      "ani mbarmij",
+      "ani mubarmej"
+    ],
+    "en": "I'm a programmer",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني مُبَرْمِجَة",
+        "arabizi": "ani mubarmija"
+      }
+    },
+    "use": "For anyone who writes code or builds websites.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm مبرمج is used in everyday Baghdadi speech, or whether people just say programmer in English.",
+    "audio": null,
+    "tags": [
+      "work",
+      "reply"
+    ]
+  }
+]

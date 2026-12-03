@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { checkArabizi, checkArabic, normArabizi, normArabic, looseArabizi } from '../src/lib/match';
 
-const dir = 'content/iraqi-baghdadi/units/01-greetings/phrases.json';
-const phrases = JSON.parse(fs.readFileSync(dir, 'utf8'));
+const root = 'content/iraqi-baghdadi/units';
+const phrases = fs.readdirSync(root).flatMap((u) => JSON.parse(fs.readFileSync(`${root}/${u}/phrases.json`, 'utf8')));
 
-describe('unit 1 phrases against the marker', () => {
+describe('every phrase against the marker', () => {
   it('every phrase accepts its own Arabizi, listed spellings and Arabic', () => {
     for (const p of phrases) {
       for (const a of [p.arabizi, ...p.arabiziAlt]) expect(checkArabizi(a, p).result, `${p.id}: ${a}`).toBe('right');

@@ -1,0 +1,19 @@
+{
+  "id": "02-about-you",
+  "order": 2,
+  "title": "About you",
+  "summary": "Say who you are, where you are from, what you do, and get by when you only speak a little.",
+  "canDo": [
+    "Ask someone's name and give yours",
+    "Say where you are from and whether you are Iraqi",
+    "Say you are learning, and ask people to repeat or slow down",
+    "Ask what someone does and say what you do"
+  ],
+  "lessons": [
+    "01-names",
+    "02-where-from",
+    "03-languages",
+    "04-work",
+    "05-about-you-review"
+  ]
+}

@@ -27,6 +27,7 @@ for (const dialect of fs.readdirSync(ROOT)) {
   if (d.id !== dialect) err(dfile, `id "${d.id}" should match folder "${dialect}"`);
   const audioDir = path.join(ddir, 'audio');
   const allIds = new Map();
+  const lessonIds = new Map(); // lesson ids are URLs and progress keys, so they must be unique across units
 
   for (const unitId of d.units ?? []) {
     const udir = path.join(ddir, 'units', unitId);
@@ -77,6 +78,8 @@ for (const dialect of fs.readdirSync(ROOT)) {
       const l = read(lfile);
       if (!l) continue;
       if (l.id !== lessonId) err(lfile, `id should be "${lessonId}"`);
+      if (lessonIds.has(lessonId)) err(lfile, `lesson id "${lessonId}" is also used in unit ${lessonIds.get(lessonId)}`);
+      lessonIds.set(lessonId, unitId);
       if (!l.title) err(lfile, 'missing title');
       if (typeof l.minutes !== 'number' || l.minutes < 3 || l.minutes > 10) err(lfile, 'minutes must be 3 to 10');
       const need = (id, ctx) => { if (!bank.has(id)) err(lfile, `${ctx}: unknown phrase "${id}"`); };

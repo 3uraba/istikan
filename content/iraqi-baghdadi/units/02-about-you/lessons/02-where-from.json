@@ -1,0 +1,126 @@
+{
+  "id": "02-where-from",
+  "title": "Where you are from",
+  "minutes": 7,
+  "teaches": [
+    "min-wein-inta",
+    "ani-min-baghdad",
+    "ani-min-landan",
+    "inta-3iraqi",
+    "ani-3iraqi",
+    "ani-mu-3iraqi"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "min-wein-inta"
+    },
+    {
+      "type": "choose",
+      "phrase": "min-wein-inta",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-min-baghdad"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-min-landan"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "min-wein-inta",
+        "ani-min-baghdad",
+        "ani-min-landan",
+        "shismak"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "inta-3iraqi"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-3iraqi"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-mu-3iraqi"
+    },
+    {
+      "type": "choose",
+      "phrase": "inta-3iraqi",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-mu-3iraqi",
+      "show": "ar",
+      "why": "mu makes it negative."
+    },
+    {
+      "type": "dialogue",
+      "title": "Where are you from?",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "min-wein-inta"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-min-landan"
+        },
+        {
+          "who": "A",
+          "phrase": "inta-3iraqi"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-3iraqi"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "min-wein-inta",
+      "extra": [
+        {
+          "ar": "أيْن",
+          "arabizi": "ayn"
+        }
+      ],
+      "why": "MSA says ayna; Iraqi says wein."
+    },
+    {
+      "type": "build",
+      "phrase": "ani-mu-3iraqi",
+      "extra": [
+        {
+          "ar": "مِش",
+          "arabizi": "mish"
+        }
+      ],
+      "why": "mish is Levantine; Iraqi says mu."
+    },
+    {
+      "type": "type",
+      "phrase": "ani-min-landan",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "min-wein-inta",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-3iraqi",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

@@ -53,4 +53,4 @@ Blunt and short. Push back before doing something if a better long-term option e
 
 ## Status
 
-Live: Unit 1, Greetings (34 phrases, 6 lessons and a review, checkpoint), phrasebook, daily review, daily target, streak with weekly freeze, week chart, checkpoints with test-out, desktop layout, settings, offline, `/check/` list. 6 phrases are marked for a native speaker; no recordings yet. Next steps are in `docs/HANDOFF.md`.
+Live: Unit 1, Greetings (34 phrases, 6 lessons and a review, checkpoint); Unit 2, About you (23 phrases, 4 lessons and a review, checkpoint), phrasebook, daily review, daily target, streak with weekly freeze, week chart, checkpoints with test-out, desktop layout, settings, offline, `/check/` list. 14 phrases are marked for a native speaker (6 in Unit 1, 8 in Unit 2); no recordings yet. Lesson ids must be unique across units (check-content enforces it). The marker ignores vowels, so phrases differing only in a vowel (inta/inti) must be one phrase with a `forms.f`, not two. Next steps are in `docs/HANDOFF.md`.

@@ -1,0 +1,131 @@
+{
+  "id": "03-languages",
+  "title": "Speaking Arabic",
+  "minutes": 7,
+  "teaches": [
+    "tihchi-3arabi",
+    "ee-shwayya",
+    "ani-da-at3allam",
+    "ma-afham",
+    "3eedha",
+    "shwayya-shwayya",
+    "shinu-ya3ni"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "tihchi-3arabi"
+    },
+    {
+      "type": "teach",
+      "phrase": "ee-shwayya"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-da-at3allam"
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-da-at3allam",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "tihchi-3arabi",
+      "show": "ar",
+      "why": "ti7chi, with ch, is the Iraqi speak."
+    },
+    {
+      "type": "teach",
+      "phrase": "ma-afham"
+    },
+    {
+      "type": "teach",
+      "phrase": "3eedha"
+    },
+    {
+      "type": "teach",
+      "phrase": "shwayya-shwayya"
+    },
+    {
+      "type": "teach",
+      "phrase": "shinu-ya3ni"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "ma-afham",
+        "3eedha",
+        "shwayya-shwayya",
+        "shinu-ya3ni"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ee-shwayya",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Getting by",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "tihchi-3arabi"
+        },
+        {
+          "who": "B",
+          "phrase": "ee-shwayya"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-da-at3allam"
+        },
+        {
+          "who": "A",
+          "phrase": "shwayya-shwayya"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "tihchi-3arabi",
+      "extra": [
+        {
+          "ar": "تِتْكَلَّم",
+          "arabizi": "titkallam"
+        }
+      ],
+      "why": "titkallam is Gulf and Saudi; Iraqi says ti7chi."
+    },
+    {
+      "type": "build",
+      "phrase": "ani-da-at3allam",
+      "extra": [
+        {
+          "ar": "عَم",
+          "arabizi": "3am"
+        }
+      ],
+      "why": "3am is Levantine; Iraqi uses da-."
+    },
+    {
+      "type": "type",
+      "phrase": "ma-afham",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "shinu-ya3ni",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ee-shwayya",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "01-names",
+  "title": "Names",
+  "minutes": 6,
+  "teaches": [
+    "shismak",
+    "shismich",
+    "ismi",
+    "tsharrafna",
+    "ilsharaf-ili"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "shismak"
+    },
+    {
+      "type": "teach",
+      "phrase": "shismich"
+    },
+    {
+      "type": "choose",
+      "phrase": "shismich",
+      "show": "ar",
+      "why": "-ich (چ) means you are asking a woman."
+    },
+    {
+      "type": "teach",
+      "phrase": "tsharrafna"
+    },
+    {
+      "type": "teach",
+      "phrase": "ismi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shismak",
+        "shismich",
+        "ismi",
+        "tsharrafna"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "ilsharaf-ili"
+    },
+    {
+      "type": "choose",
+      "phrase": "ismi",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "ilsharaf-ili",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Meeting someone",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shismak"
+        },
+        {
+          "who": "B",
+          "phrase": "ismi"
+        },
+        {
+          "who": "A",
+          "phrase": "tsharrafna"
+        },
+        {
+          "who": "B",
+          "phrase": "ilsharaf-ili"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ilsharaf-ili",
+      "extra": [
+        {
+          "ar": "إسْمي",
+          "arabizi": "ismi"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "shismak",
+      "from": "en",
+      "answerIn": "arabizi",
+      "why": "Wesh ismak is Saudi; Iraqi is shismak."
+    },
+    {
+      "type": "type",
+      "phrase": "tsharrafna",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ismi",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "shismak"
+    }
+  ]
+}

@@ -3,16 +3,55 @@
   "name": "Iraqi Arabic",
   "variety": "Baghdadi (Muslim Baghdadi, gilit)",
   "direction": "rtl",
-  "units": ["01-greetings"],
+  "units": [
+    "01-greetings",
+    "02-about-you"
+  ],
   "arabizi": [
-    { "letter": "ء", "arabizi": "2", "note": "glottal stop, the catch in uh-oh" },
-    { "letter": "ع", "arabizi": "3", "note": "squeezed sound from the throat" },
-    { "letter": "خ", "arabizi": "kh / 5", "note": "like Scottish loch" },
-    { "letter": "ط", "arabizi": "6", "note": "heavy t" },
-    { "letter": "ح", "arabizi": "7", "note": "breathy h from the throat" },
-    { "letter": "ص", "arabizi": "9", "note": "heavy s" },
-    { "letter": "غ", "arabizi": "gh / 8", "note": "gargled r, like French r" },
-    { "letter": "چ", "arabizi": "ch", "note": "Iraqi ch, as in church" },
-    { "letter": "گ", "arabizi": "g", "note": "Iraqi g, often where MSA has q" }
+    {
+      "letter": "ء",
+      "arabizi": "2",
+      "note": "glottal stop, the catch in uh-oh"
+    },
+    {
+      "letter": "ع",
+      "arabizi": "3",
+      "note": "squeezed sound from the throat"
+    },
+    {
+      "letter": "خ",
+      "arabizi": "kh / 5",
+      "note": "like Scottish loch"
+    },
+    {
+      "letter": "ط",
+      "arabizi": "6",
+      "note": "heavy t"
+    },
+    {
+      "letter": "ح",
+      "arabizi": "7",
+      "note": "breathy h from the throat"
+    },
+    {
+      "letter": "ص",
+      "arabizi": "9",
+      "note": "heavy s"
+    },
+    {
+      "letter": "غ",
+      "arabizi": "gh / 8",
+      "note": "gargled r, like French r"
+    },
+    {
+      "letter": "چ",
+      "arabizi": "ch",
+      "note": "Iraqi ch, as in church"
+    },
+    {
+      "letter": "گ",
+      "arabizi": "g",
+      "note": "Iraqi g, often where MSA has q"
+    }
   ]
 }

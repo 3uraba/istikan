@@ -1,0 +1,123 @@
+{
+  "id": "04-work",
+  "title": "Work and study",
+  "minutes": 6,
+  "teaches": [
+    "shtishtughul",
+    "shtishtughlin",
+    "ani-talib",
+    "ani-ashtughul",
+    "ani-mubarmij"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "shtishtughul"
+    },
+    {
+      "type": "teach",
+      "phrase": "shtishtughlin"
+    },
+    {
+      "type": "pattern",
+      "text": "To a man, your is -ak. To a woman it is -ich, and verbs end in -in.",
+      "phrases": [
+        "shismak",
+        "shismich",
+        "shtishtughlin"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "shtishtughlin",
+      "show": "ar",
+      "why": "Verbs to a woman end in -in."
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-talib"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-ashtughul"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-mubarmij"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shtishtughul",
+        "ani-talib",
+        "ani-ashtughul",
+        "ani-mubarmij"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-ashtughul",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "What do you do?",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shtishtughul"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-talib"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-mubarmij"
+        },
+        {
+          "who": "A",
+          "phrase": "tsharrafna"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ani-mubarmij",
+      "extra": [
+        {
+          "ar": "مو",
+          "arabizi": "mu"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ani-talib",
+      "extra": [
+        {
+          "ar": "مِن",
+          "arabizi": "min"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "shtishtughul",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-talib",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-ashtughul",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}
