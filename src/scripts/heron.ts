@@ -1,5 +1,6 @@
 // The heron, as a small state machine (ideas from oneko.js, Duolingo's Rive characters and cursor pets):
-// - it reacts before it moves (alert, then walks; flies if the trip is long; settles when it lands)
+// - it perches where it never covers anything: the empty stretch of the header, or the lesson progress bar
+// - it only hops (short arcs) or flies (longer trips); it reacts first ("!") and settles when it lands
 // - it never freezes: it breathes, blinks at random, watches the pointer, and picks a different idle
 //   action every few seconds (look around, stand on one leg, fish, preen, stretch)
 // - it falls asleep on one leg after 30 s and stretches when woken
@@ -11,9 +12,6 @@ import { load } from '../lib/store';
 import { dayKey } from '../lib/progress';
 
 const KEY = 'istikan:heron';
-const WALK_SPEED = 150; // px per second
-const FLY_SPEED = 420;
-const FLY_OVER = 0.45; // trips longer than this share of the window are flown
 const SLEEP_AFTER = 30_000;
 
 type Saved = { x: number; to?: number; left: boolean };
@@ -29,7 +27,9 @@ export function startHeron() {
   const fly = root.querySelector<HTMLElement>('[data-heron-fly]')!;
   const look = root.querySelector<SVGGElement>('.heron__look')!;
   const bird = root.querySelector<SVGGElement>('.heron__bird')!;
-  const corner = root.classList.contains('heron--corner');
+  const onBar = root.dataset.perch === 'bar';
+  const perch = root.parentElement!; // the header bar, or the lesson's progress row
+  perch.classList.add('has-heron');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const has = (c: string) => root.classList.contains(c);
 
@@ -43,7 +43,7 @@ export function startHeron() {
     clearTimeout(timers.get(cls));
     timers.set(cls, window.setTimeout(() => { root.classList.remove(cls); then?.(); }, ms));
   };
-  const busy = () => ACTIONS.some(has) || has('is-walking') || has('is-flying');
+  const busy = () => ACTIONS.some(has) || has('is-hopping') || has('is-flying');
 
   // ---------- blinking, at random ----------
   const blink = () => {
@@ -63,6 +63,7 @@ export function startHeron() {
     let r = Math.random() * total;
     const [cls, , ms] = IDLE.find(([, w]) => (r -= w) < 0) ?? IDLE[0];
     if (cls === 'is-one-leg') root.classList.toggle('is-one-leg'); // a resting pose: stays until it moves
+    else if (cls === 'hop') document.dispatchEvent(new CustomEvent('heron:idle-hop'));
     else act(cls, ms);
     scheduleIdle();
   };
@@ -107,7 +108,7 @@ export function startHeron() {
       const dx = Math.abs(px - hx) || 1, dy = py - hy;
       const deg = Math.max(-18, Math.min(22, (Math.atan(dy / dx) * 180) / Math.PI * 0.45));
       look.style.setProperty('--look', `${deg}deg`);
-      if (!busy() && !corner && Math.abs(px - (r.left + r.width / 2)) > r.width * 1.5) root.classList.toggle('is-left', px < r.left);
+      if (!busy() && Math.abs(px - (r.left + r.width / 2)) > r.width * 1.5) root.classList.toggle('is-left', px < r.left);
     });
   };
   document.addEventListener('pointermove', (e) => watch(e.clientX, e.clientY), { passive: true });
@@ -115,90 +116,133 @@ export function startHeron() {
   ['pointerdown', 'keydown'].forEach((t) => document.addEventListener(t, wake, { passive: true }));
   wake();
 
-  if (corner) return; // in lessons it stays in its corner
+  // ---------- where it may stand ----------
+  // Header: from just after the logo to just before whatever comes next (streak or nav).
+  // Lesson: along the progress bar. Positions are in the perch's own coordinates (left edge of the heron).
+  const width = () => root.offsetWidth || 38;
+  const range = (): [number, number] => {
+    const pr = perch.getBoundingClientRect();
+    if (onBar) {
+      const bar = perch.querySelector<HTMLElement>('.progress')!.getBoundingClientRect();
+      return [bar.left - pr.left - width() * 0.3, bar.right - pr.left - width() * 0.7];
+    }
+    const logo = perch.querySelector<HTMLElement>('.logo')!.getBoundingClientRect();
+    const next = [...perch.children].filter((el) => el !== root && el !== perch.querySelector('.logo') && (el as HTMLElement).offsetParent !== null)
+      .map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0 && r.left > logo.right).sort((a, b) => a.left - b.left)[0];
+    const lo = logo.right - pr.left + 12;
+    const hi = (next ? next.left : pr.right) - pr.left - width() - 12;
+    return [lo, Math.max(lo, hi)];
+  };
+  const clamp = (v: number) => { const [lo, hi] = range(); return Math.min(hi, Math.max(lo, v)); };
+  const frac = (v: number) => { const [lo, hi] = range(); return hi > lo ? (v - lo) / (hi - lo) : 0; };
+  const fromFrac = (f: number) => { const [lo, hi] = range(); return lo + (hi - lo) * f; };
+  // In lessons, stand on the bar itself.
+  if (onBar) {
+    const bar = perch.querySelector<HTMLElement>('.progress')!;
+    const setFeet = () => { root.style.bottom = `${perch.clientHeight - bar.offsetTop - bar.offsetHeight / 2}px`; };
+    setFeet(); window.addEventListener('resize', setFeet);
+  }
 
-  // ---------- getting about ----------
-  const width = () => root.offsetWidth || 54;
-  const maxX = () => Math.max(0, window.innerWidth - width() - 8);
-  const clamp = (x: number) => Math.min(maxX(), Math.max(8, x));
   let x = 0;
-  let trip: Animation | null = null, arc: Animation | null = null;
+  let trip: Animation | null = null;
   let heading: number | undefined;
-  const place = (px: number) => { x = px; move.style.transform = `translateX(${px}px)`; };
+  const place = (v: number) => { x = v; move.style.transform = `translateX(${v}px)`; };
   const currentX = () => { const t = getComputedStyle(move).transform; return t && t !== 'none' ? new DOMMatrixReadOnly(t).m41 : x; };
-  const save = (to?: number) => write({ x: x / window.innerWidth, to: to === undefined ? undefined : to / window.innerWidth, left: has('is-left') });
-  const stop = () => {
+  const save = (to?: number) => { if (!onBar) write({ x: frac(x), to: to === undefined ? undefined : frac(to), left: has('is-left') }); };
+  const halt = () => {
     if (trip) { x = currentX(); trip.cancel(); trip = null; place(x); }
-    arc?.cancel(); arc = null;
-    root.classList.remove('is-walking', 'is-flying');
+    fly.getAnimations().forEach((a) => a.cancel());
+    root.classList.remove('is-hopping', 'is-flying');
     heading = undefined;
   };
-  let alertT = 0;
 
+  // A trip is a run of small hops, or one flight if it's long. Each hop is a short arc.
+  const HOP = 26; // px per hop
   const go = (target: number, opts: { alert?: boolean } = {}) => {
     const to = clamp(target);
     clearTimeout(alertT);
-    stop();
+    halt();
     if (Math.abs(to - x) < 6) return;
-    root.classList.remove('is-one-leg');
+    root.classList.remove('is-one-leg', 'is-asleep');
     root.classList.toggle('is-left', to < x);
     heading = to;
     save(to);
+    const [lo, hi] = range();
+    const dist = Math.abs(to - x);
+    const flying = !still && dist > Math.max(140, (hi - lo) * 0.5);
     const start = () => {
-      const dist = Math.abs(to - x);
-      const flying = !still && dist > window.innerWidth * FLY_OVER;
-      const ms = still ? 0 : (dist / (flying ? FLY_SPEED : WALK_SPEED)) * 1000;
-      root.classList.add(flying ? 'is-flying' : 'is-walking');
-      trip = move.animate([{ transform: `translateX(${x}px)` }, { transform: `translateX(${to}px)` }], { duration: ms, easing: flying ? 'ease-in-out' : 'linear', fill: 'forwards' });
+      if (still) { place(to); heading = undefined; save(); return; }
+      const from = x;
       if (flying) {
-        const h = Math.min(140, dist * 0.22);
-        arc = fly.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-h}px)` }, { transform: 'translateY(0)' }], { duration: ms, easing: 'ease-in-out' });
+        const ms = Math.max(500, (dist / 380) * 1000);
+        root.classList.add('is-flying');
+        trip = move.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' });
+        fly.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-Math.min(onBar ? 20 : 26, dist * 0.2)}px)` }, { transform: 'translateY(0)' }], { duration: ms, easing: 'ease-in-out' });
+      } else {
+        const hops = Math.max(1, Math.round(dist / HOP));
+        const ms = hops * 300;
+        root.classList.add('is-hopping');
+        // Each hop: forward in steps, up and down in an arc.
+        const xs: Keyframe[] = [], ys: Keyframe[] = [];
+        for (let i = 0; i <= hops; i++) xs.push({ transform: `translateX(${from + ((to - from) * i) / hops}px)`, offset: i / hops, easing: 'ease-in-out' });
+        for (let i = 0; i < hops; i++) {
+          ys.push({ transform: 'translateY(0)', offset: i / hops, easing: 'ease-out' });
+          ys.push({ transform: 'translateY(-9px)', offset: (i + 0.45) / hops, easing: 'ease-in' });
+        }
+        ys.push({ transform: 'translateY(0)', offset: 1 });
+        trip = move.animate(xs, { duration: ms, fill: 'forwards' });
+        fly.animate(ys, { duration: ms });
       }
       trip.onfinish = () => {
-        place(to); trip?.cancel(); trip = null; arc = null; heading = undefined;
-        root.classList.remove('is-walking', 'is-flying');
+        place(to); trip?.cancel(); trip = null; heading = undefined;
+        root.classList.remove('is-hopping', 'is-flying');
         act('is-settle', 450);
-        // At an edge, turn back to face the page.
-        if (to >= maxX() - 2) root.classList.add('is-left');
-        else if (to <= 10) root.classList.remove('is-left');
         save();
       };
     };
-    // React first (like oneko's start), unless it's already on the move.
-    if (opts.alert && !still) { act('is-alert', 380); alertT = window.setTimeout(start, 280); }
+    if (opts.alert && !still) { act('is-alert', 380); alertT = window.setTimeout(start, 260); }
     else start();
   };
+  let alertT = 0;
 
-  // Start where it was on the last page; on the first page of a visit, fly in from the left.
+  if (onBar) {
+    // Lessons: hop along the bar to keep up with progress.
+    const fill = perch.querySelector<HTMLElement>('.progress span')!;
+    const follow = () => {
+      const m = getComputedStyle(fill).transform;
+      const f = m && m !== 'none' ? new DOMMatrixReadOnly(m).a : 0;
+      go(fromFrac(f));
+    };
+    place(fromFrac(0));
+    new MutationObserver(follow).observe(fill, { attributes: true, attributeFilter: ['style'] });
+    window.addEventListener('resize', () => place(clamp(x)));
+    return;
+  }
+
+  // Pages only: now and then, a little hop somewhere else on its perch, so it doesn't stand frozen.
+  IDLE.push(['hop', 2, 0]);
+  const idleHop = () => { const [lo, hi] = range(); go(lo + Math.random() * (hi - lo)); };
+  document.addEventListener('heron:idle-hop', idleHop);
+
+  // Pages: start where it was on the last page; on the first page of a visit, fly in.
   const saved = read();
   if (saved) {
     root.classList.toggle('is-left', saved.left);
-    place(clamp(saved.x * window.innerWidth));
-    if (saved.to !== undefined) go(saved.to * window.innerWidth);
+    place(fromFrac(saved.x));
+    if (saved.to !== undefined) go(fromFrac(saved.to));
   } else {
-    place(-width());
-    go(window.innerWidth * 0.12);
+    const [lo] = range();
+    place(lo);
+    go(fromFrac(0.5));
   }
 
-  // Go to where you tap (never blocks the tap).
-  document.addEventListener('pointerdown', (e) => go(e.clientX - width() / 2, { alert: !has('is-walking') && !has('is-flying') }), { passive: true });
-
-  // Step along with scrolling: down walks right, up walks left.
-  let lastY = window.scrollY, stopT = 0;
-  window.addEventListener('scroll', () => {
-    const dy = window.scrollY - lastY;
-    lastY = window.scrollY;
-    if (!dy || has('is-flying')) return;
-    wake();
-    if (trip) stop();
-    const nx = clamp(x + dy * 0.3);
-    if (nx !== x) { root.classList.toggle('is-left', nx < x); place(nx); root.classList.remove('is-one-leg'); }
-    if (!still) root.classList.add('is-walking');
-    clearTimeout(stopT);
-    stopT = window.setTimeout(() => { root.classList.remove('is-walking'); save(); }, 220);
+  // Hop towards where you tap, along its perch (never blocks the tap).
+  document.addEventListener('pointerdown', (e) => {
+    const pr = perch.getBoundingClientRect();
+    go(e.clientX - pr.left - width() / 2, { alert: !has('is-hopping') && !has('is-flying') });
   }, { passive: true });
 
   window.addEventListener('resize', () => place(clamp(x)));
-  // Leaving mid-trip: remember where it got to and where it was going, so the next page carries on.
+  // Leaving mid-trip: remember where it got to and where it was going.
   window.addEventListener('pagehide', () => { const going = heading; if (trip) x = currentX(); save(going); });
 }

@@ -32,7 +32,9 @@ main.wrap { padding-block: var(--s-4) calc(var(--tap) + var(--s-6)); }
 .logo__ar { margin-left: var(--s-2); font-size: var(--t-ar-s); font-weight: var(--w-body); color: var(--muted); }
 
 /* Header and bottom tab bar */
-.top { display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); padding-top: var(--s-3); }
+.top { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: var(--tap); padding-top: var(--s-3); }
+/* With the heron perched in the header, phones drop the header streak to make room (home shows it). */
+.top.has-heron .top__streak { display: none; }
 .logo { font-family: var(--display); font-size: var(--t-l); font-weight: var(--w-display); text-decoration: none; font-variation-settings: 'SOFT' 100; display: inline-flex; align-items: center; min-height: var(--tap); }
 .tabs { position: fixed; inset: auto 0 0 0; z-index: 5; background: var(--surface); border-top: var(--hair) solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .tabs ul { display: grid; grid-template-columns: repeat(4, 1fr); width: min(100%, var(--max)); margin-inline: auto; }
@@ -96,7 +98,8 @@ a.row:active { transform: translateX(var(--s-1)); }
 
 /* Lesson runner */
 .runner { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
-.runbar { display: flex; align-items: center; gap: var(--s-3); padding-block: var(--s-3); }
+.runbar { position: relative; display: flex; align-items: center; gap: var(--s-3); padding-block: var(--s-3); }
+.runbar.has-heron { padding-top: var(--heron-room); }
 .close { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap); text-decoration: none; font-family: var(--mono); font-size: var(--t-s); color: var(--muted); }
 .progress { flex: 1; height: var(--bar); border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
 .progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform var(--d-base) var(--ease); }

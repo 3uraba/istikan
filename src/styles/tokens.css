@@ -58,7 +58,9 @@
   --max-wide: 78rem;
   --glass-w: 6.5rem;   /* istikan on home */
   --heron-w: 3.4rem;   /* heron on most pages */
-  --heron-w-s: 2.4rem; /* heron in the corner during lessons */
+  --heron-w-s: 2.4rem; /* heron perched in the header */
+  --heron-w-xs: 1.9rem; /* heron on the lesson progress bar */
+  --heron-room: 2.9rem; /* space above the progress bar for it */
   --tabbar: 4.25rem;   /* room above the phone tab bar */   /* desktop pages, like the CS revision site */
   --sidebar: 22rem;
   --tile-min: 7.5rem;
@@ -96,4 +98,5 @@
   --d-look: 2600ms;
   --d-fish: 2400ms;
   --d-pet: 1100ms;
+  --d-hop-step: 300ms; /* heron: one small hop */
 }

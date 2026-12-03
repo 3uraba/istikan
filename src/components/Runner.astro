@@ -1,5 +1,6 @@
 ---
 // Shell for a lesson or review session. src/scripts/runner.ts fills the stage.
+import Heron from './Heron.astro';
 interface Props { title: string }
 const { title } = Astro.props;
 ---
@@ -7,6 +8,7 @@ const { title } = Astro.props;
   <div class="wrap runbar">
     <a class="close" href="/" aria-label="Leave and go back to lessons">Close</a>
     <div class="progress" role="progressbar" aria-label={title}><span></span></div>
+    <Heron perch="bar" />
   </div>
   <div class="wrap stage" aria-live="polite"></div>
   <div class="footer"></div>

@@ -29,12 +29,12 @@ const tabs = [
     </script>
   </head>
   <body>
-    <Heron corner={bare} />
     {bare ? <slot /> : (
       <>
         <header class="wrap wrap--wide top">
           <a class="logo" href="/">Isti<em>kan</em> <span class="ar logo__ar" lang="ar">استكان</span></a>
           <span class="spec top__streak" data-streak></span>
+          <Heron />
           <nav class="topnav" aria-label="Main">
             <ul>
               {tabs.map((t) => <li><a href={t.href} aria-current={tab === t.id ? 'page' : undefined}>{t.label}</a></li>)}

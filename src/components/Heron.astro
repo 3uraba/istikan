@@ -1,13 +1,15 @@
 ---
-// A small white heron that lives along the bottom of every page. Behaviour: src/scripts/heron.ts.
-// It is a state machine of CSS classes on .heron. Lasting poses: is-walking, is-flying, is-one-leg,
+// A small white heron. It perches where it never covers anything: in the empty stretch of the header
+// on normal pages (perch="header"), and standing on the progress bar in lessons (perch="bar").
+// It only hops or flies. Behaviour: src/scripts/heron.ts.
+// It is a state machine of CSS classes on .heron. Lasting poses: is-hopping, is-flying, is-one-leg,
 // is-asleep, is-sad, is-left (facing). Short actions: is-alert, is-settle, is-blink, is-look,
 // is-fish, is-preen, is-stretch, is-happy, is-petted, is-celebrating, is-waking.
 // Only transform and opacity animate; parts are nested so poses can combine without fighting.
-interface Props { corner?: boolean }
-const { corner = false } = Astro.props;
+interface Props { perch?: 'header' | 'bar' }
+const { perch = 'header' } = Astro.props;
 ---
-<div class:list={['heron', { 'heron--corner': corner }]} data-heron hidden>
+<div class:list={['heron', `heron--${perch}`]} data-heron data-perch={perch} hidden>
   <div class="heron__move" data-heron-move>
     <div class="heron__fly" data-heron-fly>
       <div class="heron__face">
@@ -46,10 +48,10 @@ const { corner = false } = Astro.props;
 </div>
 
 <style>
-  /* ---- placement ---- */
-  .heron { position: fixed; left: 0; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); z-index: 4; width: var(--heron-w); pointer-events: none; }
-  .heron--corner { left: auto; right: var(--s-2); bottom: auto; top: var(--s-6); width: var(--heron-w-s); }
-  @media (min-width: 64rem) { .heron:not(.heron--corner) { bottom: var(--s-2); } } /* check-style-ignore */
+  /* ---- placement: feet on the bottom edge of its perch ---- */
+  .heron { position: absolute; left: 0; bottom: 0; z-index: 2; width: var(--heron-w-s); pointer-events: none; }
+  .heron--header { bottom: calc(var(--s-1) * -1); }
+  .heron--bar { width: var(--heron-w-xs); }
   .heron__move, .heron__fly { will-change: transform; }
   .heron__face { transform-origin: 50% 100%; transition: transform var(--d-fast) var(--ease); }
   .heron.is-left .heron__face { transform: scaleX(-1); }
@@ -101,11 +103,10 @@ const { corner = false } = Astro.props;
   .heron.is-alert .heron__head { transform: rotate(-12deg); }
   .heron.is-alert .heron__alert { animation: heron-pop var(--d-base) var(--ease-back) forwards; }
 
-  /* ---- walking ---- */
-  .heron.is-walking .heron__leg--back { animation: heron-stride var(--d-step) linear infinite alternate; }
-  .heron.is-walking .heron__leg--front { animation: heron-stride var(--d-step) linear infinite alternate-reverse; }
-  .heron.is-walking .heron__body { animation: heron-bob var(--d-step) var(--ease) infinite alternate; }
-  .heron.is-walking .heron__head { animation: heron-nod var(--d-step) var(--ease) infinite alternate; }
+  /* ---- hopping: crouch, spring, wings open a little, land ---- */
+  .heron.is-hopping .heron__bird { animation: heron-spring var(--d-hop-step) var(--ease) infinite; }
+  .heron.is-hopping .heron__wing { animation: heron-flutter var(--d-hop-step) var(--ease) infinite; }
+  .heron.is-hopping .heron__leg { transform: rotate(-8deg); }
 
   /* ---- flying: legs trail, neck tucks, wings beat ---- */
   .heron.is-flying .heron__leg { transform: rotate(-70deg) scaleY(0.8); }
@@ -149,9 +150,8 @@ const { corner = false } = Astro.props;
   .heron.is-celebrating .heron__sparks { animation: heron-burst calc(var(--d-hop) * 3) var(--ease) forwards; }
 
   @keyframes heron-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
-  @keyframes heron-stride { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
-  @keyframes heron-bob { from { transform: translateY(0); } to { transform: translateY(-3%); } }
-  @keyframes heron-nod { from { transform: rotate(4deg); } to { transform: rotate(12deg) translateX(2%); } }
+  @keyframes heron-spring { 0%, 100% { transform: scaleY(1); } 12% { transform: scaleY(0.86); } 45% { transform: scaleY(1.06); } 88% { transform: scaleY(0.92); } }
+  @keyframes heron-flutter { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-30deg); } }
   @keyframes heron-beat { from { transform: rotate(10deg); } to { transform: rotate(-62deg); } }
   @keyframes heron-settle { 0% { transform: translateY(0) scaleY(1); } 35% { transform: translateY(2%) scaleY(0.92); } 100% { transform: translateY(0) scaleY(1); } }
   @keyframes heron-pop { 0% { opacity: 0; transform: translateY(4%) scale(0.6); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
