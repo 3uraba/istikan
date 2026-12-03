@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "istikan",
+  "compatibility_date": "2026-11-01",
+  // Static assets only: no Worker script, no backend in v1.
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "html_handling": "force-trailing-slash", "not_found_handling": "404-page" }
+}

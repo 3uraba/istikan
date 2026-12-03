@@ -1,0 +1,212 @@
+{
+  "id": "02-how-are-you",
+  "title": "How are you",
+  "minutes": 8,
+  "teaches": [
+    "shlonak",
+    "shlonich",
+    "shlonkum",
+    "zeyn-il-hamdilla",
+    "kullish-zeyn",
+    "ani-zeyn",
+    "tamam",
+    "w-inta",
+    "shaku-maku",
+    "maku",
+    "shkhbarak"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "shlonak"
+    },
+    {
+      "type": "teach",
+      "phrase": "shlonich"
+    },
+    {
+      "type": "teach",
+      "phrase": "shlonkum"
+    },
+    {
+      "type": "pattern",
+      "text": "Shlon means how. Add -ak for a man, -ich for a woman, -kum for a group. The same endings mean your all over Iraqi.",
+      "phrases": [
+        "shlonak",
+        "shlonich",
+        "shlonkum"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "shlonich",
+      "show": "ar",
+      "why": "-ich (چ) means you are talking to a woman."
+    },
+    {
+      "type": "teach",
+      "phrase": "zeyn-il-hamdilla"
+    },
+    {
+      "type": "teach",
+      "phrase": "kullish-zeyn"
+    },
+    {
+      "type": "teach",
+      "phrase": "tamam"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shlonak",
+        "shlonich",
+        "zeyn-il-hamdilla",
+        "tamam"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-zeyn"
+    },
+    {
+      "type": "teach",
+      "phrase": "w-inta"
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-zeyn",
+      "show": "arabizi",
+      "why": "ani is the Iraqi word for I."
+    },
+    {
+      "type": "teach",
+      "phrase": "shaku-maku"
+    },
+    {
+      "type": "teach",
+      "phrase": "maku"
+    },
+    {
+      "type": "pattern",
+      "text": "Aku means there is and maku means there isn't. Shaku maku is literally what is there, what isn't there.",
+      "phrases": [
+        "shaku-maku",
+        "maku"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "shkhbarak"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shaku-maku",
+        "maku",
+        "kullish-zeyn",
+        "w-inta"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Meeting a friend",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "hala"
+        },
+        {
+          "who": "B",
+          "phrase": "hala-wallah"
+        },
+        {
+          "who": "A",
+          "phrase": "shlonak"
+        },
+        {
+          "who": "B",
+          "phrase": "zeyn-il-hamdilla"
+        },
+        {
+          "who": "B",
+          "phrase": "w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "kullish-zeyn"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Catching up",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shaku-maku"
+        },
+        {
+          "who": "B",
+          "phrase": "maku"
+        },
+        {
+          "who": "B",
+          "phrase": "shkhbarak"
+        },
+        {
+          "who": "A",
+          "phrase": "tamam"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ani-zeyn",
+      "extra": [
+        {
+          "ar": "أنا",
+          "arabizi": "ana"
+        }
+      ],
+      "why": "Iraqi says ani, not MSA and Saudi ana."
+    },
+    {
+      "type": "build",
+      "phrase": "kullish-zeyn",
+      "extra": [
+        {
+          "ar": "وايِد",
+          "arabizi": "wayid"
+        }
+      ],
+      "why": "kullish is the Iraqi very; wayid is Gulf."
+    },
+    {
+      "type": "build",
+      "phrase": "shaku-maku",
+      "extra": []
+    },
+    {
+      "type": "type",
+      "phrase": "shlonak",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "shaku-maku",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "tamam",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "shlonak"
+    }
+  ]
+}

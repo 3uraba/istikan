@@ -1,0 +1,26 @@
+{
+  "name": "istikan",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "check": "node scripts/check-style.mjs && node scripts/check-content.mjs",
+    "build": "npm run check && astro build",
+    "test": "vitest run",
+    "vault": "node scripts/build-vault.mjs",
+    "preview": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}

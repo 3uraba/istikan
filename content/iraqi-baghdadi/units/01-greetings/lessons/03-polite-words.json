@@ -1,0 +1,188 @@
+{
+  "id": "03-polite-words",
+  "title": "Polite words",
+  "minutes": 8,
+  "teaches": [
+    "ee",
+    "la",
+    "shukran",
+    "shukran-hwaya",
+    "mamnoon",
+    "iddallal",
+    "afwan",
+    "law-sima7it",
+    "raja2an",
+    "asif",
+    "maku-mushkila"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "ee"
+    },
+    {
+      "type": "teach",
+      "phrase": "la"
+    },
+    {
+      "type": "choose",
+      "phrase": "ee",
+      "show": "ar",
+      "why": "ee is the Iraqi yes; na3am sounds formal."
+    },
+    {
+      "type": "teach",
+      "phrase": "shukran"
+    },
+    {
+      "type": "teach",
+      "phrase": "shukran-hwaya"
+    },
+    {
+      "type": "teach",
+      "phrase": "mamnoon"
+    },
+    {
+      "type": "teach",
+      "phrase": "iddallal"
+    },
+    {
+      "type": "teach",
+      "phrase": "afwan"
+    },
+    {
+      "type": "choose",
+      "phrase": "iddallal",
+      "show": "ar",
+      "why": "iddallal (be pampered) is the warm Iraqi reply to thanks."
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shukran",
+        "shukran-hwaya",
+        "iddallal",
+        "ee"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "law-sima7it"
+    },
+    {
+      "type": "teach",
+      "phrase": "raja2an"
+    },
+    {
+      "type": "teach",
+      "phrase": "asif"
+    },
+    {
+      "type": "pattern",
+      "text": "Some words change with the person you speak to (law sima7it, law sima7ti), others with who is speaking (asif from a man, asfa from a woman; mamnoon, mamnoona).",
+      "phrases": [
+        "law-sima7it",
+        "asif",
+        "mamnoon"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "maku-mushkila"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "asif",
+        "maku-mushkila",
+        "law-sima7it",
+        "la"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Bumping into someone",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "asif"
+        },
+        {
+          "who": "B",
+          "phrase": "maku-mushkila"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Buying tea",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "law-sima7it"
+        },
+        {
+          "who": "B",
+          "phrase": "tamam"
+        },
+        {
+          "who": "A",
+          "phrase": "shukran-hwaya"
+        },
+        {
+          "who": "B",
+          "phrase": "iddallal"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "shukran-hwaya",
+      "extra": [
+        {
+          "ar": "وايِد",
+          "arabizi": "wayid"
+        }
+      ],
+      "why": "hwaya is the Iraqi a lot; wayid is Gulf."
+    },
+    {
+      "type": "build",
+      "phrase": "maku-mushkila",
+      "extra": [
+        {
+          "ar": "ما في",
+          "arabizi": "ma fee"
+        }
+      ],
+      "why": "Iraqi uses maku; ma fee is Gulf and Levantine."
+    },
+    {
+      "type": "build",
+      "phrase": "law-sima7it",
+      "extra": []
+    },
+    {
+      "type": "type",
+      "phrase": "shukran",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "maku-mushkila",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ee",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "iddallal"
+    }
+  ]
+}

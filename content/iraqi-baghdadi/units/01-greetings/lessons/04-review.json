@@ -1,0 +1,138 @@
+{
+  "id": "04-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "hala",
+        "shlonak",
+        "shukran",
+        "ma3a-s-salama"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "w-alaykum-salam",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "shaku-maku",
+      "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "kullish-zeyn",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sabah-in-noor",
+        "maku",
+        "iddallal",
+        "ani-zeyn"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "A whole conversation",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "salamu-alaykum"
+        },
+        {
+          "who": "B",
+          "phrase": "w-alaykum-salam"
+        },
+        {
+          "who": "A",
+          "phrase": "shlonak"
+        },
+        {
+          "who": "B",
+          "phrase": "zeyn-il-hamdilla"
+        },
+        {
+          "who": "B",
+          "phrase": "w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "kullish-zeyn"
+        },
+        {
+          "who": "A",
+          "phrase": "shukran-hwaya"
+        },
+        {
+          "who": "B",
+          "phrase": "iddallal"
+        },
+        {
+          "who": "A",
+          "phrase": "allah-wiyyak"
+        },
+        {
+          "who": "B",
+          "phrase": "ma3a-s-salama"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sabah-il-khayr",
+      "extra": []
+    },
+    {
+      "type": "build",
+      "phrase": "maku-mushkila",
+      "extra": []
+    },
+    {
+      "type": "choose",
+      "phrase": "law-sima7it",
+      "show": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "shaku-maku",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-zeyn",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "w-inta",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "shukran-hwaya",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "zeyn-il-hamdilla",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "maku",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

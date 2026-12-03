@@ -1,0 +1,178 @@
+{
+  "id": "01-hello-goodbye",
+  "title": "Hello and goodbye",
+  "minutes": 8,
+  "teaches": [
+    "marhaba",
+    "hala",
+    "hala-wallah",
+    "halaw",
+    "ahlan-w-sahlan",
+    "salamu-alaykum",
+    "w-alaykum-salam",
+    "sabah-il-khayr",
+    "sabah-in-noor",
+    "masa-il-khayr",
+    "ma3a-s-salama",
+    "allah-wiyyak"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "marhaba"
+    },
+    {
+      "type": "teach",
+      "phrase": "hala"
+    },
+    {
+      "type": "teach",
+      "phrase": "hala-wallah"
+    },
+    {
+      "type": "choose",
+      "phrase": "hala",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "salamu-alaykum"
+    },
+    {
+      "type": "teach",
+      "phrase": "w-alaykum-salam"
+    },
+    {
+      "type": "choose",
+      "phrase": "w-alaykum-salam",
+      "show": "ar",
+      "why": "w 3alaykum issalam is only ever the reply to issalamu 3alaykum."
+    },
+    {
+      "type": "teach",
+      "phrase": "sabah-il-khayr"
+    },
+    {
+      "type": "teach",
+      "phrase": "sabah-in-noor"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "marhaba",
+        "salamu-alaykum",
+        "sabah-il-khayr",
+        "sabah-in-noor"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "masa-il-khayr"
+    },
+    {
+      "type": "teach",
+      "phrase": "halaw"
+    },
+    {
+      "type": "teach",
+      "phrase": "ahlan-w-sahlan"
+    },
+    {
+      "type": "choose",
+      "phrase": "masa-il-khayr",
+      "show": "arabizi"
+    },
+    {
+      "type": "teach",
+      "phrase": "ma3a-s-salama"
+    },
+    {
+      "type": "teach",
+      "phrase": "allah-wiyyak"
+    },
+    {
+      "type": "pattern",
+      "text": "Iraqi says wiyya for with. Allah wiyyak is God be with you, said to a man; to a woman it is allah wiyyach.",
+      "phrases": [
+        "allah-wiyyak"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "ma3a-s-salama",
+        "allah-wiyyak",
+        "hala",
+        "ahlan-w-sahlan"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "At the corner shop",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "salamu-alaykum"
+        },
+        {
+          "who": "B",
+          "phrase": "w-alaykum-salam"
+        },
+        {
+          "who": "A",
+          "phrase": "sabah-il-khayr"
+        },
+        {
+          "who": "B",
+          "phrase": "sabah-in-noor"
+        },
+        {
+          "who": "A",
+          "phrase": "ma3a-s-salama"
+        },
+        {
+          "who": "B",
+          "phrase": "allah-wiyyak"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sabah-il-khayr",
+      "extra": [
+        {
+          "ar": "مَسا",
+          "arabizi": "masa"
+        }
+      ],
+      "why": "sabah is morning; masa is evening."
+    },
+    {
+      "type": "build",
+      "phrase": "allah-wiyyak",
+      "extra": [
+        {
+          "ar": "مَعَ",
+          "arabizi": "ma3"
+        }
+      ],
+      "why": "Iraqi uses wiyya for with, not ma3."
+    },
+    {
+      "type": "type",
+      "phrase": "ma3a-s-salama",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "hala",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "sabah-il-khayr"
+    }
+  ]
+}
