@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "node scripts/check-style.mjs && node scripts/check-content.mjs",
-    "build": "npm run check && astro build",
+    "build": "npm run check && node scripts/build-vault.mjs && node scripts/copy-audio.mjs && astro build",
     "test": "vitest run",
     "vault": "node scripts/build-vault.mjs",
     "preview": "wrangler dev --port 8787",
