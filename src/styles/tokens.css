@@ -91,4 +91,9 @@
   --d-step: 380ms;     /* heron: one stride */
   --d-hop: 520ms;      /* heron: hop or flap */
   --d-breathe: 3600ms; /* heron: idle breathing and dozing */
+  --d-blink: 150ms;
+  --d-flap-fast: 240ms;
+  --d-look: 2600ms;
+  --d-fish: 2400ms;
+  --d-pet: 1100ms;
 }

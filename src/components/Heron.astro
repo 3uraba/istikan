@@ -1,98 +1,174 @@
 ---
-// A small white heron that walks along the bottom of every page and reacts to what you do.
-// Behaviour lives in src/scripts/heron.ts. Moods are classes on .heron: is-walking, is-happy, is-sad,
-// is-preening, is-asleep, is-celebrating. Facing left is is-left. Only transform and opacity animate.
+// A small white heron that lives along the bottom of every page. Behaviour: src/scripts/heron.ts.
+// It is a state machine of CSS classes on .heron. Lasting poses: is-walking, is-flying, is-one-leg,
+// is-asleep, is-sad, is-left (facing). Short actions: is-alert, is-settle, is-blink, is-look,
+// is-fish, is-preen, is-stretch, is-happy, is-petted, is-celebrating, is-waking.
+// Only transform and opacity animate; parts are nested so poses can combine without fighting.
 interface Props { corner?: boolean }
 const { corner = false } = Astro.props;
 ---
-<div class:list={['heron', { 'heron--corner': corner }]} data-heron aria-hidden="true" hidden>
+<div class:list={['heron', { 'heron--corner': corner }]} data-heron hidden>
   <div class="heron__move" data-heron-move>
-    <div class="heron__face">
-      <svg class="heron__svg" viewBox="0 0 64 84">
-        <g class="heron__bird">
-          <g class="heron__leg heron__leg--back"><path d="M29 50 L27 64 L30 79 M30 79 L36 79" /></g>
-          <g class="heron__leg heron__leg--front"><path d="M33 50 L32 64 L35 79 M35 79 L41 79" /></g>
-          <g class="heron__body">
-            <path class="heron__fill" d="M12 40 C14 30 30 27 40 31 C47 34 46 46 37 50 C28 53 17 51 12 40 Z" />
-            <path class="heron__tail" d="M12 40 L5 44 L13 43" />
-            <g class="heron__wing"><path class="heron__fill heron__wing-shape" d="M17 38 C23 31 34 31 39 36 C33 42 24 43 17 38 Z" /></g>
-            <g class="heron__head">
-              <path class="heron__neck-out" d="M39 33 C46 27 38 19 43 12" />
-              <path class="heron__neck-in" d="M39 33 C46 27 38 19 43 12" />
-              <circle class="heron__fill" cx="45" cy="10" r="4" />
-              <path class="heron__beak" d="M48.5 9 L60 11 L48.5 12.5 Z" />
-              <circle class="heron__eye" cx="46" cy="9" r="0.9" />
-              <path class="heron__lid" d="M44.6 9.2 Q46 10.4 47.4 9.2" />
+    <div class="heron__fly" data-heron-fly>
+      <div class="heron__face">
+        <svg class="heron__svg" viewBox="0 0 64 84" aria-hidden="true">
+          <g class="heron__bird">
+            <g class="heron__leg heron__leg--back"><path d="M29 50 L27 64 L30 79 M30 79 L36 79" /></g>
+            <g class="heron__leg heron__leg--front"><path d="M33 50 L32 64 L35 79 M35 79 L41 79" /></g>
+            <g class="heron__body">
+              <path class="heron__fill" d="M12 40 C14 30 30 27 40 31 C47 34 46 46 37 50 C28 53 17 51 12 40 Z" />
+              <path class="heron__tail" d="M12 40 L5 44 L13 43" />
+              <g class="heron__wing"><path class="heron__fill heron__wing-shape" d="M17 38 C23 31 34 31 39 36 C33 42 24 43 17 38 Z" /></g>
+              <g class="heron__look">
+                <g class="heron__head">
+                  <path class="heron__neck-out" d="M39 33 C46 27 38 19 43 12" />
+                  <path class="heron__neck-in" d="M39 33 C46 27 38 19 43 12" />
+                  <path class="heron__plume" d="M42 8 C38 6 35 7 33 9" />
+                  <circle class="heron__fill" cx="45" cy="10" r="4" />
+                  <path class="heron__beak" d="M48.5 9 L60 11 L48.5 12.5 Z" />
+                  <g class="heron__fish"><path d="M58 12.5 C61 10.5 65 11 67 12.5 C65 14 61 14.5 58 12.5 Z" /><path d="M67 12.5 L70 10.5 L70 14.5 Z" /></g>
+                  <circle class="heron__eye" cx="46" cy="9" r="0.9" />
+                  <path class="heron__lid" d="M44.6 9.2 Q46 10.4 47.4 9.2" />
+                </g>
+              </g>
             </g>
           </g>
-          <g class="heron__zz"><path d="M14 20 h4 l-4 4 h4" /></g>
-        </g>
-      </svg>
+          <g class="heron__fx">
+            <g class="heron__alert"><path d="M47 -9 L47 -3" /><circle cx="47" cy="0" r="0.9" /></g>
+            <g class="heron__zz"><path d="M14 20 h4 l-4 4 h4" /><path d="M20 12 h3 l-3 3 h3" /></g>
+            <g class="heron__hearts"><path class="heron__heart" d="M30 14 c-2 -3 -6 -1 -4 2 l4 4 l4 -4 c2 -3 -2 -5 -4 -2 Z" /><path class="heron__heart heron__heart--2" d="M40 10 c-1.5 -2.2 -4.5 -0.8 -3 1.5 l3 3 l3 -3 c1.5 -2.3 -1.5 -3.7 -3 -1.5 Z" /></g>
+            <g class="heron__sparks"><circle cx="10" cy="20" r="1.6" /><circle cx="54" cy="24" r="1.6" /><circle cx="20" cy="4" r="1.3" /><circle cx="58" cy="2" r="1.3" /><circle cx="4" cy="40" r="1.2" /><circle cx="62" cy="44" r="1.2" /></g>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
 </div>
 
 <style>
+  /* ---- placement ---- */
   .heron { position: fixed; left: 0; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); z-index: 4; width: var(--heron-w); pointer-events: none; }
   .heron--corner { left: auto; right: var(--s-2); bottom: auto; top: var(--s-6); width: var(--heron-w-s); }
-  .heron__move { will-change: transform; }
   @media (min-width: 64rem) { .heron:not(.heron--corner) { bottom: var(--s-2); } } /* check-style-ignore */
-  .heron__face { transform-origin: 50% 100%; }
+  .heron__move, .heron__fly { will-change: transform; }
+  .heron__face { transform-origin: 50% 100%; transition: transform var(--d-fast) var(--ease); }
   .heron.is-left .heron__face { transform: scaleX(-1); }
   .heron__svg { display: block; width: 100%; overflow: visible; }
+  .heron__bird { pointer-events: auto; cursor: pointer; }
 
+  /* ---- drawing ---- */
   .heron__fill { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
   .heron__wing-shape { stroke: var(--muted); }
   .heron__tail { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
   .heron__leg path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .heron__neck-out { fill: none; stroke: var(--ink); stroke-width: 6.4; stroke-linecap: round; }
   .heron__neck-in { fill: none; stroke: var(--surface); stroke-width: 3.6; stroke-linecap: round; }
+  .heron__plume { fill: none; stroke: var(--muted); stroke-width: 1; stroke-linecap: round; }
   .heron__beak { fill: var(--amber); }
   .heron__eye { fill: var(--ink); }
   .heron__lid { fill: none; stroke: var(--ink); stroke-width: 0.9; opacity: 0; }
-  .heron__zz path { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: 0; }
+  .heron__fish path { fill: color-mix(in srgb, var(--muted) 35%, var(--surface)); stroke: var(--ink); stroke-width: 0.8; stroke-linejoin: round; }
+  .heron__fish { opacity: 0; }
+  .heron__alert path { stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+  .heron__alert circle { fill: var(--accent); }
+  .heron__zz path { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+  .heron__heart { fill: var(--accent); }
+  .heron__sparks circle { fill: var(--amber); }
+  .heron__fx > g { opacity: 0; }
 
-  .heron__bird, .heron__body, .heron__head, .heron__wing, .heron__leg { transform-box: view-box; }
+  /* ---- pivots (fractions of the 64 x 84 drawing) ---- */
+  .heron__bird, .heron__body, .heron__look, .heron__head, .heron__wing, .heron__leg, .heron__fx g { transform-box: view-box; }
   .heron__bird { transform-origin: 50% 95%; }
   .heron__body { transform-origin: 47% 60%; }
-  .heron__head { transform-origin: 61% 39%; transition: transform var(--d-base) var(--ease); }
+  .heron__look, .heron__head { transform-origin: 61% 39%; }
   .heron__wing { transform-origin: 58% 42%; }
   .heron__leg--back { transform-origin: 45% 60%; }
   .heron__leg--front { transform-origin: 52% 60%; }
+  .heron__hearts, .heron__sparks { transform-origin: 50% 30%; }
 
-  /* Idle: slow breathing */
+  /* Smooth hand-offs between poses, so nothing snaps. */
+  .heron__look { transform: rotate(var(--look, 0deg)); transition: transform var(--d-base) var(--ease); }
+  .heron__head, .heron__wing, .heron__leg { transition: transform var(--d-base) var(--ease); }
+
+  /* ---- always: breathing ---- */
   .heron__body { animation: heron-breathe var(--d-breathe) var(--ease) infinite; }
-  /* Walking: legs swing, body bobs */
+
+  /* ---- blink ---- */
+  .heron.is-blink .heron__eye { opacity: 0; }
+  .heron.is-blink .heron__lid { opacity: 1; }
+
+  /* ---- alert: head up, "!" ---- */
+  .heron.is-alert .heron__head { transform: rotate(-12deg); }
+  .heron.is-alert .heron__alert { animation: heron-pop var(--d-base) var(--ease-back) forwards; }
+
+  /* ---- walking ---- */
   .heron.is-walking .heron__leg--back { animation: heron-stride var(--d-step) linear infinite alternate; }
   .heron.is-walking .heron__leg--front { animation: heron-stride var(--d-step) linear infinite alternate-reverse; }
   .heron.is-walking .heron__body { animation: heron-bob var(--d-step) var(--ease) infinite alternate; }
-  .heron.is-walking .heron__head { transform: rotate(8deg); }
-  /* Right answer: hop and flap */
-  .heron.is-happy .heron__bird { animation: heron-hop var(--d-hop) var(--ease-back); }
-  .heron.is-happy .heron__wing { animation: heron-flap var(--d-hop) var(--ease); }
-  /* Wrong answer: head ducks */
-  .heron.is-sad .heron__head { transform: rotate(38deg) translateY(4%); }
-  /* Idle a while: preens its wing */
-  .heron.is-preening .heron__head { animation: heron-preen var(--d-breathe) var(--ease) infinite; }
-  /* Idle longer: head tucked, eye shut, z */
+  .heron.is-walking .heron__head { animation: heron-nod var(--d-step) var(--ease) infinite alternate; }
+
+  /* ---- flying: legs trail, neck tucks, wings beat ---- */
+  .heron.is-flying .heron__leg { transform: rotate(-70deg) scaleY(0.8); }
+  .heron.is-flying .heron__head { transform: rotate(24deg) translate(-6%, 8%); }
+  .heron.is-flying .heron__wing { animation: heron-beat var(--d-flap-fast) var(--ease) infinite alternate; }
+  .heron.is-flying .heron__body { animation: none; transform: rotate(-8deg); }
+
+  /* ---- landing ---- */
+  .heron.is-settle .heron__bird { animation: heron-settle var(--d-base) var(--ease-back); }
+
+  /* ---- resting on one leg (herons do) ---- */
+  .heron.is-one-leg .heron__leg--front { transform: scaleY(0.32); }
+
+  /* ---- idle actions ---- */
+  .heron.is-look .heron__head { animation: heron-look var(--d-look) var(--ease); }
+  .heron.is-preen .heron__head { animation: heron-preen var(--d-breathe) var(--ease); }
+  .heron.is-stretch .heron__wing { animation: heron-stretch var(--d-slow) var(--ease) 2 alternate; }
+  .heron.is-stretch .heron__head { transform: rotate(-16deg); }
+  .heron.is-fish .heron__head { animation: heron-strike var(--d-fish) var(--ease); }
+  .heron.is-fish .heron__fish { animation: heron-catch var(--d-fish) var(--ease); }
+
+  /* ---- sleep: one leg, head on its back, eye shut, z ---- */
   .heron.is-asleep .heron__head { transform: rotate(-108deg) translate(6%, -5%); }
+  .heron.is-asleep .heron__leg--front { transform: scaleY(0.32); }
   .heron.is-asleep .heron__lid { opacity: 1; }
   .heron.is-asleep .heron__eye { opacity: 0; }
-  .heron.is-asleep .heron__zz path { animation: heron-doze var(--d-breathe) var(--ease) infinite; }
-  /* Daily target: three hops with wings out */
+  .heron.is-asleep .heron__body { animation-duration: calc(var(--d-breathe) * 1.6); }
+  .heron.is-asleep .heron__zz { animation: heron-doze var(--d-breathe) var(--ease) infinite; }
+  .heron.is-waking .heron__wing { animation: heron-stretch var(--d-slow) var(--ease) 2 alternate; }
+
+  /* ---- reactions ---- */
+  .heron.is-happy .heron__bird { animation: heron-hop var(--d-hop) var(--ease-back); }
+  .heron.is-happy .heron__wing { animation: heron-flap var(--d-hop) var(--ease); }
+  .heron.is-sad .heron__head { transform: rotate(38deg) translateY(4%); }
+  .heron.is-sad .heron__body { animation: heron-ruffle var(--d-pet) var(--ease) 1 calc(var(--d-base) * 1.5); }
+  .heron.is-petted .heron__body { animation: heron-ruffle var(--d-pet) var(--ease); }
+  .heron.is-petted .heron__hearts { animation: heron-float var(--d-pet) var(--ease) forwards; }
+  .heron.is-petted .heron__head { transform: rotate(-20deg); }
   .heron.is-celebrating .heron__bird { animation: heron-hop var(--d-hop) var(--ease-back) 3; }
   .heron.is-celebrating .heron__wing { animation: heron-flap var(--d-hop) var(--ease) 3; }
+  .heron.is-celebrating .heron__sparks { animation: heron-burst calc(var(--d-hop) * 3) var(--ease) forwards; }
 
   @keyframes heron-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
-  @keyframes heron-stride { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+  @keyframes heron-stride { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
   @keyframes heron-bob { from { transform: translateY(0); } to { transform: translateY(-3%); } }
-  @keyframes heron-hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-22%); } }
-  @keyframes heron-flap { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-38deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(-30deg); } }
+  @keyframes heron-nod { from { transform: rotate(4deg); } to { transform: rotate(12deg) translateX(2%); } }
+  @keyframes heron-beat { from { transform: rotate(10deg); } to { transform: rotate(-62deg); } }
+  @keyframes heron-settle { 0% { transform: translateY(0) scaleY(1); } 35% { transform: translateY(2%) scaleY(0.92); } 100% { transform: translateY(0) scaleY(1); } }
+  @keyframes heron-pop { 0% { opacity: 0; transform: translateY(4%) scale(0.6); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes heron-look { 0%, 100% { transform: rotate(0); } 20%, 40% { transform: rotate(-14deg); } 60%, 80% { transform: rotate(16deg) translateX(2%); } }
   @keyframes heron-preen { 0%, 100% { transform: rotate(0); } 25%, 45% { transform: rotate(-58deg) translate(2%, 3%); } 35% { transform: rotate(-66deg) translate(2%, 4%); } }
-  @keyframes heron-doze { 0%, 100% { opacity: 0; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(4%, -20%); } }
+  @keyframes heron-stretch { from { transform: rotate(0); } to { transform: rotate(-70deg); } }
+  @keyframes heron-strike { 0% { transform: rotate(0); } 18% { transform: rotate(-14deg); } 30%, 42% { transform: rotate(78deg) translate(4%, 6%); } 58%, 76% { transform: rotate(-24deg); } 100% { transform: rotate(0); } }
+  @keyframes heron-catch { 0%, 40% { opacity: 0; } 44%, 72% { opacity: 1; } 80%, 100% { opacity: 0; transform: translateX(-6%); } }
+  @keyframes heron-doze { 0%, 100% { opacity: 0; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(4%, -12%); } }
+  @keyframes heron-hop { 0%, 100% { transform: translateY(0) scaleY(1); } 15% { transform: translateY(0) scaleY(0.9); } 45% { transform: translateY(-22%) scaleY(1.04); } 80% { transform: translateY(0) scaleY(0.95); } }
+  @keyframes heron-flap { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-40deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(-32deg); } }
+  @keyframes heron-ruffle { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-4deg) scale(1.04); } 30% { transform: rotate(4deg) scale(1.06); } 45% { transform: rotate(-3deg) scale(1.03); } 60% { transform: rotate(2deg); } }
+  @keyframes heron-float { 0% { opacity: 0; transform: translateY(6%) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18%) scale(1.1); } }
+  @keyframes heron-burst { 0% { opacity: 0; transform: scale(0.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .heron *, .heron__move { animation: none !important; transition: none !important; }
+    .heron *, .heron__move, .heron__fly { animation: none !important; transition: none !important; }
   }
   @media print { .heron { display: none; } }
 </style>
