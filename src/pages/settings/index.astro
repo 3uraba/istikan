@@ -22,6 +22,7 @@ import { TARGETS } from '../../lib/progress';
       </div>
       <label class="choice"><input type="checkbox" name="fade" /> <span>Fade out Arabizi as you learn<br /><span class="xs muted">Hides Arabizi for a phrase once you've got it right three times in review.</span></span></label>
       <label class="choice"><input type="checkbox" name="heron" /> <span>Show the heron<br /><span class="xs muted">A small white heron that walks with you, hops when you're right and dozes when you stop.</span></span></label>
+      <label class="choice"><input type="checkbox" name="phoneKeyboard" /> <span>Use my phone's Arabic keyboard<br /><span class="xs muted">Off: the app shows its own Arabic keys when you type in Arabic.</span></span></label>
     </section>
     <section class="stack">
       <h2 class="h-l">Arabizi letters</h2>
@@ -60,6 +61,9 @@ import { TARGETS } from '../../lib/progress';
   const heron = document.querySelector<HTMLInputElement>('input[name=heron]')!;
   heron.checked = s.settings.heron;
   heron.addEventListener('change', () => { update((x) => { x.settings.heron = heron.checked; }); const h = document.querySelector<HTMLElement>('[data-heron]'); if (h && !heron.checked) h.hidden = true; });
+  const pk = document.querySelector<HTMLInputElement>('input[name=phoneKeyboard]')!;
+  pk.checked = s.settings.phoneKeyboard;
+  pk.addEventListener('change', () => update((x) => { x.settings.phoneKeyboard = pk.checked; }));
   document.querySelector('[data-export]')!.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(update((x) => { x.lastBackup = Date.now(); }), null, 2)], { type: 'application/json' });
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `istikan-backup-${new Date().toLocaleDateString('en-CA')}.json` });

@@ -276,12 +276,43 @@ export function run(o: Opts) {
     const check = footerCheck(submit);
     input.addEventListener('input', () => (check.disabled = !input.value.trim()));
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+    const kb = ar && !state.settings.phoneKeyboard ? keyboard(input) : null;
     stage.replaceChildren(
       h('p', { class: 'prompt' }, ar ? 'Type this in Arabic script' : 'Type this in Arabizi'),
       h('p', { class: 'h-l' }, p.en),
       input,
-      h('p', { class: 'hint xs muted' }, ar ? 'Harakat are optional.' : 'Spelling is flexible: 3, 7, 5 or kh, ee or i all work.'));
-    setTimeout(() => input.focus(), 50);
+      h('p', { class: 'hint xs muted' }, ar ? 'Harakat are optional.' : 'Spelling is flexible: 3, 7, 5 or kh, ee or i all work.'),
+      kb);
+    setTimeout(() => input.focus({ preventScroll: true }), 50);
+  }
+
+  // The app's own Arabic keys, in alphabetical order so letters are found by the alphabet. See docs/design/arabic-keyboard.md.
+  function keyboard(input: HTMLInputElement) {
+    input.setAttribute('inputmode', 'none');
+    const put = (fn: (v: string, a: number, b: number) => [string, number]) => {
+      if (input.disabled) return;
+      const a = input.selectionStart ?? input.value.length, b = input.selectionEnd ?? a;
+      const [v, at] = fn(input.value, a, b);
+      input.value = v; input.setSelectionRange(at, at);
+      input.dispatchEvent(new Event('input'));
+    };
+    const key = (label: Child, cls: string, aria: string, act: () => void) => {
+      const b = h('button', { class: `key ${cls}`, type: 'button', 'aria-label': aria }, label);
+      b.addEventListener('pointerdown', (e) => e.preventDefault()); // keep focus and caret in the field
+      b.addEventListener('click', act);
+      return b;
+    };
+    const ROWS = ['ابتثجحخد', 'ذرزسشصضط', 'ظعغفقكلم', 'نهويءةىچ', 'أإآؤئگ'];
+    const rows = ROWS.map((r) => h('div', { class: 'keys' }, ...[...r].map((c) => key(h('span', { lang: 'ar' }, c), '', c, () => put((v, a, b) => [v.slice(0, a) + c + v.slice(b), a + 1])))));
+    const del = key('Delete', 'key--wide', 'Delete', () => put((v, a, b) => a === b ? (a ? [v.slice(0, a - 1) + v.slice(b), a - 1] : [v, 0]) : [v.slice(0, a) + v.slice(b), a]));
+    const space = key('Space', 'key--space', 'Space', () => put((v, a, b) => [v.slice(0, a) + ' ' + v.slice(b), a + 1]));
+    const swap = h('button', { class: 'reveal', type: 'button', dir: 'ltr' }, "Use my phone's keyboard instead");
+    const wrap = h('div', { class: 'kb', dir: 'rtl' }, ...rows, h('div', { class: 'keys' }, space, del), swap);
+    swap.addEventListener('click', () => {
+      state = update((x) => { x.settings.phoneKeyboard = true; });
+      input.removeAttribute('inputmode'); wrap.remove(); input.blur(); input.focus();
+    });
+    return wrap;
   }
 
   function pattern(step: Extract<Step, { type: 'pattern' }>) {
