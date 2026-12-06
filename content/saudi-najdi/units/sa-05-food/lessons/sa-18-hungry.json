@@ -1,0 +1,139 @@
+{
+  "id": "sa-18-hungry",
+  "title": "Hungry, thirsty, full",
+  "minutes": 6,
+  "teaches": [
+    "sa-jaw3aan",
+    "sa-3atshaan",
+    "sa-ana-jaw3aan",
+    "sa-ana-3atshaan",
+    "sa-lazeez",
+    "sa-shabi3t"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-jaw3aan"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3atshaan"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-jaw3aan",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ana-jaw3aan"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ana-3atshaan"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ana-jaw3aan",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-lazeez"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-shabi3t"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-lazeez",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-jaw3aan",
+        "sa-3atshaan",
+        "sa-ana-jaw3aan"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ana-3atshaan",
+        "sa-lazeez",
+        "sa-shabi3t"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3atshaan",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ana-3atshaan",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-shabi3t",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "At the table",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-ana-jaw3aan"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-lazeez"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shabi3t"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shukran"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ana-jaw3aan",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ana-3atshaan",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-lazeez",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-jaw3aan",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

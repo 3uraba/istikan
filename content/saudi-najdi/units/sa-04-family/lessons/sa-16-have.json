@@ -1,0 +1,149 @@
+{
+  "id": "sa-16-have",
+  "title": "I have, my house",
+  "minutes": 6,
+  "teaches": [
+    "sa-3indi",
+    "sa-3indi-akh",
+    "sa-3indak-ikhwan",
+    "sa-bayti",
+    "sa-kabeer",
+    "sa-il-beit-kabeer",
+    "sa-ahli-fi-riyadh"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-3indi"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3indi-akh"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3indi",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3indak-ikhwan"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-bayti"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3indak-ikhwan",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-kabeer"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-beit-kabeer"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kabeer",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ahli-fi-riyadh"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-3indi",
+        "sa-3indi-akh",
+        "sa-3indak-ikhwan"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-bayti",
+        "sa-kabeer",
+        "sa-il-beit-kabeer",
+        "sa-ahli-fi-riyadh"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3indi-akh",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-bayti",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-beit-kabeer",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Family chat",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-3indak-ikhwan"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-3indi-akh"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ukhti"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-bayti"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kabeer"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-3indi-akh",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-il-beit-kabeer",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-3indi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-kabeer",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+[
+  {
+    "id": "sa-jaw3aan",
+    "ar": "جَوْعان",
+    "arabizi": "jaw3aan",
+    "arabiziAlt": [
+      "jau3aan",
+      "jawan",
+      "jooaan"
+    ],
+    "en": "Hungry",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "جَوْعانَة",
+        "arabizi": "jaw3aana"
+      }
+    },
+    "use": "Saying you are hungry (said by a man).",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-3atshaan",
+    "ar": "عَطْشان",
+    "arabizi": "3atshaan",
+    "arabiziAlt": [
+      "atshaan",
+      "3atshan"
+    ],
+    "en": "Thirsty",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "عَطْشانَة",
+        "arabizi": "3atshaana"
+      }
+    },
+    "use": "Saying you are thirsty (said by a man).",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-ana-jaw3aan",
+    "ar": "أَنا جَوْعان",
+    "arabizi": "ana jaw3aan",
+    "arabiziAlt": [
+      "ana jau3aan",
+      "ana jawan"
+    ],
+    "en": "I am hungry",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {},
+    "use": "Saying you are hungry (a man).",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-ana-3atshaan",
+    "ar": "أَنا عَطْشان",
+    "arabizi": "ana 3atshaan",
+    "arabiziAlt": [
+      "ana atshaan",
+      "ana 3atshan"
+    ],
+    "en": "I am thirsty",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {},
+    "use": "Saying you are thirsty (a man).",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-lazeez",
+    "ar": "لَذيذ",
+    "arabizi": "lazeez",
+    "arabiziAlt": [
+      "lazeez",
+      "lathiith",
+      "lazeeth"
+    ],
+    "en": "Delicious",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Praising food.",
+    "avoid": "",
+    "dialectNote": "Some speakers say lazeez with a z, others a th.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-shabi3t",
+    "ar": "شَبِعْت",
+    "arabizi": "shabi3t",
+    "arabiziAlt": [
+      "shabi3t",
+      "shaba3t",
+      "shabe3t"
+    ],
+    "en": "I am full",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Politely refusing more food.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Is the vowel shabi3t or shaba3t in Najdi?",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-ruz",
+    "ar": "رُزّ",
+    "arabizi": "ruzz",
+    "arabiziAlt": [
+      "ruz",
+      "rizz",
+      "riz"
+    ],
+    "en": "Rice",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Ordering or naming rice.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-dijaaj",
+    "ar": "دَجاج",
+    "arabizi": "dijaaj",
+    "arabiziAlt": [
+      "dajaaj",
+      "dijaj",
+      "djaj"
+    ],
+    "en": "Chicken",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Ordering or naming chicken.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-laham",
+    "ar": "لَحْم",
+    "arabizi": "lahm",
+    "arabiziAlt": [
+      "laham",
+      "la7m"
+    ],
+    "en": "Meat (lamb)",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Ordering or naming meat; in Saudi it usually means lamb.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-khubz",
+    "ar": "خُبْز",
+    "arabizi": "khubz",
+    "arabiziAlt": [
+      "5ubz",
+      "khubiz"
+    ],
+    "en": "Bread",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Naming bread.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-samak",
+    "ar": "سَمَك",
+    "arabizi": "samak",
+    "arabiziAlt": [
+      "samach"
+    ],
+    "en": "Fish",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Ordering or naming fish.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-tamr",
+    "ar": "تَمْر",
+    "arabizi": "tamr",
+    "arabiziAlt": [
+      "tamer",
+      "tamir"
+    ],
+    "en": "Dates",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The fruit; offered to guests with coffee.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-kabsa",
+    "ar": "كَبْسَة",
+    "arabizi": "kabsa",
+    "arabiziAlt": [
+      "kabisa",
+      "kabsah"
+    ],
+    "en": "Kabsa",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The national rice-and-meat dish.",
+    "avoid": "",
+    "dialectNote": "The kabsa may be pronounced with ch in some speakers (chabsa).",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-abgha-kabsa",
+    "ar": "أَبْغَى كَبْسَة",
+    "arabizi": "abgha kabsa",
+    "arabiziAlt": [
+      "abga kabsa",
+      "abgha kabisa"
+    ],
+    "en": "I want kabsa",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Ordering a meal.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "restaurant"
+    ]
+  },
+  {
+    "id": "sa-weesh-3indakum",
+    "ar": "وِيش عِنْدَكُم",
+    "arabizi": "weesh 3indakum",
+    "arabiziAlt": [
+      "wish 3indakum",
+      "weesh indakum",
+      "weesh 3endkum"
+    ],
+    "en": "What do you have?",
+    "literal": "",
+    "addressee": "pl",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking a restaurant what is available.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Check whether the usual wording is weesh 3indakum or weesh 3indkum.",
+    "audio": null,
+    "tags": [
+      "restaurant",
+      "question"
+    ]
+  },
+  {
+    "id": "sa-sukkar",
+    "ar": "سُكَّر",
+    "arabizi": "sukkar",
+    "arabiziAlt": [
+      "sukar",
+      "sukkr"
+    ],
+    "en": "Sugar",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking for or refusing sugar in tea or coffee.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "sa-ma-abgha-sukkar",
+    "ar": "ما أَبْغَى سُكَّر",
+    "arabizi": "ma abgha sukkar",
+    "arabiziAlt": [
+      "ma abga sukkar",
+      "maa abgha sukar"
+    ],
+    "en": "I do not want sugar",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking for tea or coffee with no sugar.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "restaurant"
+    ]
+  },
+  {
+    "id": "sa-bil-3afya",
+    "ar": "بِالعافِيَة",
+    "arabizi": "bil-3afya",
+    "arabiziAlt": [
+      "bil3afya",
+      "bil-afya",
+      "bil 3afia"
+    ],
+    "en": "Enjoy your meal",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Said to someone who is eating.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Is bil-3afya the usual thing to say to someone eating, or is another phrase more common?",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  }
+]

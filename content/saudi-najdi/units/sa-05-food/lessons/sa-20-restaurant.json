@@ -1,0 +1,137 @@
+{
+  "id": "sa-20-restaurant",
+  "title": "Ordering a meal",
+  "minutes": 6,
+  "teaches": [
+    "sa-kabsa",
+    "sa-abgha-kabsa",
+    "sa-weesh-3indakum",
+    "sa-sukkar",
+    "sa-ma-abgha-sukkar",
+    "sa-bil-3afya"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-kabsa"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-abgha-kabsa"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kabsa",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-weesh-3indakum"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-sukkar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-weesh-3indakum",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ma-abgha-sukkar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-bil-3afya"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma-abgha-sukkar",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-kabsa",
+        "sa-abgha-kabsa",
+        "sa-weesh-3indakum"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-sukkar",
+        "sa-ma-abgha-sukkar",
+        "sa-bil-3afya"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abgha-kabsa",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sukkar",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-bil-3afya",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "At a restaurant",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-weesh-3indakum"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-kabsa"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-abgha-kabsa"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-tamam"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-abgha-kabsa",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ma-abgha-sukkar"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-kabsa",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-sukkar",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

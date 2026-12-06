@@ -1,0 +1,113 @@
+{
+  "id": "sa-14-parents",
+  "title": "Parents and siblings",
+  "minutes": 6,
+  "teaches": [
+    "sa-ummi",
+    "sa-abooy",
+    "sa-akhooy",
+    "sa-ukhti",
+    "sa-3a2ilti"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-ummi"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-abooy"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ummi",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-akhooy"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ukhti"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-akhooy",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3a2ilti"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ummi",
+        "sa-abooy",
+        "sa-akhooy",
+        "sa-ukhti",
+        "sa-3a2ilti"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abooy",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ukhti",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ummi",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Talking about family",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-3a2ilti"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ummi"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-abooy"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-akhooy"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ukhti"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ummi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-akhooy",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ukhti",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

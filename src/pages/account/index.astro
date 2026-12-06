@@ -24,6 +24,18 @@ import Base from '../../layouts/Base.astro';
         <a class="btn btn--wide" href="/">Carry on learning</a>
         <button class="btn btn--quiet btn--wide" type="button" data-logout>Log out on this device</button>
       </div>
+      <details class="stack acct__danger">
+        <summary class="small">Your data</summary>
+        <a class="btn btn--quiet btn--wide" href="/api/export" download>Download my data</a>
+        <form class="stack" data-delete-form novalidate>
+          <label class="acct__label">Delete my account: type your password to confirm
+            <input class="field" name="confirm" type="password" autocomplete="current-password" maxlength="128" />
+          </label>
+          <p class="small acct__error" role="alert" data-delete-msg></p>
+          <button class="btn btn--quiet btn--wide" type="submit">Delete my account for good</button>
+          <p class="xs muted">This removes your username, display name, password and saved progress from the server and can't be undone. Progress already on this device stays here until you reset it in Settings.</p>
+        </form>
+      </details>
     </section>
 
     <section class="stack" data-out>
@@ -44,7 +56,7 @@ import Base from '../../layouts/Base.astro';
         <label class="acct__label" data-signup-only hidden>Password again
           <input class="field" name="password2" type="password" autocomplete="new-password" maxlength="128" />
         </label>
-        <p class="xs muted" data-signup-only hidden>Usernames are 2 to 20 lowercase letters or numbers and are only for logging in; the display name is what the app calls you and can be changed later. Passwords need at least 10 characters; a few random words works well. There is no email, so keep your password somewhere safe.</p>
+        <p class="xs muted" data-signup-only hidden>Usernames are 2 to 20 lowercase letters or numbers and are only for logging in; the display name is what the app calls you and can be changed later. Passwords need at least 10 characters; a few random words works well. There is no email, so keep your password somewhere safe. We store only a hash of it and your progress; see the <a href="/privacy/">privacy policy</a>.</p>
         <p class="small acct__error" role="alert" data-error></p>
         <button class="btn btn--wide" type="submit" data-submit>Log in</button>
       </form>
@@ -56,6 +68,7 @@ import Base from '../../layouts/Base.astro';
       <p class="small">No account needed. Your progress is not saved to an account: it stays only in this browser on this device, and clearing the browser or switching device loses it. You can create an account later and keep what you've done.</p>
       <a class="btn btn--quiet btn--wide" href="/" data-guest>Carry on as a guest</a>
     </section>
+    <p class="xs muted"><a href="/privacy/">Privacy policy</a>: no ads, no tracking, nothing shared.</p>
   </div>
 </Base>
 <style>
@@ -71,11 +84,13 @@ import Base from '../../layouts/Base.astro';
   .acct__label .field { margin-top: var(--s-1); font-size: var(--t-input); font-weight: normal; }
   .acct__error:empty { display: none; }
   .acct__error { color: var(--accent); }
+  .acct__danger { padding-top: var(--s-4); border-top: var(--hair) solid var(--line); }
+  .acct__danger > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; }
   .acct__guest { padding-top: var(--s-5); border-top: var(--hair) solid var(--line); }
 </style>
 <script>
   import { load } from '../../lib/store';
-  import { accountName, accountDisplay, signIn, setDisplay, logOut, chooseGuest } from '../../lib/account';
+  import { accountName, accountDisplay, signIn, setDisplay, deleteAccount, logOut, chooseGuest } from '../../lib/account';
   const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
   const form = $<HTMLFormElement>('[data-form]');
   const err = $('[data-error]');
@@ -122,6 +137,17 @@ import Base from '../../layouts/Base.astro';
     if (problem) { msg.textContent = problem; return; }
     draw();
     msg.textContent = 'Saved.';
+  });
+  $<HTMLFormElement>('[data-delete-form]').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.currentTarget as HTMLFormElement;
+    const msg = $('[data-delete-msg]');
+    const pw = (f.elements.namedItem('confirm') as HTMLInputElement).value;
+    if (!pw) { msg.textContent = 'Type your password first.'; return; }
+    if (!confirm('Delete your account and its saved progress for good? This cannot be undone.')) return;
+    const problem = await deleteAccount(pw);
+    if (problem) { msg.textContent = problem; return; }
+    chooseGuest(); f.reset(); draw();
   });
   $('[data-logout]').addEventListener('click', async () => { await logOut(); chooseGuest(); draw(); });
   $('[data-guest]').addEventListener('click', () => chooseGuest());

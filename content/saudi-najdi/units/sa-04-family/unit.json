@@ -1,0 +1,17 @@
+{
+  "id": "sa-04-family",
+  "order": 4,
+  "title": "Family and home",
+  "summary": "Talk about your parents, brothers and sisters, children, and your home.",
+  "canDo": [
+    "Name your close family members",
+    "Say you are married and whether you have children or brothers",
+    "Say where your family lives and describe a house as big or small"
+  ],
+  "lessons": [
+    "sa-14-parents",
+    "sa-15-children",
+    "sa-16-have",
+    "sa-17-review"
+  ]
+}

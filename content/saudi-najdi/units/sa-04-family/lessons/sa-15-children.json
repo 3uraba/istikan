@@ -1,0 +1,129 @@
+{
+  "id": "sa-15-children",
+  "title": "Children and spouse",
+  "minutes": 6,
+  "teaches": [
+    "sa-ibni",
+    "sa-binti",
+    "sa-zawji",
+    "sa-zawjati",
+    "sa-mutzawwij",
+    "sa-sagheer"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-ibni"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-binti"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ibni",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-zawji"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-zawjati"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-zawji",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mutzawwij"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-sagheer"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mutzawwij",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ibni",
+        "sa-binti",
+        "sa-zawji"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-zawjati",
+        "sa-mutzawwij",
+        "sa-sagheer"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-binti",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-zawjati",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sagheer",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Meeting a colleague",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-tsharrafna"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ish-sharaf-li"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-mutzawwij"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ibni"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-binti"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ibni",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-binti",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-mutzawwij",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

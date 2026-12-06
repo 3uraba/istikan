@@ -1,0 +1,93 @@
+{
+  "id": "sa-22-one-to-five",
+  "title": "Numbers one to five",
+  "minutes": 6,
+  "teaches": [
+    "sa-wahid",
+    "sa-ithnain",
+    "sa-thalatha",
+    "sa-arba3a",
+    "sa-khamsa"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-wahid"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ithnain"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-wahid",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-thalatha"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-arba3a"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-thalatha",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-khamsa"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-wahid",
+        "sa-ithnain",
+        "sa-thalatha",
+        "sa-arba3a",
+        "sa-khamsa"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ithnain",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-arba3a",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-wahid",
+      "show": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-wahid",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ithnain",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-thalatha",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-khamsa",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

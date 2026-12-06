@@ -1,0 +1,90 @@
+{
+  "id": "sa-25-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-wahid",
+        "sa-thalatha",
+        "sa-khamsa",
+        "sa-3ashara"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-arba3a",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-tis3a",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ithnain",
+        "sa-sab3a",
+        "sa-khamseen",
+        "sa-miyya"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3ishreen-riyaal",
+      "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-khamseen-riyaal",
+      "show": "en"
+    },
+    {
+      "type": "dialogue",
+      "title": "Paying",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-il-hisaab"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-khamseen-riyaal"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ghaali"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ma-feeh-mushkila"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-3ishreen-riyaal",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-sitta",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-miyya",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

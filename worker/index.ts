@@ -2,18 +2,18 @@
 // is a static file, so the site still works offline and without an account.
 //
 // D1 (binding DB): users(name, salt, hash, created), progress(name, state JSON, updated) and profiles(name, display).
-// SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 50) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
+// SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 500) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
 import { merge, isState } from '../src/lib/merge';
 import type { State } from '../src/lib/store';
 import { NAME_RE, MAX_PASSWORD, passwordProblem, hashPassword, checkPassword, DUMMY, makeCookie, clearCookie, cookieUser, allowed, failed, sameOrigin, type RateLimit, type UserRec } from './auth';
 
 interface Stmt { bind(...v: unknown[]): Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown> }
 interface D1 { prepare(sql: string): Stmt; batch(s: Stmt[]): Promise<unknown> }
-interface Env { DB: D1; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string }
+interface Env { DB: D1; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; API_LIMIT?: RateLimit; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string }
 
 const MAX_BODY = 1_500_000;
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
-  Response.json(data, { status, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers } });
+  Response.json(data, { status, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; frame-ancestors 'none'", ...headers } });
 
 const ready = new WeakMap<D1, Promise<unknown>>();
 /** Creates the tables the first time this Worker instance runs, so no migration step is needed on deploy. */
@@ -62,7 +62,7 @@ async function signup(request: Request, env: Env, b: Body) {
   if (problem) return json({ error: problem }, 400);
   if (!(await allowed(request, env.LOGIN_LIMIT, `signup:${request.headers.get('cf-connecting-ip') ?? ''}`))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
   const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first<{ n: number }>();
-  if ((count?.n ?? 0) >= Number(env.MAX_ACCOUNTS || 50)) return json({ error: 'No places left for new accounts.' }, 403);
+  if ((count?.n ?? 0) >= Number(env.MAX_ACCOUNTS || 500)) return json({ error: 'No places left for new accounts.' }, 403);
   const rec = { name, ...(await hashPassword(password)) };
   try {
     await env.DB.prepare('INSERT INTO users (name, salt, hash, created) VALUES (?, ?, ?, ?)').bind(rec.name, rec.salt, rec.hash, Date.now()).run();
@@ -93,10 +93,15 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
   if (request.method !== 'GET' && !sameOrigin(request)) return json({ error: 'Cross-site request refused.' }, 403);
   if (!env.SESSION_SECRET || !env.DB) { console.error('accounts not configured: SESSION_SECRET or DB missing'); return json({ error: 'Accounts are not set up yet.' }, 503); }
+  // General request limit: 120 a minute per address (the sign-in limits above are stricter).
+  if (env.API_LIMIT && !(await env.API_LIMIT.limit({ key: `ip:${request.headers.get('cf-connecting-ip') ?? 'unknown'}` })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429, { 'retry-after': '60' });
   await schema(env.DB);
   if (route === 'POST /api/logout') return json({ ok: true }, 200, { 'set-cookie': clearCookie() });
   let b: Body = {};
   if (request.method === 'POST') {
+    if (!(request.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')) return json({ error: 'Bad request.' }, 415);
+    const declared = Number(request.headers.get('content-length') ?? 0);
+    if (declared > MAX_BODY) return json({ error: 'Too large.' }, 413);
     const text = await request.text();
     if (text.length > MAX_BODY) return json({ error: 'Too large.' }, 413);
     try { b = text ? JSON.parse(text) : {}; } catch { return json({ error: 'Bad request.' }, 400); }
@@ -105,6 +110,23 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (route === 'POST /api/login') return login(request, env, b);
   const user = await cookieUser(request, env.SESSION_SECRET, findUser(env.DB));
   if (route === 'GET /api/me') return user ? json({ name: user.name, display: await displayOf(env.DB, user.name) }) : json({ error: 'Not signed in.' }, 401);
+  if (route === 'GET /api/export') {
+    if (!user) return json({ error: 'Not signed in.' }, 401);
+    const created = await env.DB.prepare('SELECT created FROM users WHERE name = ?').bind(user.name).first<{ created: number }>();
+    return json({ username: user.name, displayName: await displayOf(env.DB, user.name), created: created ? new Date(created.created).toISOString() : null, progress: await stored(env.DB, user.name) }, 200, { 'content-disposition': 'attachment; filename="istikan-my-data.json"' });
+  }
+  if (route === 'POST /api/delete') {
+    if (!user) return json({ error: 'Not signed in.' }, 401);
+    if (!(await allowed(request, env.LOGIN_LIMIT, user.name))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
+    const password = String(b.password ?? '').slice(0, MAX_PASSWORD);
+    if (!(await checkPassword(password, user))) { failed(request, user.name); return json({ error: 'Wrong password.' }, 401); }
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM progress WHERE name = ?').bind(user.name),
+      env.DB.prepare('DELETE FROM profiles WHERE name = ?').bind(user.name),
+      env.DB.prepare('DELETE FROM users WHERE name = ?').bind(user.name),
+    ]);
+    return json({ ok: true }, 200, { 'set-cookie': clearCookie() });
+  }
   if (route === 'POST /api/profile') {
     if (!user) return json({ error: 'Not signed in.' }, 401);
     const display = cleanDisplay(b.display);

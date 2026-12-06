@@ -1,0 +1,143 @@
+{
+  "id": "sa-24-riyals",
+  "title": "Twenty, fifty, a hundred, riyals",
+  "minutes": 6,
+  "teaches": [
+    "sa-3ishreen",
+    "sa-khamseen",
+    "sa-miyya",
+    "sa-riyaal",
+    "sa-3ishreen-riyaal",
+    "sa-khamseen-riyaal"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-3ishreen"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-khamseen"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3ishreen",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-miyya"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-riyaal"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-miyya",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3ishreen-riyaal"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-khamseen-riyaal"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3ishreen-riyaal",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-3ishreen",
+        "sa-khamseen",
+        "sa-miyya"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-riyaal",
+        "sa-3ishreen-riyaal",
+        "sa-khamseen-riyaal"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-khamseen",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-riyaal",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-khamseen-riyaal",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "In a shop",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-bikam-hatha"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-khamseen-riyaal"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ghaali"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-3ishreen-riyaal"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-tamam"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-3ishreen-riyaal",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-khamseen-riyaal",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-miyya",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-riyaal",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -53,6 +53,16 @@ export async function setDisplay(display: string): Promise<string | null> {
   } catch { return 'No connection. Try again when you are online.'; }
 }
 
+/** Deletes the account and everything stored for it on the server. This device keeps its own copy of the progress. */
+export async function deleteAccount(password: string): Promise<string | null> {
+  try {
+    const r = await post('/api/delete', { password });
+    if (!r.ok) return r.data.error ?? 'Something went wrong. Try again.';
+    setAccount(null);
+    return null;
+  } catch { return 'No connection. Deleting needs the internet.'; }
+}
+
 /** Logs out on this device. Progress stays here too, as a guest's would. */
 export async function logOut() {
   setAccount(null);

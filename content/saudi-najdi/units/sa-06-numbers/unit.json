@@ -1,0 +1,17 @@
+{
+  "id": "sa-06-numbers",
+  "order": 6,
+  "title": "Numbers and money",
+  "summary": "Count to ten, say twenty, fifty and a hundred, and understand a price in riyals.",
+  "canDo": [
+    "Count from one to ten",
+    "Say and understand twenty, fifty and a hundred",
+    "Say and hear a price in riyals"
+  ],
+  "lessons": [
+    "sa-22-one-to-five",
+    "sa-23-six-to-ten",
+    "sa-24-riyals",
+    "sa-25-review"
+  ]
+}

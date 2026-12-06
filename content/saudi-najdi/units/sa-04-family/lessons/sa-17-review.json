@@ -1,0 +1,98 @@
+{
+  "id": "sa-17-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ummi",
+        "sa-abooy",
+        "sa-ibni",
+        "sa-binti"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3indi-akh",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-zawjati",
+      "show": "en"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-3indi",
+        "sa-bayti",
+        "sa-kabeer",
+        "sa-ahli-fi-riyadh"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3indak-ikhwan",
+      "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-beit-kabeer",
+      "show": "ar"
+    },
+    {
+      "type": "dialogue",
+      "title": "At a friend's house",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-ahlan-wa-sahlan"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-allah-yhayyeek"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-bayti"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kabeer"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-3indi-akh"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-3indi-akh",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ahli-fi-riyadh"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-3a2ilti",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ukhti",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "sa-05-food",
+  "order": 5,
+  "title": "Food and eating",
+  "summary": "Say you are hungry or full, name common foods and order a meal.",
+  "canDo": [
+    "Say you are hungry, thirsty or full",
+    "Name rice, chicken, meat, bread, fish and dates",
+    "Ask what a restaurant has and order kabsa without sugar in your tea"
+  ],
+  "lessons": [
+    "sa-18-hungry",
+    "sa-19-foods",
+    "sa-20-restaurant",
+    "sa-21-review"
+  ]
+}

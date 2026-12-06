@@ -1,0 +1,449 @@
+[
+  {
+    "id": "sa-ummi",
+    "ar": "أُمّي",
+    "arabizi": "ummi",
+    "arabiziAlt": [
+      "umi",
+      "immi"
+    ],
+    "en": "My mother",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your mother.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-abooy",
+    "ar": "أَبوي",
+    "arabizi": "abooy",
+    "arabiziAlt": [
+      "abuy",
+      "abwi",
+      "aboy"
+    ],
+    "en": "My father",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your father.",
+    "avoid": "",
+    "dialectNote": "Many Najdi speakers say abooy; abi is also heard.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-akhooy",
+    "ar": "أَخوي",
+    "arabizi": "akhooy",
+    "arabiziAlt": [
+      "akhuy",
+      "akhoi"
+    ],
+    "en": "My brother",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your brother.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-ukhti",
+    "ar": "أُخْتي",
+    "arabizi": "ukhti",
+    "arabiziAlt": [
+      "ukhti",
+      "okhti"
+    ],
+    "en": "My sister",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your sister.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-3a2ilti",
+    "ar": "عائِلَتي",
+    "arabizi": "3a2ilti",
+    "arabiziAlt": [
+      "3ailti",
+      "3ayilti",
+      "ailti"
+    ],
+    "en": "My family",
+    "literal": "My family",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Your family, meaning your household or relatives.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-ibni",
+    "ar": "اِبْني",
+    "arabizi": "ibni",
+    "arabiziAlt": [
+      "ibny",
+      "wildi"
+    ],
+    "en": "My son",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your son.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-binti",
+    "ar": "بِنْتي",
+    "arabizi": "binti",
+    "arabiziAlt": [
+      "binty"
+    ],
+    "en": "My daughter",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your daughter.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-zawji",
+    "ar": "زَوْجي",
+    "arabizi": "zawji",
+    "arabiziAlt": [
+      "zoji",
+      "zawjy"
+    ],
+    "en": "My husband",
+    "literal": "",
+    "addressee": null,
+    "speaker": "f",
+    "register": "neutral",
+    "forms": {},
+    "use": "A woman talking about her husband.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Najdi women may say rajli or zoji. Which is most natural in Riyadh?",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-zawjati",
+    "ar": "زَوْجَتي",
+    "arabizi": "zawjati",
+    "arabiziAlt": [
+      "zoujati",
+      "zawjaty"
+    ],
+    "en": "My wife",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {},
+    "use": "A man talking about his wife. Polite and safe in any company.",
+    "avoid": "",
+    "dialectNote": "Many Najdi men say marati in casual speech; zawjati is the polite form.",
+    "check": true,
+    "checkNote": "Confirm that zawjati is natural for a man to say in Riyadh, and whether marati should be taught as well.",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-mutzawwij",
+    "ar": "مُتَزَوِّج",
+    "arabizi": "mutzawwij",
+    "arabiziAlt": [
+      "mitzawwij",
+      "mutazawwij",
+      "mitzawij"
+    ],
+    "en": "Married",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "مُتَزَوِّجَة",
+        "arabizi": "mutzawwija"
+      }
+    },
+    "use": "Saying you are married (said by a man).",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-3indi",
+    "ar": "عِنْدي",
+    "arabizi": "3indi",
+    "arabiziAlt": [
+      "indi",
+      "3endi"
+    ],
+    "en": "I have",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Saying what you have.",
+    "avoid": "",
+    "dialectNote": "Saudi 3indi covers the English I have, with no separate verb.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "have"
+    ]
+  },
+  {
+    "id": "sa-3indi-akh",
+    "ar": "عِنْدي أَخ",
+    "arabizi": "3indi akh",
+    "arabiziAlt": [
+      "indi akh",
+      "3endi akh"
+    ],
+    "en": "I have a brother",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Telling someone about your family.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "sa-3indak-ikhwan",
+    "ar": "عِنْدَك إِخْوان",
+    "arabizi": "3indak ikhwan",
+    "arabiziAlt": [
+      "indak ikhwan",
+      "3indak ikhwaan"
+    ],
+    "en": "Do you have brothers and sisters?",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "عِنْدِك إِخْوان",
+        "arabizi": "3indich ikhwan"
+      }
+    },
+    "use": "Asking a man about his siblings.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "ikhwan can mean brothers only. Is there a more natural word for siblings in Riyadh? Also check the feminine -ich ending.",
+    "audio": null,
+    "tags": [
+      "family",
+      "question"
+    ]
+  },
+  {
+    "id": "sa-bayti",
+    "ar": "بَيْتي",
+    "arabizi": "bayti",
+    "arabiziAlt": [
+      "beiti",
+      "baiti"
+    ],
+    "en": "My house",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Your home.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "sa-kabeer",
+    "ar": "كَبير",
+    "arabizi": "kabeer",
+    "arabiziAlt": [
+      "kabir",
+      "kibeer"
+    ],
+    "en": "Big",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Size or age (older).",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "sa-sagheer",
+    "ar": "صَغير",
+    "arabizi": "sagheer",
+    "arabiziAlt": [
+      "saghir",
+      "sgheer"
+    ],
+    "en": "Small",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Size or age (younger).",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "sa-il-beit-kabeer",
+    "ar": "البَيْت كَبير",
+    "arabizi": "il-beit kabeer",
+    "arabiziAlt": [
+      "albeit kabeer",
+      "il-bait kabeer",
+      "il-beit kabir"
+    ],
+    "en": "The house is big",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Describing a house.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "sa-ahli-fi-riyadh",
+    "ar": "أَهْلي في الرِّياض",
+    "arabizi": "ahli fi ar-riyadh",
+    "arabiziAlt": [
+      "ahli fi riyadh",
+      "ahli fi il-riyadh"
+    ],
+    "en": "My family is in Riyadh",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Saying where your family lives.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family",
+      "place"
+    ]
+  }
+]

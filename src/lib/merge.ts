@@ -49,7 +49,15 @@ export function merge(a: State, b: State): State {
 }
 
 /** A state from outside (a request body, a stored row) is only trusted if it has the right shape. */
+const MAX_KEYS = { cards: 5000, lessons: 2000, units: 500, days: 5000 };
+/** Shape and size checks, so a hand-made request can't store a huge or odd record (the server uses this too). */
 export function isState(x: unknown): x is State {
   const s = x as State;
-  return !!s && typeof s === 'object' && s.v === 1 && [s.settings, s.cards, s.lessons, s.units, s.days].every((o) => !!o && typeof o === 'object' && !Array.isArray(o));
+  if (!s || typeof s !== 'object' || s.v !== 1) return false;
+  if (![s.settings, s.cards, s.lessons, s.units, s.days].every((o) => !!o && typeof o === 'object' && !Array.isArray(o))) return false;
+  for (const k of ['cards', 'lessons', 'units', 'days'] as const) {
+    const keys = Object.keys(s[k]);
+    if (keys.length > MAX_KEYS[k] || keys.some((id) => id.length > 80)) return false;
+  }
+  return Object.values(s.cards).every((c) => !!c && typeof c === 'object' && (!('history' in c) || (Array.isArray(c.history) && c.history.length <= 1000)));
 }

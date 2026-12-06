@@ -1,0 +1,93 @@
+{
+  "id": "sa-23-six-to-ten",
+  "title": "Numbers six to ten",
+  "minutes": 6,
+  "teaches": [
+    "sa-sitta",
+    "sa-sab3a",
+    "sa-thamaanya",
+    "sa-tis3a",
+    "sa-3ashara"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-sitta"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-sab3a"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sitta",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-thamaanya"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-tis3a"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-thamaanya",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3ashara"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-sitta",
+        "sa-sab3a",
+        "sa-thamaanya",
+        "sa-tis3a",
+        "sa-3ashara"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sab3a",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-tis3a",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sitta",
+      "show": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-sitta",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-sab3a",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-thamaanya",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-3ashara",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

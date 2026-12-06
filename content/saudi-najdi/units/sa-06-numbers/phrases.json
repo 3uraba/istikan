@@ -1,0 +1,395 @@
+[
+  {
+    "id": "sa-wahid",
+    "ar": "واحِد",
+    "arabizi": "waahid",
+    "arabiziAlt": [
+      "wahid",
+      "wa7id"
+    ],
+    "en": "One",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-ithnain",
+    "ar": "ثْنَيْن",
+    "arabizi": "ithnain",
+    "arabiziAlt": [
+      "thnain",
+      "ithneen",
+      "ithnayn",
+      "tnain"
+    ],
+    "en": "Two",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-thalatha",
+    "ar": "ثَلاثَة",
+    "arabizi": "thalaatha",
+    "arabiziAlt": [
+      "thalatha",
+      "thlatha",
+      "talaata"
+    ],
+    "en": "Three",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-arba3a",
+    "ar": "أَرْبَعَة",
+    "arabizi": "arba3a",
+    "arabiziAlt": [
+      "arbaa",
+      "arba3ah"
+    ],
+    "en": "Four",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-khamsa",
+    "ar": "خَمْسَة",
+    "arabizi": "khamsa",
+    "arabiziAlt": [
+      "5amsa",
+      "khamsah"
+    ],
+    "en": "Five",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-sitta",
+    "ar": "سِتَّة",
+    "arabizi": "sitta",
+    "arabiziAlt": [
+      "sita",
+      "settah"
+    ],
+    "en": "Six",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-sab3a",
+    "ar": "سَبْعَة",
+    "arabizi": "sab3a",
+    "arabiziAlt": [
+      "saba3a",
+      "sab3ah"
+    ],
+    "en": "Seven",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-thamaanya",
+    "ar": "ثَمانْيَة",
+    "arabizi": "thamaanya",
+    "arabiziAlt": [
+      "thamanya",
+      "thmanya",
+      "tamaanya"
+    ],
+    "en": "Eight",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-tis3a",
+    "ar": "تِسْعَة",
+    "arabizi": "tis3a",
+    "arabiziAlt": [
+      "tisa",
+      "tis3ah"
+    ],
+    "en": "Nine",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-3ashara",
+    "ar": "عَشَرَة",
+    "arabizi": "3ashara",
+    "arabiziAlt": [
+      "ashara",
+      "3asharah"
+    ],
+    "en": "Ten",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-3ishreen",
+    "ar": "عِشْرين",
+    "arabizi": "3ishreen",
+    "arabiziAlt": [
+      "ishreen",
+      "3ishrin"
+    ],
+    "en": "Twenty",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-khamseen",
+    "ar": "خَمْسين",
+    "arabizi": "khamseen",
+    "arabiziAlt": [
+      "5amseen",
+      "khamsin"
+    ],
+    "en": "Fifty",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-miyya",
+    "ar": "مِيَّة",
+    "arabizi": "miyya",
+    "arabiziAlt": [
+      "miya",
+      "meyya",
+      "mia"
+    ],
+    "en": "One hundred",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Counting, prices and phone numbers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers"
+    ]
+  },
+  {
+    "id": "sa-riyaal",
+    "ar": "رِيال",
+    "arabizi": "riyaal",
+    "arabiziAlt": [
+      "riyal",
+      "riyaal",
+      "riyal"
+    ],
+    "en": "Riyal",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The Saudi currency.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers",
+      "money"
+    ]
+  },
+  {
+    "id": "sa-3ishreen-riyaal",
+    "ar": "عِشْرين رِيال",
+    "arabizi": "3ishreen riyaal",
+    "arabiziAlt": [
+      "ishreen riyal",
+      "3ishreen riyal"
+    ],
+    "en": "Twenty riyals",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Saying or hearing a price.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers",
+      "money"
+    ]
+  },
+  {
+    "id": "sa-khamseen-riyaal",
+    "ar": "خَمْسين رِيال",
+    "arabizi": "khamseen riyaal",
+    "arabiziAlt": [
+      "5amseen riyal",
+      "khamseen riyal"
+    ],
+    "en": "Fifty riyals",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Saying or hearing a price.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "numbers",
+      "money"
+    ]
+  }
+]

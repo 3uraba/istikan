@@ -1,0 +1,125 @@
+{
+  "id": "sa-19-foods",
+  "title": "Foods",
+  "minutes": 6,
+  "teaches": [
+    "sa-ruz",
+    "sa-dijaaj",
+    "sa-laham",
+    "sa-khubz",
+    "sa-samak",
+    "sa-tamr"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-ruz"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-dijaaj"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ruz",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-laham"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-khubz"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-laham",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-samak"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-tamr"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-samak",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ruz",
+        "sa-dijaaj",
+        "sa-laham"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-khubz",
+        "sa-samak",
+        "sa-tamr"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-dijaaj",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-khubz",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-tamr",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "A shared meal",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-ruz"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-dijaaj"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-lazeez"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-tamr"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ruz",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-dijaaj",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-khubz",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "sa-21-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-jaw3aan",
+        "sa-3atshaan",
+        "sa-lazeez",
+        "sa-shabi3t"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ana-jaw3aan",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-weesh-3indakum",
+      "show": "en"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ruz",
+        "sa-dijaaj",
+        "sa-khubz",
+        "sa-kabsa"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abgha-kabsa",
+      "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma-abgha-sukkar",
+      "show": "ar"
+    },
+    {
+      "type": "dialogue",
+      "title": "Dinner with a host",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-ahlan-wa-sahlan"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-allah-yhayyeek"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kabsa"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-bil-3afya"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-lazeez"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shabi3t"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-abgha-kabsa",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-laham",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-samak",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

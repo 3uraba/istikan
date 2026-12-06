@@ -1,0 +1,71 @@
+---
+// Privacy policy. Plain English, and it must match what the code does: check it when storage or the Worker changes.
+import Base from '../../layouts/Base.astro';
+import { CONTACT_EMAIL, POLICY_UPDATED } from '../../lib/site';
+---
+<Base title="Privacy" tab="settings">
+  <div class="stack-l">
+    <header class="stack">
+      <h1 class="h-xl">Privacy</h1>
+      <p class="small muted">Last updated {POLICY_UPDATED}</p>
+      <p>Istikan is a small, free app for learning spoken Arabic, run by one person. It collects as little as it can. There are no adverts, no analytics and no tracking, and nothing here is sold or shared.</p>
+    </header>
+
+    <section class="stack">
+      <h2 class="h-l">If you use it as a guest</h2>
+      <p>Your progress (which phrases you have learned, your review schedule, your daily answer counts and your settings) is stored only in your own browser, on your device. It is never sent to us. Clearing your browser data deletes it. Settings can save it to a backup file that only you hold.</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="h-l">If you make an account</h2>
+      <p>We store:</p>
+      <ul class="stack-s">
+        <li>your username (chosen by you; it is not your real name unless you make it so);</li>
+        <li>a display name, if you set one;</li>
+        <li>your password, only as a salted one-way hash (PBKDF2). We cannot read it or send it back to you, and there is no email, so there is no password reset;</li>
+        <li>your progress, the same record that is kept on your device, so that it matches across your devices;</li>
+        <li>when the account was created.</li>
+      </ul>
+      <p>We do not ask for your email, real name, phone number, age or location. Please don't put personal details in your username or display name.</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="h-l">What your device keeps</h2>
+      <p>Istikan uses your browser's own storage, not tracking cookies: your progress and settings, your chosen course, whether you chose to carry on as a guest, and the saved copies that let the app work offline. If you log in, one cookie (<code>ist_session</code>) keeps you logged in for 90 days. It is strictly necessary for logging in, so there is no cookie banner.</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="h-l">Who handles the data</h2>
+      <p>The site is hosted on Cloudflare (Workers and a D1 database). Cloudflare processes requests for us and, like any host, keeps short-term technical logs such as your IP address and the pages requested, which we use only to keep the service secure and working, for example to limit repeated wrong passwords. Fonts are served from this site, not from a third party. Nothing is sent to anyone else.</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="h-l">Your choices</h2>
+      <ul class="stack-s">
+        <li><strong>See your data:</strong> log in, open Account and choose "Download my data".</li>
+        <li><strong>Change it:</strong> you can change your display name on the Account page at any time.</li>
+        <li><strong>Delete it:</strong> on the Account page, "Delete my account" removes your username, display name, password hash and saved progress from our database straight away. Copies stay in your own browser until you clear it (Settings has a reset). Backups held by Cloudflare may take a short while to expire.</li>
+        <li><strong>Leave without an account:</strong> everything works as a guest.</li>
+      </ul>
+      <p>You also have the rights the law gives you over your personal data, such as to ask for access or complain to your data protection regulator (in the UK, the Information Commissioner's Office).</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="h-l">Why we hold it</h2>
+      <p>Only to run the account you asked for (keeping your progress and signing you in), and to protect the service from abuse. We keep it until you delete your account. We may delete accounts that have been unused for a long time.</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="h-l">Children</h2>
+      <p>Istikan is for everyone, but we don't knowingly collect personal data from children. If you are under 13, ask a parent or carer before making an account, or use it as a guest.</p>
+    </section>
+
+    <section class="stack">
+      <h2 class="h-l">Changes and contact</h2>
+      <p>If this policy changes in a way that matters, the date at the top changes and the Account page says so.</p>
+      {CONTACT_EMAIL && <p>Questions or requests: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>}
+    </section>
+
+    <p><a class="btn btn--quiet" href="/account/">Back to Account</a></p>
+  </div>
+</Base>

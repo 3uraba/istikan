@@ -92,4 +92,32 @@ describe('accounts worker', () => {
     expect((await cleared.json() as { display: string }).display).toBe('sami');
     expect((await call('/api/profile', { display: 'x' })).status).toBe(401);
   });
+
+  it('exports your data, and deletes the account only with the right password', async () => {
+    const r = await call('/api/signup', { name: 'sami', password: 'tea glass river', state: state({ a: 1 }) });
+    const cookie = cookieOf(r);
+    const out = await (await call('/api/export', undefined, cookie)).json() as { username: string; progress: State };
+    expect(out.username).toBe('sami');
+    expect(Object.keys(out.progress.cards)).toEqual(['a']);
+    expect((await call('/api/export')).status).toBe(401);
+    expect((await call('/api/delete', { password: 'wrong password!' }, cookie)).status).toBe(401);
+    expect((await call('/api/delete', { password: 'tea glass river' }, cookie)).status).toBe(200);
+    expect((await call('/api/me', undefined, cookie)).status).toBe(401);
+    expect((await call('/api/login', { name: 'sami', password: 'tea glass river' })).status).toBe(401);
+    expect((await call('/api/signup', { name: 'sami', password: 'tea glass river' })).status).toBe(200);
+  });
+
+  it('refuses non-JSON bodies, oversized states and too many requests', async () => {
+    const bad = await worker.fetch(new Request(ORIGIN + '/api/login', { method: 'POST', headers: { 'content-type': 'text/plain', origin: ORIGIN }, body: '{}' }), env as never);
+    expect(bad.status).toBe(415);
+    const r = await call('/api/signup', { name: 'sami', password: 'tea glass river' });
+    const big: State = state({}); for (let i = 0; i < 5100; i++) big.cards['c' + i] = { box: 1, due: 0, history: [] } as never;
+    const synced = await call('/api/sync', { state: big }, cookieOf(r));
+    expect(((await synced.json()) as { state: State | null }).state?.cards['c1']).toBeUndefined();
+    let calls = 0;
+    env = { ...env, API_LIMIT: { limit: async () => ({ success: ++calls <= 2 }) } } as never;
+    expect((await call('/api/me', undefined, cookieOf(r))).status).toBe(200);
+    expect((await call('/api/me', undefined, cookieOf(r))).status).toBe(200);
+    expect((await call('/api/me', undefined, cookieOf(r))).status).toBe(429);
+  });
 });
