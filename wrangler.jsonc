@@ -13,7 +13,7 @@
     "run_worker_first": ["/api/*"]
   },
   // Accounts and progress. The Worker creates its tables on first use.
-  "d1_databases": [{ "binding": "DB", "database_name": "istikan", "database_id": "PENDING" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "istikan", "database_id": "04a41f4d-7480-4a09-b9a2-db28db436494" }],
   // Wrong-password limit for /api/login and /api/signup: 5 tries a minute per key.
   "ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "4402", "simple": { "limit": 5, "period": 60 } }],
   // keep_vars stops each deploy wiping variables set in the dashboard.
