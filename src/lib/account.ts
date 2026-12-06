@@ -1,0 +1,75 @@
+// Optional account. Progress always lives on the device first (store.ts); when logged in it is also sent to the
+// account after each change and on every page load, merged both ways (merge.ts), so two devices end up the same.
+// Offline or logged out, nothing changes: the next sync catches up.
+import { load, save, onSave } from './store';
+import { merge, isState } from './merge';
+
+const KEY = 'istikan:account';
+const GUEST = 'istikan:guest';
+
+export const accountName = (): string | null => { try { return JSON.parse(localStorage.getItem(KEY) || 'null')?.name ?? null; } catch { return null; } };
+const setAccount = (name: string | null) => { try { if (name) localStorage.setItem(KEY, JSON.stringify({ name })); else localStorage.removeItem(KEY); } catch { /* blocked storage */ } };
+
+/** Someone who chose to carry on without an account (so the welcome page isn't shown again). */
+export const isGuest = () => { try { return localStorage.getItem(GUEST) === '1'; } catch { return false; } };
+export const chooseGuest = () => { try { localStorage.setItem(GUEST, '1'); } catch { /* blocked storage */ } };
+
+/** Keeps whatever came back from the account, merged with anything answered here in the meantime. */
+function keep(state: unknown) {
+  if (!isState(state)) return;
+  save(merge(load(), state), true);
+  window.dispatchEvent(new CustomEvent('istikan:synced'));
+}
+
+async function post(path: string, body: unknown, keepalive = false) {
+  const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin', keepalive });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data: data as { name?: string; state?: unknown; error?: string } };
+}
+
+/** Logs in or creates an account. This device's progress goes with it and is merged with the account's. */
+export async function signIn(kind: 'login' | 'signup', name: string, password: string): Promise<string | null> {
+  try {
+    const r = await post(`/api/${kind}`, { name, password, state: load() });
+    if (!r.ok) return r.data.error ?? 'Something went wrong. Try again.';
+    setAccount(r.data.name ?? name);
+    keep(r.data.state);
+    return null;
+  } catch {
+    return 'No connection. Logging in needs the internet; you can keep learning offline meanwhile.';
+  }
+}
+
+/** Logs out on this device. Progress stays here too, as a guest's would. */
+export async function logOut() {
+  setAccount(null);
+  try { await post('/api/logout', {}); } catch { /* offline: the cookie runs out by itself */ }
+}
+
+let timer: ReturnType<typeof setTimeout> | undefined;
+let pending = false;
+
+export async function sync(keepalive = false) {
+  if (!accountName() || !navigator.onLine) return;
+  pending = false;
+  try {
+    // keepalive bodies are capped at 64 KB, so only small states go that way (when the page is closing).
+    const state = load();
+    const r = await post('/api/sync', { state }, keepalive && JSON.stringify(state).length < 60_000);
+    if (r.status === 401) setAccount(null); // signed out elsewhere, password changed, or cookie expired
+    else if (r.ok) keep(r.data.state);
+  } catch { pending = true; }
+}
+
+/** Call once per page: syncs now, after every save (a second later), and when the page is hidden. */
+export function startSync() {
+  onSave(() => {
+    if (!accountName()) return;
+    pending = true;
+    clearTimeout(timer);
+    timer = setTimeout(() => void sync(), 1000);
+  });
+  addEventListener('pagehide', () => { if (pending) { clearTimeout(timer); void sync(true); } });
+  addEventListener('online', () => void sync());
+  void sync();
+}

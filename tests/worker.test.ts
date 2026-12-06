@@ -1,0 +1,81 @@
+// The accounts Worker against an in-memory SQLite database standing in for D1.
+import { describe, it, expect, beforeEach } from 'vitest';
+import { DatabaseSync } from 'node:sqlite';
+import worker from '../worker/index';
+import { _resetTries } from '../worker/auth';
+import type { State } from '../src/lib/store';
+
+function fakeD1() {
+  const db = new DatabaseSync(':memory:');
+  const stmt = (sql: string, args: unknown[] = []): any => ({
+    bind: (...v: unknown[]) => stmt(sql, v),
+    first: async () => (db.prepare(sql).get(...(args as never[])) as unknown) ?? null,
+    run: async () => db.prepare(sql).run(...(args as never[])),
+  });
+  return { prepare: (sql: string) => stmt(sql), batch: async (s: { run: () => Promise<unknown> }[]) => { for (const x of s) await x.run(); } };
+}
+
+const ORIGIN = 'https://istikan.test';
+const state = (cards: Record<string, number>, settingsAt = 0): State => ({
+  v: 1, settings: { show: 'both', fade: false, target: 20, hideInstall: false, heron: true, phoneKeyboard: false }, settingsAt,
+  cards: Object.fromEntries(Object.entries(cards).map(([k, n]) => [k, { box: n, due: 0, lapses: 0, history: Array.from({ length: n }, (_, i) => [i + 1, 1]) }])) as State['cards'],
+  lessons: {}, units: {}, days: {}, lastBackup: 0, streak: { last: '', days: 0 },
+});
+
+let env: { DB: ReturnType<typeof fakeD1>; SESSION_SECRET: string };
+beforeEach(() => { env = { DB: fakeD1(), SESSION_SECRET: 'test-secret' }; _resetTries(); });
+
+const call = (path: string, body?: unknown, cookie = '', origin = ORIGIN) => worker.fetch(new Request(ORIGIN + path, {
+  method: body === undefined ? 'GET' : 'POST',
+  headers: { 'content-type': 'application/json', origin, ...(cookie ? { cookie } : {}) },
+  body: body === undefined ? undefined : JSON.stringify(body),
+}), env as never);
+const cookieOf = (r: Response) => (r.headers.get('set-cookie') ?? '').split(';')[0];
+
+describe('accounts worker', () => {
+  it('signs up, then logs in on a second device and both end up with all progress', async () => {
+    const pc = await call('/api/signup', { name: 'yasin', password: 'tea glass river', state: state({ a: 3 }) });
+    expect(pc.status).toBe(200);
+    const pcCookie = cookieOf(pc);
+    expect(pc.headers.get('set-cookie')).toMatch(/HttpOnly; Secure/);
+
+    const phone = await call('/api/login', { name: 'Yasin', password: 'tea glass river', state: state({ b: 1 }) });
+    expect(phone.status).toBe(200);
+    const merged = (await phone.json() as { state: State }).state;
+    expect(Object.keys(merged.cards).sort()).toEqual(['a', 'b']);
+
+    const back = await call('/api/sync', { state: state({ a: 2 }) }, pcCookie);
+    const pcState = (await back.json() as { state: State }).state;
+    expect(pcState.cards.a.history.length).toBe(3);
+    expect(Object.keys(pcState.cards).sort()).toEqual(['a', 'b']);
+  });
+
+  it('refuses a wrong password, a taken name and a weak password', async () => {
+    await call('/api/signup', { name: 'yasin', password: 'tea glass river' });
+    expect((await call('/api/login', { name: 'yasin', password: 'wrong password!' })).status).toBe(401);
+    expect((await call('/api/signup', { name: 'yasin', password: 'another long one' })).status).toBe(409);
+    expect((await call('/api/signup', { name: 'sam', password: 'short' })).status).toBe(400);
+    expect((await call('/api/signup', { name: 'sam', password: 'password123' })).status).toBe(400);
+  });
+
+  it('needs a valid cookie to sync', async () => {
+    expect((await call('/api/sync', { state: state({}) })).status).toBe(401);
+    expect((await call('/api/sync', { state: state({}) }, 'ist_session=yasin.99999999999999.abc')).status).toBe(401);
+  });
+
+  it('refuses requests from other sites', async () => {
+    expect((await call('/api/login', { name: 'x', password: 'y' }, '', 'https://evil.example')).status).toBe(403);
+  });
+
+  it('logs out by clearing the cookie', async () => {
+    const r = await call('/api/logout', {});
+    expect(r.headers.get('set-cookie')).toMatch(/Max-Age=0/);
+  });
+
+  it('slows down repeated wrong passwords', async () => {
+    await call('/api/signup', { name: 'yasin', password: 'tea glass river' });
+    let last = 0;
+    for (let i = 0; i < 11; i++) last = (await call('/api/login', { name: 'yasin', password: 'nope nope nope' })).status;
+    expect(last).toBe(429);
+  }, 20_000);
+});

@@ -34,7 +34,9 @@ import { TARGETS } from '../../lib/progress';
     </section>
     <section class="stack" id="backup">
       <h2 class="h-l">Your progress</h2>
-      <p class="small muted">Progress is saved on this device only. Save a backup file to keep it safe or move it to another phone.</p>
+      <p class="small muted" data-acct-guest>You're a guest: progress is saved only in this browser on this device, not to an account. Log in to keep it and use it on your other devices, or save a backup file.</p>
+      <p class="small muted" data-acct-in hidden>Logged in as <strong data-acct-name></strong>. Progress is saved to your account and kept the same on every device you log in on.</p>
+      <a class="btn btn--wide" href="/account/" data-acct-link>Log in or create an account</a>
       <div class="stack">
         <button class="btn btn--quiet btn--wide" type="button" data-export>Save a backup file</button>
         <label class="btn btn--quiet btn--wide">Load a backup file<input type="file" accept="application/json" data-import hidden /></label>
@@ -50,6 +52,16 @@ import { TARGETS } from '../../lib/progress';
 </Base>
 <script>
   import { load, update, save, reset, applySettings, type Show } from '../../lib/store';
+  import { accountName } from '../../lib/account';
+  const who = accountName();
+  if (who) {
+    document.querySelector<HTMLElement>('[data-acct-guest]')!.hidden = true;
+    document.querySelector<HTMLElement>('[data-acct-in]')!.hidden = false;
+    document.querySelector('[data-acct-name]')!.textContent = who;
+    const link = document.querySelector<HTMLAnchorElement>('[data-acct-link]')!;
+    link.textContent = 'Account';
+    link.className = 'btn btn--quiet btn--wide';
+  }
   const s = load();
   const radios = [...document.querySelectorAll<HTMLInputElement>('input[name=show]')];
   const fade = document.querySelector<HTMLInputElement>('input[name=fade]')!;
@@ -80,6 +92,6 @@ import { TARGETS } from '../../lib/progress';
     } catch { msg.textContent = 'That file is not an Istikan backup.'; }
   });
   document.querySelector('[data-reset]')!.addEventListener('click', () => {
-    if (confirm('Reset all progress on this device? This cannot be undone.')) { reset(); msg.textContent = 'Progress reset.'; }
+    if (confirm(who ? 'Reset progress on this device? Your account keeps its copy and brings it back next time it syncs.' : 'Reset all progress on this device? This cannot be undone.')) { reset(); msg.textContent = 'Progress reset.'; }
   });
 </script>

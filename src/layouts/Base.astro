@@ -55,9 +55,11 @@ const tabs = [
   import { load, askPersist } from '../lib/store';
   import { streak } from '../lib/progress';
   import { startHeron } from '../scripts/heron';
+  import { startSync } from '../lib/account';
   const el = document.querySelector('[data-streak]');
   const n = streak(load().days).days;
   if (el && n > 0) el.textContent = `${n} day${n === 1 ? '' : 's'} in a row`;
   askPersist();
   startHeron();
+  startSync();
 </script>

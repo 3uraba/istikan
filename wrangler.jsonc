@@ -2,7 +2,23 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "istikan",
   "compatibility_date": "2026-11-01",
-  // Static assets only: no Worker script, no backend in v1.
+  // The Worker only handles /api/* (accounts and progress sync); every page is a static file from dist/.
+  "main": "worker/index.ts",
   "build": { "command": "npm run build" },
-  "assets": { "directory": "./dist", "html_handling": "force-trailing-slash", "not_found_handling": "404-page" }
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Accounts and progress. The Worker creates its tables on first use.
+  "d1_databases": [{ "binding": "DB", "database_name": "istikan", "database_id": "PENDING" }],
+  // Wrong-password limit for /api/login and /api/signup: 5 tries a minute per key.
+  "ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "4402", "simple": { "limit": 5, "period": 60 } }],
+  // keep_vars stops each deploy wiping variables set in the dashboard.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+  // Set as a secret (wrangler secret put or the dashboard): SESSION_SECRET, a long random string.
+  // Optional text variables: MAX_ACCOUNTS (default 50), SIGNUPS_CLOSED=1 to stop new accounts.
 }

@@ -14,6 +14,8 @@ export type State = {
   /** Answers per day: drives the daily target, the streak and the week chart. */
   days: DayLog;
   lastBackup: number;
+  /** When the settings last changed, so the newer settings win when two devices are merged. */
+  settingsAt?: number;
   /** Kept only so old backups load; the streak is now worked out from days. */
   streak: { last: string; days: number };
 };
@@ -37,8 +39,20 @@ export function load(): State {
   return fresh();
 }
 
-export function save(s: State) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage full or private mode */ }
+let afterSave: (() => void) | null = null;
+/** Called after every local save (the account sync uses it to send changes up). */
+export const onSave = (fn: () => void) => { afterSave = fn; };
+
+/** Saves on this device. `fromSync` is for a state that came back from the account: no settings timestamp, no re-send. */
+export function save(s: State, fromSync = false) {
+  try {
+    if (!fromSync) {
+      const prev = localStorage.getItem(KEY);
+      if (prev && JSON.stringify(JSON.parse(prev).settings) !== JSON.stringify(s.settings)) s.settingsAt = Date.now();
+    }
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch { /* storage full or private mode */ }
+  if (!fromSync) afterSave?.();
 }
 
 export function update(fn: (s: State) => void): State {

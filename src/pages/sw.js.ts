@@ -2,7 +2,7 @@
 import { lessonList, lessonUrl, units } from '../lib/content';
 
 export function GET() {
-  const pages = ['/', '/review/', '/phrasebook/', '/settings/', '/check/', ...lessonList.map(({ lesson }) => lessonUrl(lesson.id)), ...units.map((u) => `/checkpoint/${u.id}/`)];
+  const pages = ['/', '/review/', '/phrasebook/', '/settings/', '/check/', '/account/', ...lessonList.map(({ lesson }) => lessonUrl(lesson.id)), ...units.map((u) => `/checkpoint/${u.id}/`)];
   const version = `istikan-${Date.now()}`;
   const body = `// Offline support. Pages: network first, so updates arrive; fall back to cache when offline.
 // Built files under /_astro/ have hashed names, so they are cached forever.
@@ -35,7 +35,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
   if (url.pathname.startsWith('/_astro/')) {
     e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); }

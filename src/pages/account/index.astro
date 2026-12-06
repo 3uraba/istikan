@@ -1,0 +1,107 @@
+---
+// Welcome, log in and create account. The first page a new visitor sees; carrying on as a guest is always allowed.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Account" tab="settings">
+  <div class="stack-l acct">
+    <header class="stack acct__head">
+      <h1 class="acct__title">Isti<em>kan</em> <span class="ar acct__ar" lang="ar" dir="rtl">استكان</span></h1>
+      <p class="acct__lede">Learn to speak Iraqi Arabic, the way it's spoken in Baghdad. Short lessons in Arabic script, Arabizi and English, a few minutes a day.</p>
+    </header>
+
+    <section class="stack" data-in hidden>
+      <h2 class="h-l">Logged in as <span data-who></span></h2>
+      <p class="small muted">Your progress is saved to your account and kept the same on every device you log in on. It still works offline and catches up when you're back online.</p>
+      <div class="stack">
+        <a class="btn btn--wide" href="/">Carry on learning</a>
+        <button class="btn btn--quiet btn--wide" type="button" data-logout>Log out on this device</button>
+      </div>
+    </section>
+
+    <section class="stack" data-out>
+      <div class="acct__modes" role="tablist" aria-label="Account">
+        <button type="button" role="tab" aria-selected="true" data-mode="login">Log in</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="signup">Create an account</button>
+      </div>
+      <form class="stack" data-form novalidate>
+        <label class="acct__label">Username
+          <input class="field" name="name" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required />
+        </label>
+        <label class="acct__label">Password
+          <input class="field" name="password" type="password" autocomplete="current-password" maxlength="128" required />
+        </label>
+        <label class="acct__label" data-signup-only hidden>Password again
+          <input class="field" name="password2" type="password" autocomplete="new-password" maxlength="128" />
+        </label>
+        <p class="xs muted" data-signup-only hidden>Usernames are 2 to 20 lowercase letters or numbers. Passwords need at least 10 characters; a few random words works well. There is no email, so keep your password somewhere safe.</p>
+        <p class="small acct__error" role="alert" data-error></p>
+        <button class="btn btn--wide" type="submit" data-submit>Log in</button>
+      </form>
+      <p class="small muted acct__progress" data-carry hidden>The progress already on this device goes into your account.</p>
+    </section>
+
+    <section class="stack acct__guest" data-guest-box>
+      <h2 class="h-l">Or use it as a guest</h2>
+      <p class="small">No account needed. Your progress is not saved to an account: it stays only in this browser on this device, and clearing the browser or switching device loses it. You can create an account later and keep what you've done.</p>
+      <a class="btn btn--quiet btn--wide" href="/" data-guest>Carry on as a guest</a>
+    </section>
+  </div>
+</Base>
+<style>
+  .acct__head { padding-top: var(--s-4); }
+  .acct__title { font-family: var(--display); font-size: var(--t-display); font-weight: var(--w-display); line-height: var(--lh-snug); font-variation-settings: 'SOFT' 100; }
+  .acct__title em { font-style: italic; font-weight: var(--w-accent); color: var(--accent); }
+  .acct__ar { display: block; width: fit-content; font-size: var(--t-ar-m); color: var(--muted); }
+  .acct__lede { font-size: var(--t-m); max-width: 34ch; }
+  .acct__modes { display: flex; border-bottom: var(--hair) solid var(--line); }
+  .acct__modes button { flex: 1; min-height: var(--tap); background: none; border: 0; border-bottom: var(--hair) solid transparent; margin-bottom: calc(var(--hair) * -1); font: inherit; font-size: var(--t-s); color: var(--muted); cursor: pointer; }
+  .acct__modes button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--accent); font-weight: var(--w-strong); }
+  .acct__label { display: block; font-size: var(--t-s); font-weight: var(--w-strong); }
+  .acct__label .field { margin-top: var(--s-1); font-size: var(--t-input); font-weight: normal; }
+  .acct__error:empty { display: none; }
+  .acct__error { color: var(--accent); }
+  .acct__guest { padding-top: var(--s-5); border-top: var(--hair) solid var(--line); }
+</style>
+<script>
+  import { load } from '../../lib/store';
+  import { accountName, signIn, logOut, chooseGuest } from '../../lib/account';
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const form = $<HTMLFormElement>('[data-form]');
+  const err = $('[data-error]');
+  const submit = $<HTMLButtonElement>('[data-submit]');
+  const input = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  let mode: 'login' | 'signup' = location.hash === '#signup' ? 'signup' : 'login';
+
+  function draw() {
+    const name = accountName();
+    $('[data-in]').hidden = !name;
+    $('[data-out]').hidden = !!name;
+    $('[data-guest-box]').hidden = !!name;
+    if (name) $('[data-who]').textContent = name;
+    document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
+    document.querySelectorAll<HTMLElement>('[data-signup-only]').forEach((e) => { e.hidden = mode !== 'signup'; });
+    input('password').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+    submit.textContent = mode === 'signup' ? 'Create account' : 'Log in';
+    const s = load();
+    $('[data-carry]').hidden = !(Object.keys(s.cards).length || Object.keys(s.lessons).length);
+    err.textContent = '';
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode as typeof mode; draw(); }));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = input('name').value.trim().toLowerCase();
+    const password = input('password').value;
+    if (!name || !password) { err.textContent = 'Fill in your username and password.'; return; }
+    if (mode === 'signup' && password !== input('password2').value) { err.textContent = 'The two passwords are different.'; return; }
+    submit.disabled = true;
+    submit.textContent = mode === 'signup' ? 'Creating account…' : 'Logging in…';
+    const problem = await signIn(mode, name, password);
+    submit.disabled = false;
+    if (problem) { draw(); err.textContent = problem; return; }
+    location.href = '/';
+  });
+  $('[data-logout]').addEventListener('click', async () => { await logOut(); chooseGuest(); draw(); });
+  $('[data-guest]').addEventListener('click', () => chooseGuest());
+  draw();
+</script>

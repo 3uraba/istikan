@@ -1,0 +1,109 @@
+// Accounts and progress sync. Only /api/* reaches this Worker (wrangler.jsonc run_worker_first); every page
+// is a static file, so the site still works offline and without an account.
+//
+// D1 (binding DB): users(name, salt, hash, created) and progress(name, state JSON, updated).
+// SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 50) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
+import { merge, isState } from '../src/lib/merge';
+import type { State } from '../src/lib/store';
+import { NAME_RE, MAX_PASSWORD, passwordProblem, hashPassword, checkPassword, DUMMY, makeCookie, clearCookie, cookieUser, allowed, failed, sameOrigin, type RateLimit, type UserRec } from './auth';
+
+interface Stmt { bind(...v: unknown[]): Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown> }
+interface D1 { prepare(sql: string): Stmt; batch(s: Stmt[]): Promise<unknown> }
+interface Env { DB: D1; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string }
+
+const MAX_BODY = 1_500_000;
+const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
+  Response.json(data, { status, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers } });
+
+const ready = new WeakMap<D1, Promise<unknown>>();
+/** Creates the tables the first time this Worker instance runs, so no migration step is needed on deploy. */
+const schema = (db: D1) => ready.get(db) ?? ready.set(db, db.batch([
+  db.prepare('CREATE TABLE IF NOT EXISTS users (name TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, created INTEGER NOT NULL)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS progress (name TEXT PRIMARY KEY, state TEXT NOT NULL, updated INTEGER NOT NULL)'),
+]).catch((e) => { ready.delete(db); throw e; })).get(db)!;
+
+const findUser = (db: D1) => (name: string) => db.prepare('SELECT name, salt, hash FROM users WHERE name = ?').bind(name).first<UserRec>();
+
+async function stored(db: D1, name: string): Promise<State | null> {
+  const row = await db.prepare('SELECT state FROM progress WHERE name = ?').bind(name).first<{ state: string }>();
+  try { const s = row ? JSON.parse(row.state) : null; return isState(s) ? s : null; } catch { return null; }
+}
+
+/** Merges what the device sent with what the account has, saves it, and returns it for the device to keep. */
+async function syncState(db: D1, name: string, incoming: unknown): Promise<State | null> {
+  const mine = await stored(db, name);
+  const theirs = isState(incoming) ? incoming : null;
+  const out = mine && theirs ? merge(mine, theirs) : mine ?? theirs;
+  if (out && out !== mine) {
+    const text = JSON.stringify(out);
+    if (text.length > MAX_BODY) throw new Error('state too large');
+    await db.prepare('INSERT INTO progress (name, state, updated) VALUES (?1, ?2, ?3) ON CONFLICT(name) DO UPDATE SET state = ?2, updated = ?3').bind(name, text, Date.now()).run();
+  }
+  return out;
+}
+
+type Body = { name?: unknown; password?: unknown; state?: unknown };
+const creds = (b: Body) => ({ name: String(b.name ?? '').trim().toLowerCase().slice(0, 40), password: String(b.password ?? '') });
+
+async function signup(request: Request, env: Env, b: Body) {
+  if (env.SIGNUPS_CLOSED === '1') return json({ error: 'Sign-up is closed for now.' }, 403);
+  const { name, password } = creds(b);
+  if (!NAME_RE.test(name)) return json({ error: 'Usernames are 2 to 20 lowercase letters, numbers, - or _, starting with a letter or number.' }, 400);
+  const problem = passwordProblem(password, name);
+  if (problem) return json({ error: problem }, 400);
+  if (!(await allowed(request, env.LOGIN_LIMIT, `signup:${request.headers.get('cf-connecting-ip') ?? ''}`))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
+  const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first<{ n: number }>();
+  if ((count?.n ?? 0) >= Number(env.MAX_ACCOUNTS || 50)) return json({ error: 'No places left for new accounts.' }, 403);
+  const rec = { name, ...(await hashPassword(password)) };
+  try {
+    await env.DB.prepare('INSERT INTO users (name, salt, hash, created) VALUES (?, ?, ?, ?)').bind(rec.name, rec.salt, rec.hash, Date.now()).run();
+  } catch {
+    return json({ error: 'That username is taken.' }, 409);
+  }
+  const state = await syncState(env.DB, name, b.state);
+  return json({ name, state }, 200, { 'set-cookie': await makeCookie(env.SESSION_SECRET!, rec) });
+}
+
+async function login(request: Request, env: Env, b: Body) {
+  const { name, password } = creds(b);
+  if (!(await allowed(request, env.LOGIN_LIMIT, name))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
+  const rec = name && password.length <= MAX_PASSWORD ? await findUser(env.DB)(name) : null;
+  if (!(await checkPassword(password.slice(0, MAX_PASSWORD), rec ?? DUMMY)) || !rec) {
+    failed(request, name);
+    await new Promise((r) => setTimeout(r, 800));
+    return json({ error: 'Wrong username or password.' }, 401);
+  }
+  const state = await syncState(env.DB, name, b.state);
+  return json({ name, state }, 200, { 'set-cookie': await makeCookie(env.SESSION_SECRET!, rec) });
+}
+
+async function handle(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
+  if (request.method !== 'GET' && !sameOrigin(request)) return json({ error: 'Cross-site request refused.' }, 403);
+  if (!env.SESSION_SECRET || !env.DB) { console.error('accounts not configured: SESSION_SECRET or DB missing'); return json({ error: 'Accounts are not set up yet.' }, 503); }
+  await schema(env.DB);
+  if (route === 'POST /api/logout') return json({ ok: true }, 200, { 'set-cookie': clearCookie() });
+  let b: Body = {};
+  if (request.method === 'POST') {
+    const text = await request.text();
+    if (text.length > MAX_BODY) return json({ error: 'Too large.' }, 413);
+    try { b = text ? JSON.parse(text) : {}; } catch { return json({ error: 'Bad request.' }, 400); }
+  }
+  if (route === 'POST /api/signup') return signup(request, env, b);
+  if (route === 'POST /api/login') return login(request, env, b);
+  const user = await cookieUser(request, env.SESSION_SECRET, findUser(env.DB));
+  if (route === 'GET /api/me') return user ? json({ name: user.name }) : json({ error: 'Not signed in.' }, 401);
+  if (route === 'POST /api/sync') {
+    if (!user) return json({ error: 'Not signed in.' }, 401);
+    return json({ name: user.name, state: await syncState(env.DB, user.name, b.state) });
+  }
+  return json({ error: 'Not found.' }, 404);
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    try { return await handle(request, env); }
+    catch (e) { console.error(e); return json({ error: 'Something went wrong. Try again.' }, 500); }
+  },
+};
