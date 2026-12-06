@@ -14,7 +14,15 @@ Live: https://istikan.y3uraba.workers.dev (install it from the browser's share o
 - Wrong answers show the right one with a one-line note, and the question comes back later in the lesson.
 - Spaced review: phrases come back after 1, 2, 4, 8, 16 and 32 days. The daily review mixes choosing with typing, and asks for Arabic script once a phrase is well known. Redoing a lesson or practising when nothing is due doesn't move phrases along.
 - Phrasebook: every phrase you've learned, searchable, with when to use it, when not to, and the dialect notes.
-- Works offline once opened (service worker). Progress is stored on the device only, and Settings can save or load a backup file.
+- Works offline once opened (service worker). Progress is stored on the device and works without an account; Settings can save or load a backup file.
+- Optional account (username and password, no email): log in on each device and progress is merged and kept the same everywhere. Guests can use everything, but their progress stays in that browser only.
+
+## Accounts
+
+- `worker/index.ts` is a Cloudflare Worker that only answers `/api/*` (signup, login, logout, me, sync); every page is a static file. Accounts and progress are in a D1 database (`istikan`, binding `DB`); the Worker creates its tables on first use.
+- Passwords are PBKDF2 hashes; sessions are signed HttpOnly cookies (90 days). Copied from the CS revision site.
+- Set once: the `SESSION_SECRET` secret (`npx wrangler secret put SESSION_SECRET`). Optional variables: `MAX_ACCOUNTS` (default 50), `SIGNUPS_CLOSED=1`.
+- Merging: the card with more reviews wins, per day the higher answer count, the latest lesson finish, the earliest checkpoint pass, the newest settings (`src/lib/merge.ts`, tested in `tests/merge.test.ts`).
 
 ## Content
 
@@ -38,7 +46,7 @@ content/iraqi-baghdadi/
 
 - `scripts/check-content.mjs` rejects badly shaped content: unknown phrase ids, missing fields, Arabic fields without Arabic letters, a phrase tested before it's taught, a build step whose Arabic and Arabizi words don't line up, lessons estimated over 10 minutes.
 - `scripts/check-style.mjs` rejects raw colours, px/rem sizes, fonts, durations, easings, shadows, gradients, or animations of anything other than transform and opacity outside `src/styles/tokens.css`.
-- `npm test` runs the marking and scheduling tests, plus a test that no two phrases look the same to the marker.
+- `npm test` runs the marking, scheduling, merging and accounts Worker tests, plus a test that no two phrases look the same to the marker.
 
 ## Obsidian vault
 
