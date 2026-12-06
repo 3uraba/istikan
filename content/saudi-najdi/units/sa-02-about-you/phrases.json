@@ -1,0 +1,370 @@
+[
+  {
+    "id": "sa-weesh-ismak",
+    "ar": "وِيش اسْمَك",
+    "arabizi": "weesh ismak",
+    "arabiziAlt": [
+      "wish ismak",
+      "eesh ismak"
+    ],
+    "en": "What is your name?",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "وِيش اسْمِك",
+        "arabizi": "weesh ismik"
+      }
+    },
+    "use": "Asking someone's name.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "name"
+    ]
+  },
+  {
+    "id": "sa-ismi",
+    "ar": "اسْمي",
+    "arabizi": "ismi",
+    "arabiziAlt": [
+      "esmi"
+    ],
+    "en": "My name is...",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Say it, then your name: ismi Yasin.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "name"
+    ]
+  },
+  {
+    "id": "sa-tsharrafna",
+    "ar": "تَشَرَّفْنا",
+    "arabizi": "tsharrafna",
+    "arabiziAlt": [
+      "tasharrafna",
+      "tsharafna"
+    ],
+    "en": "Nice to meet you",
+    "literal": "we are honoured",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "When you are introduced to someone.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "name"
+    ]
+  },
+  {
+    "id": "sa-ish-sharaf-li",
+    "ar": "الشَّرَف لي",
+    "arabizi": "ish-sharaf li",
+    "arabiziAlt": [
+      "ash-sharaf li",
+      "el sharaf li"
+    ],
+    "en": "The honour is mine",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The polite reply to tsharrafna.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "A standard Gulf reply; check it is what a Riyadh speaker would say, and the spelling.",
+    "audio": null,
+    "tags": [
+      "name",
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-allah-yhayyeek",
+    "ar": "الله يْحَيّيك",
+    "arabizi": "allah yhayyeek",
+    "arabiziAlt": [
+      "allah yhayik",
+      "allah yhayyik",
+      "allah yihayyeek"
+    ],
+    "en": "Welcome (God give you life)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "الله يْحَيّيِك",
+        "arabizi": "allah yhayyeech"
+      }
+    },
+    "use": "A very Saudi way of answering a hello or welcoming someone.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Spelling and feminine ending (-ik or -ich).",
+    "audio": null,
+    "tags": [
+      "reply",
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-min-wein",
+    "ar": "مِن وَين إِنْتَ",
+    "arabizi": "min wein inta",
+    "arabiziAlt": [
+      "min wayn inta",
+      "min wein int"
+    ],
+    "en": "Where are you from?",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "مِن وَين إِنْتِي",
+        "arabizi": "min wein inti"
+      }
+    },
+    "use": "Asking where someone comes from.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place",
+      "question"
+    ]
+  },
+  {
+    "id": "sa-ana-min",
+    "ar": "أَنا مِن",
+    "arabizi": "ana min",
+    "arabiziAlt": [],
+    "en": "I am from...",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Say it, then the place.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place"
+    ]
+  },
+  {
+    "id": "sa-ana-min-riyadh",
+    "ar": "أَنا مِن الرِّياض",
+    "arabizi": "ana min ar-riyadh",
+    "arabiziAlt": [
+      "ana min riyadh",
+      "ana min er-riyadh"
+    ],
+    "en": "I am from Riyadh",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "A model sentence: swap in your own city.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place"
+    ]
+  },
+  {
+    "id": "sa-ana-min-britaanya",
+    "ar": "أَنا مِن بَريطانيا",
+    "arabizi": "ana min britaanya",
+    "arabiziAlt": [
+      "ana min britania",
+      "ana min briteniya"
+    ],
+    "en": "I am from Britain",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "A model sentence: swap in your own country.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Spelling of Britain in Arabic: some write بريطانيا, others بريطانية.",
+    "audio": null,
+    "tags": [
+      "place"
+    ]
+  },
+  {
+    "id": "sa-ana-ingleezi",
+    "ar": "أَنا إِنْجليزي",
+    "arabizi": "ana ingleezi",
+    "arabiziAlt": [
+      "ana inglizi",
+      "ana engleezi"
+    ],
+    "en": "I am English",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "أَنا إِنْجليزِيَّة",
+        "arabizi": "ana ingleeziyya"
+      }
+    },
+    "use": "Saying your nationality (a woman says ingleeziyya).",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place"
+    ]
+  },
+  {
+    "id": "sa-atkallam-shwayy",
+    "ar": "أَتَكَلَّم عَرَبي شُوَيّ",
+    "arabizi": "atkallam 3arabi shwayy",
+    "arabiziAlt": [
+      "atkallam arabi shwai",
+      "atkallam 3arabi shway"
+    ],
+    "en": "I speak a little Arabic",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Telling people where you are with Arabic. Often earns encouragement.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "sa-ma-afham",
+    "ar": "ما أَفْهَم",
+    "arabizi": "ma afham",
+    "arabiziAlt": [
+      "maa afham",
+      "ma afhem"
+    ],
+    "en": "I do not understand",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "When you cannot follow.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "sa-3eed-law-samaht",
+    "ar": "عِيد لَو سَمَحْت",
+    "arabizi": "3eed law samaht",
+    "arabiziAlt": [
+      "eed law samaht",
+      "3eed lo samaht"
+    ],
+    "en": "Say it again, please",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "عيدي لَو سَمَحْتي",
+        "arabizi": "3eedi law samahti"
+      }
+    },
+    "use": "Asking someone to repeat.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Is 3eed the natural way to ask for a repeat in Riyadh? Some may say eesh or kamil.",
+    "audio": null,
+    "tags": [
+      "language"
+    ]
+  },
+  {
+    "id": "sa-titkallam-ingleezi",
+    "ar": "تِتَكَلَّم إِنْجليزي",
+    "arabizi": "titkallam ingleezi",
+    "arabiziAlt": [
+      "tetkallam ingleezi",
+      "titkallam inglizi",
+      "tetkallam inglizi"
+    ],
+    "en": "Do you speak English?",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "تِتَكَلَّمين إِنْجليزي",
+        "arabizi": "titkallamin ingleezi"
+      }
+    },
+    "use": "Asking if someone speaks English. Said with a question tone.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Vowels in titkallam, and the feminine form.",
+    "audio": null,
+    "tags": [
+      "language",
+      "question"
+    ]
+  }
+]

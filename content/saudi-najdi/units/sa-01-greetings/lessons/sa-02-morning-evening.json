@@ -1,0 +1,133 @@
+{
+  "id": "sa-02-morning-evening",
+  "title": "Morning, evening and welcome",
+  "minutes": 6,
+  "teaches": [
+    "sa-sabah-khair",
+    "sa-sabah-noor",
+    "sa-masa-khair",
+    "sa-masa-noor",
+    "sa-ahlan-wa-sahlan",
+    "sa-ahlain"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-sabah-khair"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-sabah-noor"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sabah-khair",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-masa-khair"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-masa-noor"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-masa-khair",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ahlan-wa-sahlan"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ahlain"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ahlan-wa-sahlan",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-sabah-khair",
+        "sa-sabah-noor",
+        "sa-masa-khair"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-masa-noor",
+        "sa-ahlan-wa-sahlan",
+        "sa-ahlain"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sabah-noor",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-masa-noor",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ahlain",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "A morning at the shop",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-sabah-khair"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-sabah-noor"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ahlan-wa-sahlan"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ahlain"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-sabah-khair",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-masa-noor",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ahlain",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

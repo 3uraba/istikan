@@ -1,20 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Phrase from '../../components/Phrase.astro';
-import { units } from '../../lib/content';
+import { units, dialects } from '../../lib/content';
 const ADDR: Record<string, string> = { m: 'to a man', f: 'to a woman', pl: 'to a group' };
 const SPK: Record<string, string> = { m: 'said by a man', f: 'said by a woman' };
 const bare = (s: string) => s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
 const FORM: Record<string, string> = { m: 'To a man', f: 'Woman', pl: 'To a group' };
 ---
 <Base title="Phrasebook" tab="phrases">
+  <script type="application/json" id="dialects" set:html={JSON.stringify(dialects.map((d) => d.id))} />
   <div class="stack">
     <h1 class="h-xl">Phrasebook</h1>
     <p class="muted small" data-count>Every phrase from the lessons you have done.</p>
     <input class="search" type="search" placeholder="Search in English, Arabizi or Arabic" aria-label="Search phrases" data-search />
     <label class="choice small"><input type="checkbox" data-all /> Show phrases from lessons not done yet</label>
     {units.map((u) => (
-      <section class="stack" data-unit>
+      <section class="stack" data-unit data-dialect={u.dialect}>
         <h2 class="spec">Unit {u.order}: {u.title}</h2>
         <div class="rows">
           {u.phrases.map((p) => (
@@ -39,7 +40,10 @@ const FORM: Record<string, string> = { m: 'To a man', f: 'Woman', pl: 'To a grou
 </Base>
 <script>
   import { load } from '../../lib/store';
+  import { getDialect } from '../../lib/dialect';
   const s = load();
+  const dialect = getDialect(JSON.parse(document.getElementById('dialects')!.textContent!));
+  document.querySelectorAll<HTMLElement>('[data-unit]').forEach((u) => { if (u.dataset.dialect !== dialect) u.remove(); });
   const entries = [...document.querySelectorAll<HTMLElement>('[data-id]')];
   const search = document.querySelector<HTMLInputElement>('[data-search]')!;
   const all = document.querySelector<HTMLInputElement>('[data-all]')!;

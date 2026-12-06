@@ -1,23 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Runner from '../../components/Runner.astro';
-import { allPhrases } from '../../lib/content';
+import { allPhrases, dialectOfPhrase, dialects } from '../../lib/content';
 const bank = Object.fromEntries(allPhrases.map((p) => [p.id, p]));
 ---
 <Base title="Review" bare>
   <Runner title="Daily review" />
-  <script type="application/json" id="data" set:html={JSON.stringify(bank)} />
+  <script type="application/json" id="data" set:html={JSON.stringify({ bank, dialectOf: dialectOfPhrase, ids: dialects.map((d) => d.id) })} />
 </Base>
 <script>
   import { run } from '../../scripts/runner';
   import { load } from '../../lib/store';
   import { dueIds } from '../../lib/srs';
+  import { getDialect } from '../../lib/dialect';
   import type { Phrase, Step } from '../../lib/types';
 
-  const bank: Record<string, Phrase> = JSON.parse(document.getElementById('data')!.textContent!);
+  const d: { bank: Record<string, Phrase>; dialectOf: Record<string, string>; ids: string[] } = JSON.parse(document.getElementById('data')!.textContent!);
+  const bank = d.bank;
+  const dialect = getDialect(d.ids);
+  const mine = (id: string) => !!bank[id] && d.dialectOf[id] === dialect;
   const s = load();
-  const started = Object.keys(s.cards).filter((id) => bank[id]);
-  let ids = dueIds(s.cards).filter((id) => bank[id]).slice(0, 15);
+  const started = Object.keys(s.cards).filter(mine);
+  let ids = dueIds(s.cards).filter(mine).slice(0, 15);
   const extra = new URLSearchParams(location.search).has('all');
   const practising = !ids.length && extra;
   if (practising) ids = started.sort(() => Math.random() - 0.5).slice(0, 15);

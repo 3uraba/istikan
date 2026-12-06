@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { arabiziTable } from '../../lib/content';
+import { dialects } from '../../lib/content';
 import { TARGETS } from '../../lib/progress';
 ---
 <Base title="Settings" tab="settings">
@@ -24,14 +24,26 @@ import { TARGETS } from '../../lib/progress';
       <label class="choice"><input type="checkbox" name="heron" /> <span>Show the heron<br /><span class="xs muted">A small white heron that walks with you, hops when you're right and dozes when you stop.</span></span></label>
       <label class="choice"><input type="checkbox" name="phoneKeyboard" /> <span>Use my phone's Arabic keyboard<br /><span class="xs muted">Off: the app shows its own Arabic keys when you type in Arabic.</span></span></label>
     </section>
-    <section class="stack">
-      <h2 class="h-l">Arabizi letters</h2>
-      <div class="rows">
-        {arabiziTable.map((r) => (
-          <div class="row"><span><span class="row__title">{r.arabizi}</span> <span class="small muted">{r.note}</span></span><span class="ar" lang="ar" dir="rtl">{r.letter}</span></div>
-        ))}
-      </div>
-    </section>
+    {dialects.length > 1 && (
+      <section class="stack" id="course">
+        <h2 class="h-l">Course</h2>
+        <p class="small muted">Which Arabic you are learning on this device. Each course keeps its own lessons and reviews; the daily target and streak count both.</p>
+        <div class="rows" role="radiogroup" aria-label="Course">
+          {dialects.map((d) => <label class="choice"><input type="radio" name="course" value={d.id} /> <span>{d.name}<br /><span class="xs muted">{d.variety}</span></span></label>)}
+        </div>
+        <a class="btn btn--quiet btn--wide" href="/known/">Skip ahead: mark what you already know</a>
+      </section>
+    )}
+    {dialects.map((d) => (
+      <section class="stack" data-arabizi={d.id}>
+        <h2 class="h-l">Arabizi letters{dialects.length > 1 ? `: ${d.short}` : ''}</h2>
+        <div class="rows">
+          {d.arabizi.map((r) => (
+            <div class="row"><span><span class="row__title">{r.arabizi}</span> <span class="small muted">{r.note}</span></span><span class="ar" lang="ar" dir="rtl">{r.letter}</span></div>
+          ))}
+        </div>
+      </section>
+    ))}
     <section class="stack" id="backup">
       <h2 class="h-l">Your progress</h2>
       <p class="small muted" data-acct-guest>You're a guest: progress is saved only in this browser on this device, not to an account. Log in to keep it and use it on your other devices, or save a backup file.</p>
@@ -46,13 +58,18 @@ import { TARGETS } from '../../lib/progress';
     </section>
     <section class="stack">
       <h2 class="h-l">About the content</h2>
-      <p class="small">Iraqi Arabic as spoken in Baghdad. Phrases marked <span class="label label--check">check</span> have not yet been confirmed by a native speaker. <a href="/check/">See the list to send to one</a>.</p>
+      <p class="small">Iraqi Arabic as spoken in Baghdad, and Saudi Arabic as spoken in Riyadh (Najdi). Phrases marked <span class="label label--check">check</span> have not yet been confirmed by a native speaker. <a href="/check/">See the list to send to one</a>.</p>
     </section>
   </div>
 </Base>
 <script>
   import { load, update, save, reset, applySettings, type Show } from '../../lib/store';
   import { accountName } from '../../lib/account';
+  import { getDialect, setDialect } from '../../lib/dialect';
+  const courseIds = [...document.querySelectorAll<HTMLInputElement>('input[name=course]')].map((r) => r.value);
+  const course = getDialect(courseIds);
+  document.querySelectorAll<HTMLInputElement>('input[name=course]').forEach((r) => { r.checked = r.value === course; r.addEventListener('change', () => { setDialect(r.value); location.reload(); }); });
+  document.querySelectorAll<HTMLElement>('[data-arabizi]').forEach((el) => { el.hidden = el.dataset.arabizi !== course; });
   const who = accountName();
   if (who) {
     document.querySelector<HTMLElement>('[data-acct-guest]')!.hidden = true;

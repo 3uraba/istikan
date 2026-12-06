@@ -1,0 +1,105 @@
+{
+  "id": "sa-07-from",
+  "title": "Where you are from",
+  "minutes": 6,
+  "teaches": [
+    "sa-min-wein",
+    "sa-ana-min",
+    "sa-ana-min-riyadh",
+    "sa-ana-min-britaanya",
+    "sa-ana-ingleezi"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-min-wein"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ana-min"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-min-wein",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ana-min-riyadh"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ana-min-britaanya"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ana-min-riyadh",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ana-ingleezi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-min-wein",
+        "sa-ana-min",
+        "sa-ana-min-riyadh",
+        "sa-ana-min-britaanya",
+        "sa-ana-ingleezi"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ana-min",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ana-min-britaanya",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-min-wein",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "At a cafe",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-min-wein"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ana-min-riyadh"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-min-wein"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ana-min-britaanya"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-min-wein"
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ana-min-riyadh"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ana-ingleezi",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

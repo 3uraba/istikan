@@ -1,0 +1,99 @@
+{
+  "id": "sa-08-language",
+  "title": "Your Arabic",
+  "minutes": 6,
+  "teaches": [
+    "sa-atkallam-shwayy",
+    "sa-ma-afham",
+    "sa-3eed-law-samaht",
+    "sa-titkallam-ingleezi"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-atkallam-shwayy"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ma-afham"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-atkallam-shwayy",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3eed-law-samaht"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-titkallam-ingleezi"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3eed-law-samaht",
+      "show": "en"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-atkallam-shwayy",
+        "sa-ma-afham",
+        "sa-3eed-law-samaht",
+        "sa-titkallam-ingleezi"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma-afham",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-titkallam-ingleezi",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-atkallam-shwayy",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "A little Arabic",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-titkallam-ingleezi"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ana-ingleezi"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-atkallam-shwayy"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-3eed-law-samaht"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-atkallam-shwayy"
+    },
+    {
+      "type": "build",
+      "phrase": "sa-3eed-law-samaht"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ma-afham",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

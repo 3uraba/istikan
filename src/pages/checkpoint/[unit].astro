@@ -5,7 +5,7 @@ import Runner from '../../components/Runner.astro';
 import { units, lessonUrl } from '../../lib/content';
 
 export function getStaticPaths() {
-  return units.map((u, i) => ({ params: { unit: u.id }, props: { unit: u, next: units[i + 1] } }));
+  return units.map((u, i) => ({ params: { unit: u.id }, props: { unit: u, next: units[i + 1]?.dialect === u.dialect ? units[i + 1] : undefined } }));
 }
 const { unit, next } = Astro.props;
 const data = {

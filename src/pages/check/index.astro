@@ -1,21 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { units } from '../../lib/content';
-const flagged = units.flatMap((u) => u.phrases.filter((p) => p.check).map((p) => ({ u, p })));
+import { units, dialects } from '../../lib/content';
+const groups = dialects.map((d) => ({ d, flagged: units.filter((u) => u.dialect === d.id).flatMap((u) => u.phrases.filter((p) => p.check).map((p) => ({ u, p }))) }));
 ---
 <Base title="For a native speaker">
   <div class="stack">
     <h1 class="h-xl">For a native speaker</h1>
-    <p class="small">These {flagged.length} phrases need checking by someone who speaks Baghdadi Arabic. For each one: is it right, is it natural, and is the spelling as you would write it? Corrections go in the content files (content/iraqi-baghdadi/units/…/phrases.json), field by field.</p>
     <p class="noprint"><button class="btn btn--quiet" type="button" onclick="print()">Print this list</button></p>
-    <div class="scroll-x"><table class="check">
-      <thead><tr><th>Arabic</th><th>Arabizi</th><th>English</th><th>Question</th></tr></thead>
-      <tbody>
-        {flagged.map(({ p }) => (
-          <tr><td class="ar" lang="ar" dir="rtl">{p.ar}</td><td>{p.arabizi}</td><td>{p.en}</td><td>{p.checkNote}</td></tr>
-        ))}
-      </tbody>
-    </table></div>
+    {groups.map(({ d, flagged }) => (
+      <section class="stack">
+        <h2 class="h-l">{d.name}</h2>
+        <p class="small">These {flagged.length} phrases need checking by someone who speaks {d.variety}. For each one: is it right, is it natural, and is the spelling as you would write it? Corrections go in the content files (content/{d.id}/units/…/phrases.json), field by field.</p>
+        <div class="scroll-x"><table class="check">
+          <thead><tr><th>Arabic</th><th>Arabizi</th><th>English</th><th>Question</th></tr></thead>
+          <tbody>
+            {flagged.map(({ p }) => (
+              <tr><td class="ar" lang="ar" dir="rtl">{p.ar}</td><td>{p.arabizi}</td><td>{p.en}</td><td>{p.checkNote}</td></tr>
+            ))}
+          </tbody>
+        </table></div>
+      </section>
+    ))}
     <p class="small muted">Every other phrase is worth a quick look too: the whole unit is in the phrasebook.</p>
   </div>
 </Base>

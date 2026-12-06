@@ -4,11 +4,11 @@ import Runner from '../../components/Runner.astro';
 import { lessonList, lessonUrl, units } from '../../lib/content';
 
 export function getStaticPaths() {
-  return lessonList.map(({ unit, lesson }, i) => ({ params: { id: lesson.id }, props: { unit, lesson, next: lessonList[i + 1]?.lesson } }));
+  return lessonList.map(({ unit, lesson }, i) => ({ params: { id: lesson.id }, props: { unit, lesson, next: lessonList[i + 1]?.unit.dialect === unit.dialect ? lessonList[i + 1].lesson : undefined } }));
 }
 const { unit, lesson, next } = Astro.props;
 // This unit's phrases plus earlier units', which later lessons may reuse.
-const bank = Object.fromEntries(units.filter((u) => u.order <= unit.order).flatMap((u) => u.phrases).map((p) => [p.id, p]));
+const bank = Object.fromEntries(units.filter((u) => u.dialect === unit.dialect && u.order <= unit.order).flatMap((u) => u.phrases).map((p) => [p.id, p]));
 const data = { steps: lesson.steps, bank, mode: 'lesson', lessonId: lesson.id, teaches: lesson.teaches, nextHref: next ? lessonUrl(next.id) : '/review/', nextLabel: next ? `Next: ${next.title.toLowerCase()}` : 'Go to review' };
 ---
 <Base title={lesson.title} bare>

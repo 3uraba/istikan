@@ -3,12 +3,12 @@
 // answers), the contents of the course on the right. Phones get one column, today first.
 import Base from '../layouts/Base.astro';
 import Glass from '../components/Glass.astro';
-import { units, lessonUrl } from '../lib/content';
+import { units, dialects, lessonUrl } from '../lib/content';
 const course = units.map((u) => ({
-  id: u.id, order: u.order, title: u.title, checkpoint: `/checkpoint/${u.id}/`,
+  id: u.id, dialect: u.dialect, order: u.order, title: u.title, checkpoint: `/checkpoint/${u.id}/`,
   lessons: u.lessonData.map((l, i) => ({ id: l.id, href: lessonUrl(l.id), n: i + 1, name: l.title, minutes: l.minutes, teaches: l.teaches })),
 }));
-const phrases = units.flatMap((u) => u.phrases.map((p) => ({ id: p.id, ar: p.ar, arabizi: p.arabizi, en: p.en, unit: u.id })));
+const phrases = units.flatMap((u) => u.phrases.map((p) => ({ id: p.id, ar: p.ar, arabizi: p.arabizi, en: p.en, unit: u.id, dialect: u.dialect })));
 const first = course[0].lessons[0];
 ---
 <Base tab="learn" wide>
@@ -23,6 +23,9 @@ const first = course[0].lessons[0];
   <div class="spread">
     <section class="today" aria-label="Today">
       <p class="spec" data-date>Today</p>
+      {dialects.length > 1 && (
+        <p class="small course">Learning <strong data-course-name>{dialects[0].name}</strong>. <button class="linkbtn" type="button" data-course-switch>Switch course</button></p>
+      )}
 
       <div class="cup">
         <Glass id="home" />
@@ -67,7 +70,7 @@ const first = course[0].lessons[0];
     <section class="contents" aria-labelledby="h-contents">
       <h2 class="spec" id="h-contents">Contents</h2>
       {units.map((u) => (
-        <section class="unit" data-unit={u.id}>
+        <section class="unit" data-unit={u.id} data-dialect={u.dialect}>
           <p class="unit__h"><span class="h-l">{u.order} · {u.title}</span><span class="spec" data-unit-count>0 of {u.lessonData.length}</span></p>
           <ul class="cando xs muted">{u.canDo.map((c) => <li>{c}</li>)}</ul>
           <ol class="toc">
@@ -78,10 +81,11 @@ const first = course[0].lessons[0];
           </ol>
         </section>
       ))}
+      <p class="small note">Already know some of this? <a href="/known/">Skip ahead</a> by ticking the phrases you know, or a whole unit.</p>
       <p class="xs muted note">Phrases marked <span class="label label--check">check</span> still need a native speaker to confirm them. <a href="/check/">See the list</a>.</p>
     </section>
   </div>
-  <script type="application/json" id="home-data" set:html={JSON.stringify({ course, phrases })} />
+  <script type="application/json" id="home-data" set:html={JSON.stringify({ course, phrases, dialects: dialects.map((d) => ({ id: d.id, name: d.name })) })} />
 </Base>
 
 <style>
@@ -118,6 +122,7 @@ const first = course[0].lessons[0];
   .toc a.is-next .toc__t { color: var(--accent); font-weight: var(--w-strong); }
   .toc__cp .toc__t { font-family: var(--display); font-style: italic; font-variation-settings: 'SOFT' 100; }
   .note { margin-top: var(--s-5); }
+  .linkbtn { background: none; border: 0; padding: 0; min-height: var(--tap); font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 
   @media (min-width: 64rem) { /* check-style-ignore */
     .spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding-top: var(--s-5); }
@@ -131,12 +136,22 @@ const first = course[0].lessons[0];
   import { load, update, isIOS, isStandalone } from '../lib/store';
   import { accountName } from '../lib/account';
   import { dueIds } from '../lib/srs';
+  import { getDialect, setDialect } from '../lib/dialect';
   import { streak, week, dayKey } from '../lib/progress';
 
   type L = { id: string; href: string; n: number; name: string; minutes: number; teaches: string[] };
-  type U = { id: string; order: number; title: string; checkpoint: string; lessons: L[] };
-  type P = { id: string; ar: string; arabizi: string; en: string; unit: string };
-  const { course, phrases } = JSON.parse(document.getElementById('home-data')!.textContent!) as { course: U[]; phrases: P[] };
+  type U = { id: string; dialect: string; order: number; title: string; checkpoint: string; lessons: L[] };
+  type P = { id: string; ar: string; arabizi: string; en: string; unit: string; dialect: string };
+  const data = JSON.parse(document.getElementById('home-data')!.textContent!) as { course: U[]; phrases: P[]; dialects: { id: string; name: string }[] };
+  // One course at a time: this device's choice decides which units, phrases and reviews home shows.
+  const ids = data.dialects.map((d) => d.id);
+  const dialect = getDialect(ids);
+  const course = data.course.filter((u) => u.dialect === dialect);
+  const phrases = data.phrases.filter((p) => p.dialect === dialect);
+  document.querySelectorAll<HTMLElement>('[data-unit]').forEach((el) => { el.hidden = el.dataset.dialect !== dialect; });
+  const cn = document.querySelector('[data-course-name]');
+  if (cn) cn.textContent = data.dialects.find((d) => d.id === dialect)!.name;
+  document.querySelector('[data-course-switch]')?.addEventListener('click', () => { setDialect(ids[(ids.indexOf(dialect) + 1) % ids.length]); location.reload(); });
   const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
   const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const s = load();
@@ -157,7 +172,7 @@ const first = course[0].lessons[0];
     $('[data-unit-count]', sec).textContent = `${done} of ${u.lessons.length}`;
     const cp = s.units[u.id];
     const ca = $(`[data-check="${u.id}"]`, sec);
-    if (cp?.passed) { sec.classList.add('is-passed'); ca.classList.add('is-done'); $('.toc__s', ca).textContent = `passed ${cp.best}/${cp.total}`; }
+    if (cp?.passed) { sec.classList.add('is-passed'); ca.classList.add('is-done'); $('.toc__s', ca).textContent = cp.total ? `passed ${cp.best}/${cp.total}` : 'marked known'; }
     else {
       if (done) $('.toc__s', ca).textContent = cp ? `best ${cp.best}/${cp.total}` : '12 questions';
       if (!next) { next = { unit: u }; ca.classList.add('is-next'); }
@@ -165,11 +180,12 @@ const first = course[0].lessons[0];
   }
 
   // ---- next up ----
-  const due = dueIds(s.cards).length;
+  const mine = new Set(phrases.map((p) => p.id));
+  const due = dueIds(s.cards).filter((id) => mine.has(id)).length;
   const n = next as { unit: U; lesson?: L } | null;
   const btn = $<HTMLAnchorElement>('[data-next]');
   const rev = $<HTMLAnchorElement>('[data-review]');
-  const started = Object.keys(s.lessons).length > 0;
+  const started = course.some((u) => u.lessons.some((l) => s.lessons[l.id]));
   if (n?.lesson) {
     $('[data-next-kicker]').textContent = started ? 'Next' : 'Start here';
     $('[data-next-title]').textContent = n.lesson.name;

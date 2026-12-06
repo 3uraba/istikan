@@ -1,0 +1,17 @@
+{
+  "id": "sa-02-about-you",
+  "order": 2,
+  "title": "About you",
+  "summary": "Say your name, where you are from and how much Arabic you speak.",
+  "canDo": [
+    "Ask someone's name and give yours",
+    "Say where you are from and ask the same",
+    "Say you speak a little Arabic, ask someone to repeat, and ask if they speak English"
+  ],
+  "lessons": [
+    "sa-06-name",
+    "sa-07-from",
+    "sa-08-language",
+    "sa-09-review"
+  ]
+}

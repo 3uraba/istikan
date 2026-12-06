@@ -1,0 +1,415 @@
+[
+  {
+    "id": "sa-abgha",
+    "ar": "أَبْغَى",
+    "arabizi": "abgha",
+    "arabiziAlt": [
+      "abga"
+    ],
+    "en": "I want",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking for something: abgha, then the thing.",
+    "avoid": "",
+    "dialectNote": "Saudi (especially Najdi) for \"I want\".",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "sa-gahwa",
+    "ar": "قَهْوَة",
+    "arabizi": "gahwa",
+    "arabiziAlt": [
+      "qahwa",
+      "gahwah"
+    ],
+    "en": "Coffee",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Coffee, often Saudi coffee, served in small cups.",
+    "avoid": "",
+    "dialectNote": "Najdi turns the Arabic q into g, so gahwa. The spelling is the same.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "drink"
+    ]
+  },
+  {
+    "id": "sa-shahi",
+    "ar": "شاهي",
+    "arabizi": "shaahi",
+    "arabiziAlt": [
+      "shahi",
+      "shay",
+      "shaay"
+    ],
+    "en": "Tea",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Tea, usually sweet and strong.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Najdi says shaahi; shay is also heard. Which is more natural in Riyadh?",
+    "audio": null,
+    "tags": [
+      "drink"
+    ]
+  },
+  {
+    "id": "sa-mai",
+    "ar": "مَيّ",
+    "arabizi": "mai",
+    "arabiziAlt": [
+      "may",
+      "maay"
+    ],
+    "en": "Water",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Plain water.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Najdi mai, other regions say mooya or maay. Confirm for Riyadh.",
+    "audio": null,
+    "tags": [
+      "drink"
+    ]
+  },
+  {
+    "id": "sa-abgha-gahwa",
+    "ar": "أَبْغَى قَهْوَة",
+    "arabizi": "abgha gahwa",
+    "arabiziAlt": [
+      "abga gahwa",
+      "abgha qahwa"
+    ],
+    "en": "I want coffee",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "A first order. Add law samaht to be polite.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "sa-abgha-mai",
+    "ar": "أَبْغَى مَيّ",
+    "arabizi": "abgha mai",
+    "arabiziAlt": [
+      "abga mai",
+      "abgha may"
+    ],
+    "en": "I want water",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking for water.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "sa-bikam-hatha",
+    "ar": "بِكَم هَذا",
+    "arabizi": "bikam hatha",
+    "arabiziAlt": [
+      "bikam haatha",
+      "bkam hatha"
+    ],
+    "en": "How much is this?",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking a price in a shop.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "shopping",
+      "question"
+    ]
+  },
+  {
+    "id": "sa-ghaali",
+    "ar": "غالي",
+    "arabizi": "ghaali",
+    "arabiziAlt": [
+      "8aali",
+      "ghali"
+    ],
+    "en": "Expensive",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Said about a price. You can say it to bargain, gently.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "sa-rakhees",
+    "ar": "رَخيص",
+    "arabizi": "rakhees",
+    "arabiziAlt": [
+      "5ees",
+      "rakhis",
+      "5akhees"
+    ],
+    "en": "Cheap",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Cheap, or good value.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "sa-ma-feeh-mushkila",
+    "ar": "ما فيه مُشْكِلَة",
+    "arabizi": "ma feeh mushkila",
+    "arabiziAlt": [
+      "ma fee mushkila",
+      "maa feeh mushkila",
+      "ma fi mushkila"
+    ],
+    "en": "No problem",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Reassuring someone, or answering \"is that okay?\".",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-il-hisaab",
+    "ar": "الحِساب لَو سَمَحْت",
+    "arabizi": "il-7isaab law samaht",
+    "arabiziAlt": [
+      "alhisab law samaht",
+      "il7isab law samaht",
+      "el7isaab law samaht"
+    ],
+    "en": "The bill, please",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking for the bill in a restaurant or cafe.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "restaurant"
+    ]
+  },
+  {
+    "id": "sa-wein-il-hammam",
+    "ar": "وَين الحَمّام",
+    "arabizi": "wein il-7ammam",
+    "arabiziAlt": [
+      "wein il7ammam",
+      "wayn il-hammam",
+      "wein el-7ammam"
+    ],
+    "en": "Where is the bathroom?",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking for the toilet.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place",
+      "question"
+    ]
+  },
+  {
+    "id": "sa-yameen",
+    "ar": "يَمين",
+    "arabizi": "yameen",
+    "arabiziAlt": [
+      "yamin",
+      "yimeen"
+    ],
+    "en": "Right",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Giving or following directions.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "directions"
+    ]
+  },
+  {
+    "id": "sa-yasaar",
+    "ar": "يَسار",
+    "arabizi": "yasaar",
+    "arabiziAlt": [
+      "yasar"
+    ],
+    "en": "Left",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Giving or following directions.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Some Saudi speakers say shimaal for left. Which is more natural in Riyadh?",
+    "audio": null,
+    "tags": [
+      "directions"
+    ]
+  },
+  {
+    "id": "sa-dughri",
+    "ar": "دُغْري",
+    "arabizi": "dughri",
+    "arabiziAlt": [
+      "dughry",
+      "dugri"
+    ],
+    "en": "Straight ahead",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Directions: keep going straight.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Spelling and whether Riyadh says dughri or a different word for straight.",
+    "audio": null,
+    "tags": [
+      "directions"
+    ]
+  },
+  {
+    "id": "sa-gareeb",
+    "ar": "قَريب",
+    "arabizi": "gareeb",
+    "arabiziAlt": [
+      "qareeb",
+      "gariib"
+    ],
+    "en": "Near",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Close by.",
+    "avoid": "",
+    "dialectNote": "Najdi says g where the spelling has q.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "directions"
+    ]
+  },
+  {
+    "id": "sa-ba3eed",
+    "ar": "بَعيد",
+    "arabizi": "ba3eed",
+    "arabiziAlt": [
+      "baeed",
+      "ba3id"
+    ],
+    "en": "Far",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Far away.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "directions"
+    ]
+  }
+]

@@ -1,0 +1,143 @@
+{
+  "id": "sa-10-want",
+  "title": "I want",
+  "minutes": 6,
+  "teaches": [
+    "sa-abgha",
+    "sa-gahwa",
+    "sa-shahi",
+    "sa-mai",
+    "sa-abgha-gahwa",
+    "sa-abgha-mai"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-abgha"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-gahwa"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abgha",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-shahi"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mai"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-shahi",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-abgha-gahwa"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-abgha-mai"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abgha-gahwa",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-abgha",
+        "sa-gahwa",
+        "sa-shahi"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-mai",
+        "sa-abgha-gahwa",
+        "sa-abgha-mai"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-gahwa",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mai",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abgha-mai",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Ordering",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-hala"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-abgha-gahwa"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-tamam"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-abgha-mai"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-abgha-gahwa",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-abgha-mai",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-gahwa",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-abgha",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

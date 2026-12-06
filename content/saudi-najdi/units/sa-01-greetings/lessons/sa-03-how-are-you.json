@@ -1,0 +1,137 @@
+{
+  "id": "sa-03-how-are-you",
+  "title": "How are you",
+  "minutes": 6,
+  "teaches": [
+    "sa-shlonak",
+    "sa-weesh-akhbarak",
+    "sa-alhamdulillah",
+    "sa-tamam",
+    "sa-w-inta",
+    "sa-allah-yisalmak"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-shlonak"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-weesh-akhbarak"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-shlonak",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-alhamdulillah"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-tamam"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-alhamdulillah",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-w-inta"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-allah-yisalmak"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-w-inta",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-shlonak",
+        "sa-weesh-akhbarak",
+        "sa-alhamdulillah"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-tamam",
+        "sa-w-inta",
+        "sa-allah-yisalmak"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-weesh-akhbarak",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-tamam",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-allah-yisalmak",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Two friends meet",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-marhaba"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-marhabtein"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-shlonak"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-alhamdulillah"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-w-inta"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-tamam"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-weesh-akhbarak",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-tamam",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-shlonak",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "sa-01-hello",
+  "title": "Hello",
+  "minutes": 6,
+  "teaches": [
+    "sa-salam",
+    "sa-salam-reply",
+    "sa-marhaba",
+    "sa-marhabtein",
+    "sa-hala",
+    "sa-hala-wallah"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-salam"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-salam-reply"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-salam",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-marhaba"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-marhabtein"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-marhaba",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-hala"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-hala-wallah"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-hala",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-salam",
+        "sa-salam-reply",
+        "sa-marhaba"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-marhabtein",
+        "sa-hala",
+        "sa-hala-wallah"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-salam-reply",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-marhabtein",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-hala-wallah",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Meeting a neighbour",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-salam"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-salam-reply"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-hala-wallah"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-hala-wallah",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-marhaba",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-hala",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "iraqi-baghdadi",
   "name": "Iraqi Arabic",
+  "short": "Iraqi",
   "variety": "Baghdadi (Muslim Baghdadi, gilit)",
   "direction": "rtl",
   "units": [

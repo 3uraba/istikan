@@ -1,0 +1,71 @@
+---
+// Skip ahead: tick the phrases you already know, or mark a whole unit known. Known phrases get a review card
+// (back in 8 days) rather than being trusted blindly; lessons whose phrases are all known count as tested out.
+import Base from '../../layouts/Base.astro';
+import Phrase from '../../components/Phrase.astro';
+import { units, dialects } from '../../lib/content';
+const data = units.map((u) => ({ id: u.id, lessons: u.lessonData.map((l) => ({ id: l.id, teaches: l.teaches })), phrases: u.phrases.map((p) => ({ id: p.id })) }));
+---
+<Base title="Skip ahead">
+  <div class="stack-l">
+    <div class="stack">
+      <h1 class="h-xl">Skip ahead</h1>
+      <p class="muted small">Tick the phrases you already know and they won't be taught again. Each one comes back in review after 8 days to check it. A wrong answer there puts it back to the start, so a wrong tick costs nothing.</p>
+      <p class="small" role="status" data-msg></p>
+    </div>
+    {units.map((u) => (
+      <section class="stack" data-unit={u.id} data-dialect={u.dialect}>
+        <p class="unit__h"><span class="h-l">{dialects.length > 1 ? `${dialects.find((d) => d.id === u.dialect)!.short} · ` : ''}{u.order} · {u.title}</span></p>
+        <button class="btn btn--quiet" type="button" data-whole>I know this whole unit</button>
+        <div class="rows">
+          {u.phrases.map((p) => (
+            <label class="choice"><input type="checkbox" value={p.id} data-phrase /> <span><Phrase p={p} /></span></label>
+          ))}
+        </div>
+      </section>
+    ))}
+    <div class="stack"><button class="btn btn--accent btn--wide" type="button" data-save>Mark ticked phrases as known</button><a class="btn btn--quiet btn--wide" href="/">Back to lessons</a></div>
+    <script type="application/json" id="known-data" set:html={JSON.stringify({ data, dialects: dialects.map((d) => d.id) })} />
+  </div>
+</Base>
+<script>
+  import { load, update } from '../../lib/store';
+  import { getDialect } from '../../lib/dialect';
+  import { markKnown, markUnitKnown } from '../../lib/known';
+
+  type D = { id: string; lessons: { id: string; teaches: string[] }[]; phrases: { id: string }[] };
+  const { data, dialects } = JSON.parse(document.getElementById('known-data')!.textContent!) as { data: D[]; dialects: string[] };
+  const dialect = getDialect(dialects);
+  const msg = document.querySelector('[data-msg]')!;
+  document.querySelectorAll<HTMLElement>('[data-unit]').forEach((u) => { if (u.dataset.dialect !== dialect) u.remove(); });
+
+  // Phrases that already have a card are shown ticked and locked: they are known or learned.
+  const draw = () => {
+    const s = load();
+    document.querySelectorAll<HTMLInputElement>('[data-phrase]').forEach((c) => { if (s.cards[c.value]) { c.checked = true; c.disabled = true; } });
+    document.querySelectorAll<HTMLElement>('[data-unit]').forEach((u) => {
+      const left = [...u.querySelectorAll<HTMLInputElement>('[data-phrase]')].some((c) => !c.disabled);
+      u.querySelector<HTMLButtonElement>('[data-whole]')!.hidden = !left && !!s.units[u.dataset.unit!]?.passed;
+    });
+  };
+  draw();
+
+  document.querySelector('[data-save]')!.addEventListener('click', () => {
+    const ticked = [...document.querySelectorAll<HTMLInputElement>('[data-phrase]:checked:not(:disabled)')].map((c) => c.value);
+    if (!ticked.length) { msg.textContent = 'Tick at least one phrase first.'; return; }
+    const lessons = data.flatMap((u) => u.lessons);
+    let added = 0;
+    update((s) => { added = markKnown(s, ticked, lessons); });
+    msg.textContent = `${added} phrase${added === 1 ? '' : 's'} marked as known.`;
+    draw();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-whole]').forEach((b) => b.addEventListener('click', () => {
+    const sec = b.closest<HTMLElement>('[data-unit]')!;
+    const u = data.find((x) => x.id === sec.dataset.unit)!;
+    if (!confirm('Mark every phrase in this unit as known and skip its lessons? Review will still check them after 8 days.')) return;
+    update((s) => { markUnitKnown(s, u.id, u.lessons, u.phrases); });
+    msg.textContent = 'Unit marked as known. Its checkpoint is still there if you want to test yourself.';
+    draw();
+  }));
+</script>

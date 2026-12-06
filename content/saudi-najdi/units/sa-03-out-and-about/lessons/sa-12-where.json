@@ -1,0 +1,137 @@
+{
+  "id": "sa-12-where",
+  "title": "Where is it",
+  "minutes": 6,
+  "teaches": [
+    "sa-wein-il-hammam",
+    "sa-yameen",
+    "sa-yasaar",
+    "sa-dughri",
+    "sa-gareeb",
+    "sa-ba3eed"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-wein-il-hammam"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yameen"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-wein-il-hammam",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yasaar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-dughri"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yasaar",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-gareeb"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ba3eed"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-gareeb",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-wein-il-hammam",
+        "sa-yameen",
+        "sa-yasaar"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-dughri",
+        "sa-gareeb",
+        "sa-ba3eed"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yameen",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-dughri",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ba3eed",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Asking the way",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-wein-il-hammam"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-dughri"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-yameen"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-gareeb"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ya3teek-il-3afya"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-wein-il-hammam",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-yameen",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-yasaar",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+[
+  {
+    "id": "sa-salam",
+    "ar": "السَّلامُ عَلَيْكُمْ",
+    "arabizi": "as-salamu 3alaykum",
+    "arabiziAlt": [
+      "assalamu alaykum",
+      "salam alaykum",
+      "salamu 3alaykum"
+    ],
+    "en": "Peace be upon you (hello)",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The standard greeting to anyone, any time of day. Say it when you arrive, walk into a shop, or meet someone.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-salam-reply",
+    "ar": "وَعَلَيْكُمُ السَّلام",
+    "arabizi": "w 3alaykum is-salam",
+    "arabiziAlt": [
+      "wa alaykum assalam",
+      "wa 3alaykum issalam",
+      "w alaykum is-salam"
+    ],
+    "en": "And peace upon you (the reply)",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The reply to as-salamu 3alaykum, always.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting",
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-marhaba",
+    "ar": "مَرْحَبا",
+    "arabizi": "marhaba",
+    "arabiziAlt": [],
+    "en": "Hello (neutral)",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "A friendly hello for anyone.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-marhabtein",
+    "ar": "مَرْحَبْتَيْن",
+    "arabizi": "marhabtein",
+    "arabiziAlt": [
+      "marhabtayn",
+      "marhabtain"
+    ],
+    "en": "Hello back (warm reply)",
+    "literal": "two hellos",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The warm answer to marhaba: literally \"two hellos\".",
+    "avoid": "",
+    "dialectNote": "The Gulf way of answering a hello with a bigger one.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting",
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-hala",
+    "ar": "هَلا",
+    "arabizi": "hala",
+    "arabiziAlt": [],
+    "en": "Hi (casual)",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "The everyday informal hello with friends and shopkeepers.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-hala-wallah",
+    "ar": "هَلا وَاللَّه",
+    "arabizi": "hala wallah",
+    "arabiziAlt": [
+      "hala walla"
+    ],
+    "en": "Hi there, great to see you",
+    "literal": "hi, by God",
+    "addressee": null,
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "Warm hello or reply among friends.",
+    "avoid": "",
+    "dialectNote": "The wallah adds warmth, it is not a religious statement here.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-sabah-khair",
+    "ar": "صَباح الخَيْر",
+    "arabizi": "sabah il-kheir",
+    "arabiziAlt": [
+      "sabah il-khair",
+      "sabaah il-kheir"
+    ],
+    "en": "Good morning",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Until about midday.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-sabah-noor",
+    "ar": "صَباح النُّور",
+    "arabizi": "sabah in-noor",
+    "arabiziAlt": [
+      "sabaah in-noor"
+    ],
+    "en": "Good morning (the reply)",
+    "literal": "morning of light",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Reply to sabah il-kheir.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting",
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-masa-khair",
+    "ar": "مَساء الخَيْر",
+    "arabizi": "masa il-kheir",
+    "arabiziAlt": [
+      "masaa il-kheir",
+      "masa il-khair"
+    ],
+    "en": "Good evening",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "From the afternoon onwards.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-masa-noor",
+    "ar": "مَساء النُّور",
+    "arabizi": "masa in-noor",
+    "arabiziAlt": [
+      "masaa in-noor"
+    ],
+    "en": "Good evening (the reply)",
+    "literal": "evening of light",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Reply to masa il-kheir.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting",
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-ahlan-wa-sahlan",
+    "ar": "أَهْلًا وَسَهْلًا",
+    "arabizi": "ahlan w sahlan",
+    "arabiziAlt": [
+      "ahlan wa sahlan",
+      "ahlan wasahlan"
+    ],
+    "en": "Welcome",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Welcoming a guest or answering a hello politely.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-ahlain",
+    "ar": "أَهْلَيْن",
+    "arabizi": "ahlain",
+    "arabiziAlt": [
+      "ahlayn",
+      "ahlein"
+    ],
+    "en": "Hi, welcome (short)",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "A short, warm \"hello and welcome\", often the reply when someone greets you.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Common in Gulf and Najdi speech. Check it is natural to say first as well as in reply, and the spelling.",
+    "audio": null,
+    "tags": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "sa-shlonak",
+    "ar": "شْلونَك",
+    "arabizi": "shlonak",
+    "arabiziAlt": [
+      "shloonak"
+    ],
+    "en": "How are you?",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "شْلونِك",
+        "arabizi": "shlonich"
+      }
+    },
+    "use": "The everyday question after a greeting.",
+    "avoid": "",
+    "dialectNote": "Iraqi uses shlonak too. To a woman Najdi often says -ich (shlonich); some speakers say -ik.",
+    "check": true,
+    "checkNote": "Feminine ending: -ich or -ik? Which does a Riyadh speaker use?",
+    "audio": null,
+    "tags": [
+      "greeting",
+      "question"
+    ]
+  },
+  {
+    "id": "sa-weesh-akhbarak",
+    "ar": "وِيش أَخْبارَك",
+    "arabizi": "weesh akhbarak",
+    "arabiziAlt": [
+      "wish akhbarak",
+      "eesh akhbarak",
+      "weesh akhbaarak"
+    ],
+    "en": "What is your news? (how are you)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "informal",
+    "forms": {
+      "f": {
+        "ar": "وِيش أَخْبارِك",
+        "arabizi": "weesh akhbarich"
+      }
+    },
+    "use": "Casual follow-up to a greeting, like \"what's up\".",
+    "avoid": "",
+    "dialectNote": "weesh (what) is Saudi. Iraqi says shaku maku.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting",
+      "question"
+    ]
+  },
+  {
+    "id": "sa-alhamdulillah",
+    "ar": "الحَمْدُ لِلَّه",
+    "arabizi": "il-7amdulillah",
+    "arabiziAlt": [
+      "alhamdulillah",
+      "el7amdulillah",
+      "il-7amdillah"
+    ],
+    "en": "Praise God (I am well)",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The usual answer to how are you, and for good news.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting",
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-tamam",
+    "ar": "تَمام",
+    "arabizi": "tamam",
+    "arabiziAlt": [],
+    "en": "Fine, good",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Short answer to how are you, or \"okay, understood\".",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-w-inta",
+    "ar": "وَإِنْتَ",
+    "arabizi": "w inta",
+    "arabiziAlt": [
+      "wa inta"
+    ],
+    "en": "And you?",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "وَإِنْتِي",
+        "arabizi": "w inti"
+      }
+    },
+    "use": "Turn the question back.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "question"
+    ]
+  },
+  {
+    "id": "sa-allah-yisalmak",
+    "ar": "الله يِسَلِّمَك",
+    "arabizi": "allah yisalmak",
+    "arabiziAlt": [
+      "allah yisallimak",
+      "allah yeslamak"
+    ],
+    "en": "God keep you well (thanks)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "الله يِسَلِّمِك",
+        "arabizi": "allah yisalmich"
+      }
+    },
+    "use": "A warm reply to thanks, a compliment or a kind question.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Vowels in yisalmak, and feminine -ich or -ik.",
+    "audio": null,
+    "tags": [
+      "reply",
+      "thanks"
+    ]
+  },
+  {
+    "id": "sa-shukran",
+    "ar": "شُكْراً",
+    "arabizi": "shukran",
+    "arabiziAlt": [],
+    "en": "Thank you",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Works anywhere.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "thanks"
+    ]
+  },
+  {
+    "id": "sa-3afwan",
+    "ar": "عَفْواً",
+    "arabizi": "3afwan",
+    "arabiziAlt": [
+      "afwan"
+    ],
+    "en": "You are welcome",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Reply to shukran.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "thanks",
+      "reply"
+    ]
+  },
+  {
+    "id": "sa-law-samaht",
+    "ar": "لَو سَمَحْت",
+    "arabizi": "law samaht",
+    "arabiziAlt": [
+      "lo samaht"
+    ],
+    "en": "Excuse me, please",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "لَو سَمَحْتي",
+        "arabizi": "law samahti"
+      }
+    },
+    "use": "Getting attention (a waiter, a stranger) and asking for something politely.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "politeness"
+    ]
+  },
+  {
+    "id": "sa-ya3teek-il-3afya",
+    "ar": "يَعْطيك العافِيَة",
+    "arabizi": "ya3teek il-3afya",
+    "arabiziAlt": [
+      "yaatik il-afya",
+      "ya3teek il3afya",
+      "ya3teek il-3afiya"
+    ],
+    "en": "Thank you for your effort",
+    "literal": "may He give you health",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "يَعْطيك العافِيَة",
+        "arabizi": "ya3teek il-3afya"
+      }
+    },
+    "use": "Said to someone who has just done work for you or is working: a waiter, a driver, a colleague.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "thanks"
+    ]
+  },
+  {
+    "id": "sa-ma3a-salama",
+    "ar": "مَعَ السَّلامَة",
+    "arabizi": "ma3a is-salama",
+    "arabiziAlt": [
+      "maa is-salama",
+      "ma3a issalama"
+    ],
+    "en": "Goodbye",
+    "literal": "with safety",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The standard goodbye.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "goodbye"
+    ]
+  },
+  {
+    "id": "sa-fi-aman-illah",
+    "ar": "فِي أَمانِ الله",
+    "arabizi": "fi aman illah",
+    "arabiziAlt": [
+      "fi amaan allah",
+      "fi aman allah"
+    ],
+    "en": "Goodbye (in God's keeping)",
+    "literal": "in the safety of God",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "A warm goodbye, also the reply to ma3a is-salama.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "goodbye",
+      "reply"
+    ]
+  }
+]

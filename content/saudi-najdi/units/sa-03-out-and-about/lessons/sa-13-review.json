@@ -1,0 +1,98 @@
+{
+  "id": "sa-13-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-abgha",
+        "sa-gahwa",
+        "sa-ghaali",
+        "sa-gareeb"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-bikam-hatha",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-wein-il-hammam",
+      "show": "en"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-mai",
+        "sa-yameen",
+        "sa-dughri",
+        "sa-rakhees"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abgha-mai",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma-feeh-mushkila",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "A cafe, start to finish",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-abgha-gahwa"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ma-feeh-mushkila"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-il-hisaab"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shukran"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-3afwan"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-abgha-gahwa",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-gahwa",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ba3eed",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "sa-05-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-hala",
+        "sa-shlonak",
+        "sa-shukran",
+        "sa-ma3a-salama"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-salam-reply",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-weesh-akhbarak",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-sabah-noor",
+        "sa-masa-khair",
+        "sa-ahlan-wa-sahlan",
+        "sa-tamam"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-fi-aman-illah",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-allah-yisalmak",
+      "show": "en"
+    },
+    {
+      "type": "dialogue",
+      "title": "A whole conversation",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-salam"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-salam-reply"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shlonak"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-alhamdulillah"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-tamam"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ma3a-salama"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-fi-aman-illah"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-sabah-khair",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-marhaba",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-shukran",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

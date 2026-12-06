@@ -2,10 +2,12 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { checkArabizi, checkArabic, normArabizi, normArabic, looseArabizi } from '../src/lib/match';
 
-const root = 'content/iraqi-baghdadi/units';
-const phrases = fs.readdirSync(root).flatMap((u) => JSON.parse(fs.readFileSync(`${root}/${u}/phrases.json`, 'utf8')));
+// One list per dialect: phrases only have to look different from others in the same course.
+const byDialect = fs.readdirSync('content').filter((d) => fs.existsSync(`content/${d}/dialect.json`)).map((d) => ({
+  d, phrases: fs.readdirSync(`content/${d}/units`).flatMap((u) => JSON.parse(fs.readFileSync(`content/${d}/units/${u}/phrases.json`, 'utf8'))),
+}));
 
-describe('every phrase against the marker', () => {
+describe.each(byDialect)('every phrase against the marker: $d', ({ phrases }) => {
   it('every phrase accepts its own Arabizi, listed spellings and Arabic', () => {
     for (const p of phrases) {
       for (const a of [p.arabizi, ...p.arabiziAlt]) expect(checkArabizi(a, p).result, `${p.id}: ${a}`).toBe('right');

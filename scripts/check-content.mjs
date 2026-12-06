@@ -18,6 +18,10 @@ const PHRASE_KEYS = ['id', 'ar', 'arabizi', 'arabiziAlt', 'en', 'literal', 'addr
 const STEP_TYPES = { teach: 15, choose: 15, match: 35, build: 30, type: 30, listen: 15, pattern: 20, dialogue: 0 };
 const MAX_SECONDS = 10 * 60;
 
+// Progress is one record shared by every dialect, so ids must never repeat across them (nor across units).
+const allIds = new Map();
+const lessonIds = new Map();
+const unitIds = new Map();
 for (const dialect of fs.readdirSync(ROOT)) {
   const ddir = path.join(ROOT, dialect);
   if (!fs.statSync(ddir).isDirectory()) continue;
@@ -26,9 +30,7 @@ for (const dialect of fs.readdirSync(ROOT)) {
   if (!d) continue;
   if (d.id !== dialect) err(dfile, `id "${d.id}" should match folder "${dialect}"`);
   const audioDir = path.join(ddir, 'audio');
-  const allIds = new Map();
   const prior = new Map(); // phrases from earlier units: already taught, so later lessons may reuse them
-  const lessonIds = new Map(); // lesson ids are URLs and progress keys, so they must be unique across units
 
   for (const unitId of d.units ?? []) {
     const udir = path.join(ddir, 'units', unitId);
@@ -37,6 +39,8 @@ for (const dialect of fs.readdirSync(ROOT)) {
     const u = read(ufile);
     if (!u) continue;
     if (u.id !== unitId) err(ufile, `id should be "${unitId}"`);
+    if (unitIds.has(unitId)) err(ufile, `unit id "${unitId}" is also used in ${unitIds.get(unitId)}`);
+    unitIds.set(unitId, dialect);
     for (const k of ['title', 'summary']) if (typeof u[k] !== 'string' || !u[k]) err(ufile, `missing ${k}`);
     if (!Array.isArray(u.canDo) || u.canDo.length < 2 || u.canDo.some((c) => typeof c !== 'string' || !c)) err(ufile, 'canDo needs 2 or more "you can..." lines');
 

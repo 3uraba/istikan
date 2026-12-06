@@ -1,0 +1,147 @@
+{
+  "id": "sa-04-thanks-goodbye",
+  "title": "Thanks and goodbye",
+  "minutes": 6,
+  "teaches": [
+    "sa-shukran",
+    "sa-3afwan",
+    "sa-law-samaht",
+    "sa-ya3teek-il-3afya",
+    "sa-ma3a-salama",
+    "sa-fi-aman-illah"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-shukran"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3afwan"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-shukran",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-law-samaht"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ya3teek-il-3afya"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-law-samaht",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ma3a-salama"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-fi-aman-illah"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma3a-salama",
+      "show": "ar"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-shukran",
+        "sa-3afwan",
+        "sa-law-samaht"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ya3teek-il-3afya",
+        "sa-ma3a-salama",
+        "sa-fi-aman-illah"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3afwan",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ya3teek-il-3afya",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-fi-aman-illah",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "At a cafe counter",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-hala"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shukran"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-3afwan"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ma3a-salama"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-fi-aman-illah"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ya3teek-il-3afya",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-law-samaht",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-shukran",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-3afwan",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "saudi-najdi",
+  "name": "Saudi Arabic",
+  "short": "Saudi",
+  "variety": "Najdi (Riyadh)",
+  "direction": "rtl",
+  "units": [
+    "sa-01-greetings",
+    "sa-02-about-you",
+    "sa-03-out-and-about"
+  ],
+  "arabizi": [
+    {
+      "letter": "ء",
+      "arabizi": "2",
+      "note": "glottal stop, the catch in uh-oh"
+    },
+    {
+      "letter": "ع",
+      "arabizi": "3",
+      "note": "squeezed sound from the throat"
+    },
+    {
+      "letter": "خ",
+      "arabizi": "kh / 5",
+      "note": "like Scottish loch"
+    },
+    {
+      "letter": "ط",
+      "arabizi": "6",
+      "note": "heavy t"
+    },
+    {
+      "letter": "ح",
+      "arabizi": "7",
+      "note": "breathy h from the throat"
+    },
+    {
+      "letter": "ص",
+      "arabizi": "9",
+      "note": "heavy s"
+    },
+    {
+      "letter": "غ",
+      "arabizi": "gh / 8",
+      "note": "gargled r, like French r"
+    },
+    {
+      "letter": "ق",
+      "arabizi": "g",
+      "note": "Najdi g: written ق but said like the g in go (gahwa for قهوة). Also written q."
+    },
+    {
+      "letter": "ك",
+      "arabizi": "k / ch",
+      "note": "k, but next to a front vowel many Najdi speakers say ch (see the feminine you: -ich)"
+    }
+  ]
+}

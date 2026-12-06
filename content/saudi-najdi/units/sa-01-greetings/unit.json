@@ -1,0 +1,18 @@
+{
+  "id": "sa-01-greetings",
+  "order": 1,
+  "title": "Greetings",
+  "summary": "Say hello and goodbye, ask how someone is, and say thank you the Saudi way.",
+  "canDo": [
+    "Greet someone and answer a greeting, morning or evening",
+    "Ask how someone is and say how you are",
+    "Thank people, ask politely and say goodbye"
+  ],
+  "lessons": [
+    "sa-01-hello",
+    "sa-02-morning-evening",
+    "sa-03-how-are-you",
+    "sa-04-thanks-goodbye",
+    "sa-05-review"
+  ]
+}

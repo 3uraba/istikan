@@ -17,6 +17,8 @@ Live: https://istikan.y3uraba.workers.dev (install it from the browser's share o
 - Works offline once opened (service worker). Progress is stored on the device and works without an account; Settings can save or load a backup file.
 - Optional account (username and password, no email): log in on each device and progress is merged and kept the same everywhere. Guests can use everything, but their progress stays in that browser only.
 
+- Two courses: Iraqi (Baghdadi) and Saudi (Najdi). Switch in Settings or on home. Already know something? Skip ahead (`/known/`) by phrase or whole unit.
+
 ## Accounts
 
 - `worker/index.ts` is a Cloudflare Worker that only answers `/api/*` (signup, login, logout, me, sync); every page is a static file. Accounts and progress are in a D1 database (`istikan`, binding `DB`); the Worker creates its tables on first use.

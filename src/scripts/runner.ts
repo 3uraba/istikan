@@ -170,7 +170,7 @@ export function run(o: Opts) {
     const pool = shuffle(others).sort((a, b) => rank(a) - rank(b));
     const optIds = 'options' in step && step.options ? step.options : pool.slice(0, 3).map((q) => q.id);
     const options = shuffle([p, ...optIds.map((id) => o.bank[id])]);
-    const prompt = show === 'en' ? 'Which is this in Iraqi Arabic?' : show === 'audio' ? 'Listen. What does it mean?' : 'What does this mean?';
+    const prompt = show === 'en' ? 'Which is this in Arabic?' : show === 'audio' ? 'Listen. What does it mean?' : 'What does this mean?';
     const shown = show === 'en' ? h('p', { class: 'h-l' }, p.en)
       : show === 'audio' ? audioBtn(p)
       : phraseEl(p, { big: true, en: false, only: show === 'arabizi' ? 'arabizi' : undefined, tuck: show === 'ar' });
@@ -256,7 +256,7 @@ export function run(o: Opts) {
       });
       bank.append(src);
     }
-    stage.replaceChildren(h('p', { class: 'prompt' }, 'Build this in Iraqi Arabic'), h('p', { class: 'h-l' }, p.en), answer, bank);
+    stage.replaceChildren(h('p', { class: 'prompt' }, 'Build this in Arabic'), h('p', { class: 'h-l' }, p.en), answer, bank);
   }
 
   function type(step: Extract<Step, { type: 'type' }>) {

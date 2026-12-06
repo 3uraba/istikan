@@ -1,0 +1,125 @@
+{
+  "id": "sa-06-name",
+  "title": "Your name",
+  "minutes": 6,
+  "teaches": [
+    "sa-weesh-ismak",
+    "sa-ismi",
+    "sa-tsharrafna",
+    "sa-ish-sharaf-li",
+    "sa-allah-yhayyeek"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-weesh-ismak"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ismi"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-weesh-ismak",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-tsharrafna"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ish-sharaf-li"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-tsharrafna",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-allah-yhayyeek"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-weesh-ismak",
+        "sa-ismi",
+        "sa-tsharrafna",
+        "sa-ish-sharaf-li",
+        "sa-allah-yhayyeek"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ismi",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ish-sharaf-li",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-weesh-ismak",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Being introduced",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-salam"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-salam-reply"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-weesh-ismak"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ismi"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-tsharrafna"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ish-sharaf-li"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-weesh-ismak",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ish-sharaf-li",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ismi",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "sa-11-price",
+  "title": "Prices and the bill",
+  "minutes": 6,
+  "teaches": [
+    "sa-bikam-hatha",
+    "sa-ghaali",
+    "sa-rakhees",
+    "sa-ma-feeh-mushkila",
+    "sa-il-hisaab"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-bikam-hatha"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ghaali"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-bikam-hatha",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-rakhees"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ma-feeh-mushkila"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-rakhees",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-hisaab"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-bikam-hatha",
+        "sa-ghaali",
+        "sa-rakhees",
+        "sa-ma-feeh-mushkila",
+        "sa-il-hisaab"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ghaali",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma-feeh-mushkila",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-bikam-hatha",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "In a shop",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-bikam-hatha"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ghaali"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ma-feeh-mushkila"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-bikam-hatha",
+      "extra": [
+        {
+          "ar": "مِن",
+          "arabizi": "min"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-il-hisaab"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-rakhees",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ghaali",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

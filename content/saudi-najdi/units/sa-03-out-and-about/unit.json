@@ -1,0 +1,17 @@
+{
+  "id": "sa-03-out-and-about",
+  "order": 3,
+  "title": "Out and about",
+  "summary": "Order a drink, ask a price, ask for the bill and find your way.",
+  "canDo": [
+    "Order coffee, tea or water",
+    "Ask how much something is and say it is expensive or cheap",
+    "Ask where the bathroom is and understand left, right, straight, near and far"
+  ],
+  "lessons": [
+    "sa-10-want",
+    "sa-11-price",
+    "sa-12-where",
+    "sa-13-review"
+  ]
+}

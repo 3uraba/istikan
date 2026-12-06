@@ -1,0 +1,100 @@
+{
+  "id": "sa-09-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ismi",
+        "sa-tsharrafna",
+        "sa-ana-min",
+        "sa-ma-afham"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-min-wein",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-atkallam-shwayy",
+      "show": "en"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-allah-yhayyeek",
+        "sa-ana-ingleezi",
+        "sa-3eed-law-samaht",
+        "sa-weesh-ismak"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ish-sharaf-li",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-titkallam-ingleezi",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Meeting someone new",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-masa-khair"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-masa-noor"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-weesh-ismak"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ismi"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-min-wein"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ana-min-britaanya"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-tsharrafna"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ish-sharaf-li"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ana-min-britaanya"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ana-min",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ismi",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}
