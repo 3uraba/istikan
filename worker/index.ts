@@ -1,7 +1,7 @@
 // Accounts and progress sync. Only /api/* reaches this Worker (wrangler.jsonc run_worker_first); every page
 // is a static file, so the site still works offline and without an account.
 //
-// D1 (binding DB): users(name, salt, hash, created) and progress(name, state JSON, updated).
+// D1 (binding DB): users(name, salt, hash, created), progress(name, state JSON, updated) and profiles(name, display).
 // SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 50) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
 import { merge, isState } from '../src/lib/merge';
 import type { State } from '../src/lib/store';
@@ -20,6 +20,7 @@ const ready = new WeakMap<D1, Promise<unknown>>();
 const schema = (db: D1) => ready.get(db) ?? ready.set(db, db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS users (name TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, created INTEGER NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS progress (name TEXT PRIMARY KEY, state TEXT NOT NULL, updated INTEGER NOT NULL)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS profiles (name TEXT PRIMARY KEY, display TEXT NOT NULL)'),
 ]).catch((e) => { ready.delete(db); throw e; })).get(db)!;
 
 const findUser = (db: D1) => (name: string) => db.prepare('SELECT name, salt, hash FROM users WHERE name = ?').bind(name).first<UserRec>();
@@ -42,7 +43,15 @@ async function syncState(db: D1, name: string, incoming: unknown): Promise<State
   return out;
 }
 
-type Body = { name?: unknown; password?: unknown; state?: unknown };
+/** A display name: 1 to 30 characters, no control characters, spaces collapsed. Empty means "use the username". */
+export const cleanDisplay = (v: unknown) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30);
+
+async function displayOf(db: D1, name: string): Promise<string> {
+  const row = await db.prepare('SELECT display FROM profiles WHERE name = ?').bind(name).first<{ display: string }>();
+  return row?.display || name;
+}
+
+type Body = { name?: unknown; password?: unknown; state?: unknown; display?: unknown };
 const creds = (b: Body) => ({ name: String(b.name ?? '').trim().toLowerCase().slice(0, 40), password: String(b.password ?? '') });
 
 async function signup(request: Request, env: Env, b: Body) {
@@ -60,8 +69,10 @@ async function signup(request: Request, env: Env, b: Body) {
   } catch {
     return json({ error: 'That username is taken.' }, 409);
   }
+  const display = cleanDisplay(b.display);
+  if (display) await env.DB.prepare('INSERT INTO profiles (name, display) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET display = excluded.display').bind(name, display).run();
   const state = await syncState(env.DB, name, b.state);
-  return json({ name, state }, 200, { 'set-cookie': await makeCookie(env.SESSION_SECRET!, rec) });
+  return json({ name, display: display || name, state }, 200, { 'set-cookie': await makeCookie(env.SESSION_SECRET!, rec) });
 }
 
 async function login(request: Request, env: Env, b: Body) {
@@ -74,7 +85,7 @@ async function login(request: Request, env: Env, b: Body) {
     return json({ error: 'Wrong username or password.' }, 401);
   }
   const state = await syncState(env.DB, name, b.state);
-  return json({ name, state }, 200, { 'set-cookie': await makeCookie(env.SESSION_SECRET!, rec) });
+  return json({ name, display: await displayOf(env.DB, name), state }, 200, { 'set-cookie': await makeCookie(env.SESSION_SECRET!, rec) });
 }
 
 async function handle(request: Request, env: Env): Promise<Response> {
@@ -93,10 +104,17 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (route === 'POST /api/signup') return signup(request, env, b);
   if (route === 'POST /api/login') return login(request, env, b);
   const user = await cookieUser(request, env.SESSION_SECRET, findUser(env.DB));
-  if (route === 'GET /api/me') return user ? json({ name: user.name }) : json({ error: 'Not signed in.' }, 401);
+  if (route === 'GET /api/me') return user ? json({ name: user.name, display: await displayOf(env.DB, user.name) }) : json({ error: 'Not signed in.' }, 401);
+  if (route === 'POST /api/profile') {
+    if (!user) return json({ error: 'Not signed in.' }, 401);
+    const display = cleanDisplay(b.display);
+    if (display) await env.DB.prepare('INSERT INTO profiles (name, display) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET display = excluded.display').bind(user.name, display).run();
+    else await env.DB.prepare('DELETE FROM profiles WHERE name = ?').bind(user.name).run();
+    return json({ name: user.name, display: display || user.name });
+  }
   if (route === 'POST /api/sync') {
     if (!user) return json({ error: 'Not signed in.' }, 401);
-    return json({ name: user.name, state: await syncState(env.DB, user.name, b.state) });
+    return json({ name: user.name, display: await displayOf(env.DB, user.name), state: await syncState(env.DB, user.name, b.state) });
   }
   return json({ error: 'Not found.' }, 404);
 }

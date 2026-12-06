@@ -41,7 +41,7 @@
     "speaker": null,
     "register": "neutral",
     "forms": {},
-    "use": "Say it, then your name: ismi Yasin.",
+    "use": "Say it, then your name: ismi, then your own name.",
     "avoid": "",
     "dialectNote": "",
     "check": false,

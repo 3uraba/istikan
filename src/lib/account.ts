@@ -7,8 +7,11 @@ import { merge, isState } from './merge';
 const KEY = 'istikan:account';
 const GUEST = 'istikan:guest';
 
-export const accountName = (): string | null => { try { return JSON.parse(localStorage.getItem(KEY) || 'null')?.name ?? null; } catch { return null; } };
-const setAccount = (name: string | null) => { try { if (name) localStorage.setItem(KEY, JSON.stringify({ name })); else localStorage.removeItem(KEY); } catch { /* blocked storage */ } };
+const stored = (): { name?: string; display?: string } | null => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
+export const accountName = (): string | null => stored()?.name ?? null;
+/** What to call the person: their display name, or their username if they never set one. */
+export const accountDisplay = (): string | null => { const a = stored(); return a?.name ? a.display || a.name : null; };
+const setAccount = (name: string | null, display?: string) => { try { if (name) localStorage.setItem(KEY, JSON.stringify({ name, display: display || name })); else localStorage.removeItem(KEY); } catch { /* blocked storage */ } };
 
 /** Someone who chose to carry on without an account (so the welcome page isn't shown again). */
 export const isGuest = () => { try { return localStorage.getItem(GUEST) === '1'; } catch { return false; } };
@@ -24,20 +27,30 @@ function keep(state: unknown) {
 async function post(path: string, body: unknown, keepalive = false) {
   const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin', keepalive });
   const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, status: res.status, data: data as { name?: string; state?: unknown; error?: string } };
+  return { ok: res.ok, status: res.status, data: data as { name?: string; display?: string; state?: unknown; error?: string } };
 }
 
 /** Logs in or creates an account. This device's progress goes with it and is merged with the account's. */
-export async function signIn(kind: 'login' | 'signup', name: string, password: string): Promise<string | null> {
+export async function signIn(kind: 'login' | 'signup', name: string, password: string, display = ''): Promise<string | null> {
   try {
-    const r = await post(`/api/${kind}`, { name, password, state: load() });
+    const r = await post(`/api/${kind}`, { name, password, display, state: load() });
     if (!r.ok) return r.data.error ?? 'Something went wrong. Try again.';
-    setAccount(r.data.name ?? name);
+    setAccount(r.data.name ?? name, r.data.display);
     keep(r.data.state);
     return null;
   } catch {
     return 'No connection. Logging in needs the internet; you can keep learning offline meanwhile.';
   }
+}
+
+/** Changes the display name (empty goes back to the username). Returns an error message, or null. */
+export async function setDisplay(display: string): Promise<string | null> {
+  try {
+    const r = await post('/api/profile', { display });
+    if (!r.ok) return r.data.error ?? 'Something went wrong. Try again.';
+    setAccount(r.data.name ?? accountName(), r.data.display);
+    return null;
+  } catch { return 'No connection. Try again when you are online.'; }
 }
 
 /** Logs out on this device. Progress stays here too, as a guest's would. */
@@ -57,7 +70,7 @@ export async function sync(keepalive = false) {
     const state = load();
     const r = await post('/api/sync', { state }, keepalive && JSON.stringify(state).length < 60_000);
     if (r.status === 401) setAccount(null); // signed out elsewhere, password changed, or cookie expired
-    else if (r.ok) keep(r.data.state);
+    else if (r.ok) { if (r.data.name) setAccount(r.data.name, r.data.display); keep(r.data.state); }
   } catch { pending = true; }
 }
 

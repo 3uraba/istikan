@@ -34,12 +34,12 @@ const cookieOf = (r: Response) => (r.headers.get('set-cookie') ?? '').split(';')
 
 describe('accounts worker', () => {
   it('signs up, then logs in on a second device and both end up with all progress', async () => {
-    const pc = await call('/api/signup', { name: 'yasin', password: 'tea glass river', state: state({ a: 3 }) });
+    const pc = await call('/api/signup', { name: 'sami', password: 'tea glass river', state: state({ a: 3 }) });
     expect(pc.status).toBe(200);
     const pcCookie = cookieOf(pc);
     expect(pc.headers.get('set-cookie')).toMatch(/HttpOnly; Secure/);
 
-    const phone = await call('/api/login', { name: 'Yasin', password: 'tea glass river', state: state({ b: 1 }) });
+    const phone = await call('/api/login', { name: 'Sami', password: 'tea glass river', state: state({ b: 1 }) });
     expect(phone.status).toBe(200);
     const merged = (await phone.json() as { state: State }).state;
     expect(Object.keys(merged.cards).sort()).toEqual(['a', 'b']);
@@ -51,16 +51,16 @@ describe('accounts worker', () => {
   });
 
   it('refuses a wrong password, a taken name and a weak password', async () => {
-    await call('/api/signup', { name: 'yasin', password: 'tea glass river' });
-    expect((await call('/api/login', { name: 'yasin', password: 'wrong password!' })).status).toBe(401);
-    expect((await call('/api/signup', { name: 'yasin', password: 'another long one' })).status).toBe(409);
+    await call('/api/signup', { name: 'sami', password: 'tea glass river' });
+    expect((await call('/api/login', { name: 'sami', password: 'wrong password!' })).status).toBe(401);
+    expect((await call('/api/signup', { name: 'sami', password: 'another long one' })).status).toBe(409);
     expect((await call('/api/signup', { name: 'sam', password: 'short' })).status).toBe(400);
     expect((await call('/api/signup', { name: 'sam', password: 'password123' })).status).toBe(400);
   });
 
   it('needs a valid cookie to sync', async () => {
     expect((await call('/api/sync', { state: state({}) })).status).toBe(401);
-    expect((await call('/api/sync', { state: state({}) }, 'ist_session=yasin.99999999999999.abc')).status).toBe(401);
+    expect((await call('/api/sync', { state: state({}) }, 'ist_session=sami.99999999999999.abc')).status).toBe(401);
   });
 
   it('refuses requests from other sites', async () => {
@@ -73,9 +73,23 @@ describe('accounts worker', () => {
   });
 
   it('slows down repeated wrong passwords', async () => {
-    await call('/api/signup', { name: 'yasin', password: 'tea glass river' });
+    await call('/api/signup', { name: 'sami', password: 'tea glass river' });
     let last = 0;
-    for (let i = 0; i < 11; i++) last = (await call('/api/login', { name: 'yasin', password: 'nope nope nope' })).status;
+    for (let i = 0; i < 11; i++) last = (await call('/api/login', { name: 'sami', password: 'nope nope nope' })).status;
     expect(last).toBe(429);
   }, 20_000);
+
+  it('keeps a display name, defaults to the username, and lets it be changed', async () => {
+    const r = await call('/api/signup', { name: 'sami', password: 'tea glass river', display: '  Sami   <b>K</b> ' });
+    expect((await r.json() as { display: string }).display).toBe('Sami b K /b');
+    const cookie = cookieOf(r);
+    expect((await (await call('/api/me', undefined, cookie)).json() as { display: string }).display).toBe('Sami b K /b');
+    const changed = await call('/api/profile', { display: 'Sami K' }, cookie);
+    expect((await changed.json() as { display: string }).display).toBe('Sami K');
+    const login = await call('/api/login', { name: 'sami', password: 'tea glass river' });
+    expect((await login.json() as { display: string }).display).toBe('Sami K');
+    const cleared = await call('/api/profile', { display: '   ' }, cookie);
+    expect((await cleared.json() as { display: string }).display).toBe('sami');
+    expect((await call('/api/profile', { display: 'x' })).status).toBe(401);
+  });
 });
