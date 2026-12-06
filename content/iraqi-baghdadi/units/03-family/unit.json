@@ -1,0 +1,20 @@
+{
+  "id": "03-family",
+  "order": 3,
+  "title": "Family and home",
+  "summary": "Talk about your parents, brothers and sisters and the wider family, ask after people's families, and say where you live.",
+  "canDo": [
+    "Talk about your mum, dad, brothers and sisters",
+    "Name grandparents, uncles and cousins on each side",
+    "Ask after someone's family and answer when they ask after yours",
+    "Say where you live and that your family is from Iraq"
+  ],
+  "lessons": [
+    "01-parents",
+    "02-siblings",
+    "03-wider-family",
+    "04-asking-after",
+    "05-where-you-live",
+    "06-family-review"
+  ]
+}

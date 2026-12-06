@@ -1,0 +1,659 @@
+[
+  {
+    "id": "abuya",
+    "ar": "أَبويَه",
+    "arabizi": "abuya",
+    "arabiziAlt": [
+      "abuyah",
+      "aboya",
+      "abooya",
+      "abuyya"
+    ],
+    "en": "My father",
+    "literal": "my father",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your dad.",
+    "avoid": "",
+    "dialectNote": "MSA says abi. Levantine says abuy.",
+    "check": true,
+    "checkNote": "Sources found only give other dialects; confirm the Baghdadi form. (abuya, with -ya for my).",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "ummi",
+    "ar": "أُمّي",
+    "arabizi": "ummi",
+    "arabiziAlt": [
+      "umi",
+      "ommi",
+      "oummi"
+    ],
+    "en": "My mother",
+    "literal": "my mother",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your mum.",
+    "avoid": "",
+    "dialectNote": "Same as MSA.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "yaba",
+    "ar": "يابَه",
+    "arabizi": "yaba",
+    "arabiziAlt": [
+      "yabah",
+      "yaaba",
+      "yabba"
+    ],
+    "en": "Dad (calling him)",
+    "literal": "O father",
+    "addressee": null,
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "Calling or speaking to your father.",
+    "avoid": "",
+    "dialectNote": "The ya- is the calling word, like O in O Dad. Also said to boys and men in the family, affectionately.",
+    "check": true,
+    "checkNote": "Sources found only give other dialects; confirm the Baghdadi form.",
+    "audio": null,
+    "tags": [
+      "family",
+      "address"
+    ]
+  },
+  {
+    "id": "yumma",
+    "ar": "يُمَّه",
+    "arabizi": "yumma",
+    "arabiziAlt": [
+      "yumah",
+      "yoma",
+      "yommah",
+      "yummah"
+    ],
+    "en": "Mum (calling her)",
+    "literal": "O mother",
+    "addressee": null,
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "Calling or speaking to your mother. Also a cry of surprise, like oh my.",
+    "avoid": "",
+    "dialectNote": "Very Iraqi. Gulf says yumma too; Levantine says yamma or mama.",
+    "check": true,
+    "checkNote": "Sources found only give other dialects; confirm the Baghdadi form.",
+    "audio": null,
+    "tags": [
+      "family",
+      "address"
+    ]
+  },
+  {
+    "id": "3indak-ikhwa",
+    "ar": "عِنْدَك إخْوَة؟",
+    "arabizi": "3indak ikhwa?",
+    "arabiziAlt": [
+      "3indak ikhwan",
+      "indak ikhwa",
+      "3endak ekhwa",
+      "3indak ikhwe",
+      "3indak ikhwaan"
+    ],
+    "en": "Do you have brothers or sisters? (to a man)",
+    "literal": "at you (are there) siblings",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "عِنْدِچ إخْوَة؟",
+        "arabizi": "3indich ikhwa?"
+      }
+    },
+    "use": "Getting to know someone.",
+    "avoid": "",
+    "dialectNote": "3ind (at) + -ak (you) = you have. Same pattern in most dialects.",
+    "check": true,
+    "checkNote": "Confirm ikhwa (siblings) versus ikhwan in Baghdadi.",
+    "audio": null,
+    "tags": [
+      "family",
+      "question"
+    ]
+  },
+  {
+    "id": "3indi-akh-w-ukht",
+    "ar": "عِنْدي أَخ وأُخْت",
+    "arabizi": "3indi akh w-ukht",
+    "arabiziAlt": [
+      "3indi akh w ukht",
+      "indi akh w-ukht",
+      "3indi akh wa-ukht",
+      "3indi a5 w-ukht"
+    ],
+    "en": "I have a brother and a sister",
+    "literal": "at me (is) a brother and a sister",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Answering about your family. Swap akh or ukht as needed.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "ma-3indi-ikhwa",
+    "ar": "ما عِنْدي إخْوَة",
+    "arabizi": "ma 3indi ikhwa",
+    "arabiziAlt": [
+      "ma indi ikhwa",
+      "ma 3indi ikhwan",
+      "ma3indi ikhwa",
+      "ma 3endi ekhwa"
+    ],
+    "en": "I don't have brothers or sisters",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Saying you are an only child.",
+    "avoid": "",
+    "dialectNote": "ma before 3indi makes it not have.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "akhuya",
+    "ar": "أَخويَه",
+    "arabizi": "akhuya",
+    "arabiziAlt": [
+      "akhoya",
+      "a5uya",
+      "akhooya",
+      "akhuyah"
+    ],
+    "en": "My brother",
+    "literal": "my brother",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your brother. Also a friendly way to address a man.",
+    "avoid": "",
+    "dialectNote": "Hijazi says akhuya too; MSA akhi.",
+    "check": true,
+    "checkNote": "Sources found only give other dialects; confirm the Baghdadi form.",
+    "audio": null,
+    "tags": [
+      "family",
+      "address"
+    ]
+  },
+  {
+    "id": "ukhti",
+    "ar": "أُخْتي",
+    "arabizi": "ukhti",
+    "arabiziAlt": [
+      "ukhtee",
+      "okhti",
+      "u5ti",
+      "ikhti"
+    ],
+    "en": "My sister",
+    "literal": "my sister",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your sister.",
+    "avoid": "",
+    "dialectNote": "Same as MSA.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "jiddi",
+    "ar": "جِدّي",
+    "arabizi": "jiddi",
+    "arabiziAlt": [
+      "jidi",
+      "jeddi",
+      "jiddee"
+    ],
+    "en": "My grandfather",
+    "literal": "my grandfather",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Talking about your grandad.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "bibi",
+    "ar": "بيبي",
+    "arabizi": "bibi",
+    "arabiziAlt": [
+      "beebee",
+      "beebi",
+      "bibee"
+    ],
+    "en": "Grandma",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "What many Iraqi families call their grandmother.",
+    "avoid": "",
+    "dialectNote": "Said to come from Persian. Other dialects say teta or jidda.",
+    "check": true,
+    "checkNote": "Confirm bibi as the Baghdadi word for grandma; in Gulf Arabic bibi can mean baby.",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "3ammi",
+    "ar": "عَمّي",
+    "arabizi": "3ammi",
+    "arabiziAlt": [
+      "ammi",
+      "3ami",
+      "3ammee"
+    ],
+    "en": "My uncle (dad's brother)",
+    "literal": "my paternal uncle",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Your father's brother.",
+    "avoid": "",
+    "dialectNote": "Arabic has two words for uncle, depending on the side of the family.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "khali",
+    "ar": "خالي",
+    "arabizi": "khali",
+    "arabiziAlt": [
+      "5ali",
+      "khaali",
+      "khalee"
+    ],
+    "en": "My uncle (mum's brother)",
+    "literal": "my maternal uncle",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Your mother's brother.",
+    "avoid": "",
+    "dialectNote": "khala (خالة) is your mum's sister; 3amma is your dad's sister.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "ibn-3ammi",
+    "ar": "اِبْن عَمّي",
+    "arabizi": "ibn 3ammi",
+    "arabiziAlt": [
+      "ibn ammi",
+      "ebn 3ammi",
+      "ibin 3ammi",
+      "ibn 3ami"
+    ],
+    "en": "My cousin (uncle's son)",
+    "literal": "son of my paternal uncle",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Your dad's brother's son. Change 3ammi to khali for your mum's side.",
+    "avoid": "",
+    "dialectNote": "Arabic names cousins by which uncle or aunt they come from.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "family"
+    ]
+  },
+  {
+    "id": "3ammu",
+    "ar": "عَمّو",
+    "arabizi": "3ammu",
+    "arabiziAlt": [
+      "ammu",
+      "3amo",
+      "3ammo",
+      "3amu"
+    ],
+    "en": "Uncle (to an older man)",
+    "literal": "uncle",
+    "addressee": "m",
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "A polite, warm way to speak to any older man, family or not: a shopkeeper, a friend's father.",
+    "avoid": "",
+    "dialectNote": "Many dialects do this; it is very common in Iraq.",
+    "check": true,
+    "checkNote": "Confirm 3ammu is the usual Baghdadi form of address, and whether khala or khaltu is used for older women.",
+    "audio": null,
+    "tags": [
+      "family",
+      "address"
+    ]
+  },
+  {
+    "id": "shlon-il-ahal",
+    "ar": "شْلون الأَهَل؟",
+    "arabizi": "shlon il-ahal?",
+    "arabiziAlt": [
+      "shlon il ahal",
+      "shlon el-ahal",
+      "shlon il-ahil",
+      "shlon al-ahal",
+      "shloon il-ahal"
+    ],
+    "en": "How's the family?",
+    "literal": "how (are) the family",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking after someone's family, a normal part of saying hello.",
+    "avoid": "",
+    "dialectNote": "shlon (how) as in shlonak. MSA kayf al-ahl.",
+    "check": true,
+    "checkNote": "Confirm the vowel: ahal or ahil.",
+    "audio": null,
+    "tags": [
+      "family",
+      "question"
+    ]
+  },
+  {
+    "id": "kullhum-zeynin",
+    "ar": "كُلْهُم زينين",
+    "arabizi": "kullhum zeynin",
+    "arabiziAlt": [
+      "kulhum zeynin",
+      "kullhum zenin",
+      "kullhum zeinin",
+      "kilhum zeynin"
+    ],
+    "en": "They're all well",
+    "literal": "all of them (are) good",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Answering about your family.",
+    "avoid": "",
+    "dialectNote": "zeyn (good) is Iraqi; -in makes it plural.",
+    "check": true,
+    "checkNote": "Confirm zeynin as the plural here.",
+    "audio": null,
+    "tags": [
+      "family",
+      "reply"
+    ]
+  },
+  {
+    "id": "allah-ykhallihum",
+    "ar": "الله يْخَلّيهُم",
+    "arabizi": "allah ykhallihum",
+    "arabiziAlt": [
+      "alla ykhallihum",
+      "allah ykhalihum",
+      "allah y5allihum",
+      "allah yikhallihum"
+    ],
+    "en": "God keep them",
+    "literal": "may God keep them",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Said when someone mentions their family, especially children or parents.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm this is said in Baghdad in this situation.",
+    "audio": null,
+    "tags": [
+      "family",
+      "blessing"
+    ]
+  },
+  {
+    "id": "sallimli-3ala-ahlak",
+    "ar": "سَلِّملي عَلى أَهْلَك",
+    "arabizi": "sallimli 3ala ahlak",
+    "arabiziAlt": [
+      "salimli 3ala ahlak",
+      "sallimli ala ahlak",
+      "sallimli 3la ahlak",
+      "sallimli 3ala ahlek"
+    ],
+    "en": "Say hi to your family for me (to a man)",
+    "literal": "greet for me your family",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "سَلْمِيلي عَلى أَهْلِچ",
+        "arabizi": "salmili 3ala ahlich"
+      }
+    },
+    "use": "When saying goodbye to someone you know well.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm the spelling, and the woman's form.",
+    "audio": null,
+    "tags": [
+      "family",
+      "goodbye"
+    ]
+  },
+  {
+    "id": "allah-ysallmak",
+    "ar": "الله يْسَلْمَك",
+    "arabizi": "allah ysallmak",
+    "arabiziAlt": [
+      "alla ysalmak",
+      "allah ysalmak",
+      "allah yisallmak",
+      "allah ysallmek"
+    ],
+    "en": "I will (God keep you safe) (to a man)",
+    "literal": "may God keep you safe",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "الله يْسَلْمِچ",
+        "arabizi": "allah ysallmich"
+      }
+    },
+    "use": "The reply to sallimli 3ala ahlak, and to many kind wishes.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reply",
+      "blessing"
+    ]
+  },
+  {
+    "id": "weyn-tiskun",
+    "ar": "وين تِسْكُن؟",
+    "arabizi": "weyn tiskun?",
+    "arabiziAlt": [
+      "wein tiskun",
+      "wen tiskun",
+      "weyn teskun",
+      "wayn tiskun",
+      "wein teskun"
+    ],
+    "en": "Where do you live? (to a man)",
+    "literal": "where do you live",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "وين تِسْكْنين؟",
+        "arabizi": "weyn tiskinin?"
+      }
+    },
+    "use": "Getting to know someone.",
+    "avoid": "",
+    "dialectNote": "wēn (where) is Iraqi and Gulf (Wiktionary). MSA says ayna.",
+    "check": true,
+    "checkNote": "Confirm tiskun here, versus weyn sakin.",
+    "audio": null,
+    "tags": [
+      "home",
+      "question"
+    ]
+  },
+  {
+    "id": "ani-sakin-b-landan",
+    "ar": "آني ساكِن بْلَنْدَن",
+    "arabizi": "ani sakin b-landan",
+    "arabiziAlt": [
+      "ani sakin blandan",
+      "ani saakin b-landan",
+      "ani sakin bi-landan",
+      "ani sakin b landan"
+    ],
+    "en": "I live in London (said by a man)",
+    "literal": "I (am) living in London",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني ساكْنة بْلَنْدَن",
+        "arabizi": "ani sakna b-landan"
+      }
+    },
+    "use": "Swap in your own city.",
+    "avoid": "",
+    "dialectNote": "b- (in) joins straight onto the place.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "id": "ahli-min-il-3iraq",
+    "ar": "أَهْلي مِن العِراق",
+    "arabizi": "ahli min il-3iraq",
+    "arabiziAlt": [
+      "ahli min el-3iraq",
+      "ahli min il-iraq",
+      "ahli min al-3iraq",
+      "ahli min al-iraq",
+      "ahli min el-iraq"
+    ],
+    "en": "My family is from Iraq",
+    "literal": "my people (are) from Iraq",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Handy if you grew up abroad: it explains why you speak some Iraqi.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm ahli is the natural word for my family here.",
+    "audio": null,
+    "tags": [
+      "origin",
+      "family"
+    ]
+  },
+  {
+    "id": "wallah",
+    "ar": "وَالله؟",
+    "arabizi": "wallah?",
+    "arabiziAlt": [
+      "walla",
+      "wala"
+    ],
+    "en": "Really?",
+    "literal": "by God",
+    "addressee": null,
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "Reacting with interest to news.",
+    "avoid": "",
+    "dialectNote": "Heard everywhere; a very common reaction in Iraqi.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reply"
+    ]
+  }
+]

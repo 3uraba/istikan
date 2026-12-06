@@ -6,10 +6,11 @@ Live: https://istikan.y3uraba.workers.dev (install it from the browser's share o
 
 ## What it does
 
-- Short lessons (5 to 8 minutes, 4 to 7 new phrases each) in units. Unit 1, Greetings, has 34 phrases in 6 lessons and a review.
+- Short lessons (5 to 8 minutes, 4 to 7 new phrases each) in units. Unit 1, Greetings (34 phrases, 6 lessons); Unit 2, About you (23 phrases, 4 lessons); Unit 3, Family and home (24 phrases, 5 lessons). Each unit ends with a review lesson and a checkpoint.
 - Every phrase is shown three ways: Arabic script with harakat, Arabizi and English. Settings choose what shows first, and can fade Arabizi out as you learn.
 - Exercises: new phrase, choose the meaning, match pairs, build from tiles, type in Arabizi or Arabic, pattern notes, short conversations. Listening exercises appear once a phrase has a recording.
 - Marking runs in the app with no AI. Arabizi spelling is flexible (3/ع, 7/ح, 5/kh, 8/gh, ee/i, doubled letters...). Answers with the same consonants but different vowels, plain letters for 3, 7, 9 or 6, or el/al/il for the article count as nearly right and show the usual spelling. Any phrase with the same English meaning is accepted too.
+- Typing in Arabic script brings up the app's own Arabic keys, in alphabetical order with the Iraqi letters چ and گ, so no keyboard setup is needed. Settings can switch to the phone's keyboard.
 - Wrong answers show the right one with a one-line note, and the question comes back later in the lesson.
 - Spaced review: phrases come back after 1, 2, 4, 8, 16 and 32 days. The daily review mixes choosing with typing, and asks for Arabic script once a phrase is well known. Redoing a lesson or practising when nothing is due doesn't move phrases along.
 - Phrasebook: every phrase you've learned, searchable, with when to use it, when not to, and the dialect notes.
@@ -73,5 +74,5 @@ Astro static site, plain TypeScript for the lesson screens (no framework), deplo
 
 - Native-speaker review of the 6 flagged phrases (and a look over the rest).
 - Recordings.
-- Units 2 to 10: introducing yourself, family, numbers, time, food, directions, shopping, feelings, everyday phrases.
+- Units 4 to 10: numbers, time, food, directions, shopping, feelings, everyday phrases.
 - Saudi as a second dialect, in the same format (later).

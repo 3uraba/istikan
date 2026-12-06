@@ -1,0 +1,115 @@
+{
+  "id": "03-wider-family",
+  "title": "Grandparents, uncles and cousins",
+  "minutes": 7,
+  "teaches": [
+    "jiddi",
+    "bibi",
+    "3ammi",
+    "khali",
+    "ibn-3ammi",
+    "3ammu"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "jiddi"
+    },
+    {
+      "type": "teach",
+      "phrase": "bibi"
+    },
+    {
+      "type": "choose",
+      "phrase": "bibi",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "3ammi"
+    },
+    {
+      "type": "teach",
+      "phrase": "khali"
+    },
+    {
+      "type": "choose",
+      "phrase": "khali",
+      "show": "arabizi",
+      "why": "khali is your mum's brother; 3ammi is your dad's."
+    },
+    {
+      "type": "teach",
+      "phrase": "ibn-3ammi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "jiddi",
+        "bibi",
+        "3ammi",
+        "khali",
+        "ibn-3ammi"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "3ammu"
+    },
+    {
+      "type": "dialogue",
+      "title": "At the corner shop",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "3ammu"
+        },
+        {
+          "who": "A",
+          "phrase": "shlonak"
+        },
+        {
+          "who": "B",
+          "phrase": "hala-wallah"
+        },
+        {
+          "who": "B",
+          "phrase": "zeyn-il-hamdilla"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "3ammu",
+      "show": "en"
+    },
+    {
+      "type": "build",
+      "phrase": "ibn-3ammi",
+      "extra": [
+        {
+          "ar": "خالي",
+          "arabizi": "khali"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "jiddi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "3ammi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "khali",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

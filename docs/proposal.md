@@ -201,3 +201,16 @@ Marked for a native speaker: *ilsharaf ili* (common in Levantine; Baghdadi reply
 - [Wiktionary: Iraqi حَ يِحْچِي (he will speak)](https://www.wiktionary.com/wiki/%D8%AD)
 - [Borderless Blogger: Baghdadi da- progressive, aku/maku](https://borderlessblogger.com/tag/iraqi/)
 - [Alkalesi, Modern Iraqi Arabic (Georgetown): present progressive da-](https://press.georgetown.edu/Book/modern-iraqi-arabic-with-mp3-files)
+
+## Unit 3: Family and home (sources and decisions, 6 Dec 2026)
+
+Lessons: mum and dad, brothers and sisters, grandparents, uncles and cousins, asking after the family, where you live, review. 24 phrases, 13 marked `check`.
+
+Decisions: *abuya/akhuya* with -ya for my (Iraqi and Hijazi pattern), *yaba/yumma* for calling parents, *bibi* for grandma, *3ammi/khali* to teach the two-sided uncle, *3ammu* as polite address to older men. Age is still left for the numbers unit. *weyn tiskun*, *ani sakin b-*, *ahli min il-3iraq* and *wallah* sit here as the home lesson. Dialogues reuse Unit 1 and 2 phrases.
+
+Sources were thin. Wiktionary has none of the family words in an Iraqi section, only Gulf, Hijazi and Levantine forms. That's why every Iraqi-specific word is marked for a native speaker. Confirmed: wēn (where) as Iraqi and Gulf.
+
+- [Wiktionary: وين, Iraqi wēn](https://en.wiktionary.org/wiki/%D9%88%D9%8A%D9%86)
+- [Wiktionary: أخ, Hijazi akhūya, plurals ikhwa/ikhwān](https://en.wiktionary.org/wiki/%D8%A3%D8%AE)
+- [Wiktionary: عم, informal address to an older person](https://en.wiktionary.org/wiki/%D8%B9%D9%85)
+- [Wiktionary: بيبي, Gulf baby (hence the check on bibi)](https://en.wiktionary.org/wiki/%D8%A8%D9%8A%D8%A8%D9%8A)

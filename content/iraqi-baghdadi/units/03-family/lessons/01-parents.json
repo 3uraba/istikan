@@ -1,0 +1,106 @@
+{
+  "id": "01-parents",
+  "title": "Mum and dad",
+  "minutes": 5,
+  "teaches": [
+    "abuya",
+    "ummi",
+    "yaba",
+    "yumma"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "abuya"
+    },
+    {
+      "type": "teach",
+      "phrase": "ummi"
+    },
+    {
+      "type": "choose",
+      "phrase": "abuya",
+      "show": "arabizi"
+    },
+    {
+      "type": "teach",
+      "phrase": "yaba"
+    },
+    {
+      "type": "teach",
+      "phrase": "yumma"
+    },
+    {
+      "type": "pattern",
+      "text": "abuya and ummi are for talking about your parents; yaba and yumma are for calling to them. The ya- at the front is the calling word.",
+      "phrases": [
+        "abuya",
+        "yaba",
+        "yumma"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "abuya",
+        "ummi",
+        "yaba",
+        "yumma"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "yumma",
+      "show": "ar"
+    },
+    {
+      "type": "dialogue",
+      "title": "Home from school",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "yumma"
+        },
+        {
+          "who": "B",
+          "phrase": "hala"
+        },
+        {
+          "who": "A",
+          "phrase": "shlonich"
+        },
+        {
+          "who": "B",
+          "phrase": "zeyn-il-hamdilla"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "yaba",
+      "show": "en"
+    },
+    {
+      "type": "type",
+      "phrase": "abuya",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ummi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "yumma",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "yumma"
+    }
+  ]
+}

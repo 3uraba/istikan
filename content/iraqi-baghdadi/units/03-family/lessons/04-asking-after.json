@@ -1,0 +1,118 @@
+{
+  "id": "04-asking-after",
+  "title": "Asking after the family",
+  "minutes": 6,
+  "teaches": [
+    "shlon-il-ahal",
+    "kullhum-zeynin",
+    "allah-ykhallihum",
+    "sallimli-3ala-ahlak",
+    "allah-ysallmak"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "shlon-il-ahal"
+    },
+    {
+      "type": "teach",
+      "phrase": "kullhum-zeynin"
+    },
+    {
+      "type": "choose",
+      "phrase": "shlon-il-ahal",
+      "show": "arabizi",
+      "why": "shlon is how, as in shlonak."
+    },
+    {
+      "type": "teach",
+      "phrase": "allah-ykhallihum"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shlon-il-ahal",
+        "kullhum-zeynin",
+        "allah-ykhallihum",
+        "akhuya"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "sallimli-3ala-ahlak"
+    },
+    {
+      "type": "teach",
+      "phrase": "allah-ysallmak"
+    },
+    {
+      "type": "choose",
+      "phrase": "allah-ysallmak",
+      "show": "ar"
+    },
+    {
+      "type": "dialogue",
+      "title": "Bumping into a neighbour",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shlon-il-ahal"
+        },
+        {
+          "who": "B",
+          "phrase": "kullhum-zeynin"
+        },
+        {
+          "who": "A",
+          "phrase": "allah-ykhallihum"
+        },
+        {
+          "who": "A",
+          "phrase": "sallimli-3ala-ahlak"
+        },
+        {
+          "who": "B",
+          "phrase": "allah-ysallmak"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "kullhum-zeynin",
+      "extra": [
+        {
+          "ar": "كُلِّش",
+          "arabizi": "kullish"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sallimli-3ala-ahlak",
+      "extra": [
+        {
+          "ar": "مَعَ",
+          "arabizi": "ma3a"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "shlon-il-ahal",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "allah-ykhallihum",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "allah-ysallmak",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

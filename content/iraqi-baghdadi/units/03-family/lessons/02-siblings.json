@@ -1,0 +1,125 @@
+{
+  "id": "02-siblings",
+  "title": "Brothers and sisters",
+  "minutes": 6,
+  "teaches": [
+    "3indak-ikhwa",
+    "3indi-akh-w-ukht",
+    "ma-3indi-ikhwa",
+    "akhuya",
+    "ukhti"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "akhuya"
+    },
+    {
+      "type": "teach",
+      "phrase": "ukhti"
+    },
+    {
+      "type": "pattern",
+      "text": "-i and -ya mean my: ummi, ukhti, abuya, akhuya.",
+      "phrases": [
+        "ummi",
+        "ukhti",
+        "abuya",
+        "akhuya"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "akhuya",
+      "show": "arabizi"
+    },
+    {
+      "type": "teach",
+      "phrase": "3indak-ikhwa"
+    },
+    {
+      "type": "teach",
+      "phrase": "3indi-akh-w-ukht"
+    },
+    {
+      "type": "teach",
+      "phrase": "ma-3indi-ikhwa"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "3indak-ikhwa",
+        "3indi-akh-w-ukht",
+        "ma-3indi-ikhwa",
+        "ukhti"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Meeting a friend of a friend",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "3indak-ikhwa"
+        },
+        {
+          "who": "B",
+          "phrase": "3indi-akh-w-ukht"
+        },
+        {
+          "who": "B",
+          "phrase": "w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "ma-3indi-ikhwa"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ma-3indi-ikhwa",
+      "show": "ar",
+      "why": "ma in front makes it negative."
+    },
+    {
+      "type": "build",
+      "phrase": "3indi-akh-w-ukht",
+      "extra": [
+        {
+          "ar": "عِنْدَك",
+          "arabizi": "3indak"
+        }
+      ],
+      "why": "3indi is I have; 3indak is you have."
+    },
+    {
+      "type": "build",
+      "phrase": "ma-3indi-ikhwa",
+      "extra": [
+        {
+          "ar": "آني",
+          "arabizi": "ani"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "akhuya",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ukhti",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "type",
+      "phrase": "3indak-ikhwa",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

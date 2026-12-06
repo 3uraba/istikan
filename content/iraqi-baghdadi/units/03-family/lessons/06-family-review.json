@@ -1,0 +1,142 @@
+{
+  "id": "06-family-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "abuya",
+        "ukhti",
+        "bibi",
+        "khali",
+        "weyn-tiskun"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "yaba",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "3ammu",
+      "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "kullhum-zeynin",
+      "show": "en"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "3indak-ikhwa",
+        "jiddi",
+        "shlon-il-ahal",
+        "ani-sakin-b-landan"
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "3indi-akh-w-ukht",
+      "extra": [
+        {
+          "ar": "إخْوَة",
+          "arabizi": "ikhwa"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "allah-ykhallihum",
+      "extra": [
+        {
+          "ar": "يْسَلْمَك",
+          "arabizi": "ysallmak"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ibn-3ammi",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sallimli-3ala-ahlak",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Catching up with a cousin",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "hala-wallah"
+        },
+        {
+          "who": "A",
+          "phrase": "shlon-il-ahal"
+        },
+        {
+          "who": "B",
+          "phrase": "kullhum-zeynin"
+        },
+        {
+          "who": "B",
+          "phrase": "w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "zeyn-il-hamdilla"
+        },
+        {
+          "who": "B",
+          "phrase": "sallimli-3ala-ahlak"
+        },
+        {
+          "who": "A",
+          "phrase": "allah-ysallmak"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "yumma",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "akhuya",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ibn-3ammi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "kullhum-zeynin",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ummi",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "type",
+      "phrase": "jiddi",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

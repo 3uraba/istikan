@@ -1,0 +1,104 @@
+{
+  "id": "05-where-you-live",
+  "title": "Where you live",
+  "minutes": 5,
+  "teaches": [
+    "weyn-tiskun",
+    "ani-sakin-b-landan",
+    "ahli-min-il-3iraq",
+    "wallah"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "weyn-tiskun"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-sakin-b-landan"
+    },
+    {
+      "type": "choose",
+      "phrase": "weyn-tiskun",
+      "show": "arabizi",
+      "why": "weyn means where; min wein means from where."
+    },
+    {
+      "type": "teach",
+      "phrase": "ahli-min-il-3iraq"
+    },
+    {
+      "type": "teach",
+      "phrase": "wallah"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "weyn-tiskun",
+        "ani-sakin-b-landan",
+        "ahli-min-il-3iraq",
+        "wallah"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "A taxi in Baghdad",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "min-wein-inta"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-min-landan"
+        },
+        {
+          "who": "A",
+          "phrase": "wallah"
+        },
+        {
+          "who": "B",
+          "phrase": "ahli-min-il-3iraq"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ani-sakin-b-landan",
+      "extra": [
+        {
+          "ar": "أَنا",
+          "arabizi": "ana"
+        }
+      ],
+      "why": "ani is Iraqi; ana is MSA and Saudi."
+    },
+    {
+      "type": "build",
+      "phrase": "ahli-min-il-3iraq",
+      "extra": [
+        {
+          "ar": "عِراقي",
+          "arabizi": "3iraqi"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "wallah",
+      "show": "ar"
+    },
+    {
+      "type": "type",
+      "phrase": "weyn-tiskun",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ahli-min-il-3iraq",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

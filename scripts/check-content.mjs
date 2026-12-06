@@ -27,6 +27,7 @@ for (const dialect of fs.readdirSync(ROOT)) {
   if (d.id !== dialect) err(dfile, `id "${d.id}" should match folder "${dialect}"`);
   const audioDir = path.join(ddir, 'audio');
   const allIds = new Map();
+  const prior = new Map(); // phrases from earlier units: already taught, so later lessons may reuse them
   const lessonIds = new Map(); // lesson ids are URLs and progress keys, so they must be unique across units
 
   for (const unitId of d.units ?? []) {
@@ -69,7 +70,9 @@ for (const dialect of fs.readdirSync(ROOT)) {
       if (!Array.isArray(p.tags)) err(where, 'tags must be a list');
     });
 
-    const taught = new Set();
+    const taught = new Set(prior.keys());
+    const has = (id) => bank.has(id) || prior.has(id);
+    const get = (id) => bank.get(id) ?? prior.get(id);
     const lessonFiles = new Set(fs.existsSync(path.join(udir, 'lessons')) ? fs.readdirSync(path.join(udir, 'lessons')) : []);
     for (const lessonId of u.lessons ?? []) {
       const lfile = path.join(udir, 'lessons', `${lessonId}.json`);
@@ -82,7 +85,7 @@ for (const dialect of fs.readdirSync(ROOT)) {
       lessonIds.set(lessonId, unitId);
       if (!l.title) err(lfile, 'missing title');
       if (typeof l.minutes !== 'number' || l.minutes < 3 || l.minutes > 10) err(lfile, 'minutes must be 3 to 10');
-      const need = (id, ctx) => { if (!bank.has(id)) err(lfile, `${ctx}: unknown phrase "${id}"`); };
+      const need = (id, ctx) => { if (!has(id)) err(lfile, `${ctx}: unknown phrase "${id}"`); };
       for (const id of l.teaches ?? []) {
         need(id, 'teaches');
         if (taught.has(id)) err(lfile, `"${id}" is already taught in an earlier lesson`);
@@ -91,8 +94,8 @@ for (const dialect of fs.readdirSync(ROOT)) {
       const seen = new Set(taught);
       const usable = (id, ctx) => {
         need(id, ctx);
-        if (bank.has(id) && !known.has(id)) err(lfile, `${ctx}: "${id}" is tested but never taught in this unit`);
-        else if (bank.has(id) && !seen.has(id)) err(lfile, `${ctx}: "${id}" is tested before its teach step`);
+        if (has(id) && !known.has(id)) err(lfile, `${ctx}: "${id}" is tested but never taught in this unit`);
+        else if (has(id) && !seen.has(id)) err(lfile, `${ctx}: "${id}" is tested before its teach step`);
       };
       let seconds = 0;
       (l.steps ?? []).forEach((s, i) => {
@@ -112,8 +115,8 @@ for (const dialect of fs.readdirSync(ROOT)) {
           if (!Array.isArray(s.lines) || s.lines.length < 2) err(lfile, `${ctx}: dialogue needs at least 2 lines`);
           else s.lines.forEach((ln) => { if (!ln.who) err(lfile, `${ctx}: line without who`); usable(ln.phrase, ctx); seconds += 8; });
         }
-        if (s.type === 'build' && bank.has(s.phrase)) {
-          const p = bank.get(s.phrase);
+        if (s.type === 'build' && has(s.phrase)) {
+          const p = get(s.phrase);
           const a = words(p.ar), z = words(p.arabizi);
           if (a.length < 2) err(lfile, `${ctx}: "${s.phrase}" is one word, nothing to build`);
           if (a.length !== z.length) err(lfile, `${ctx}: "${s.phrase}" has ${a.length} Arabic words but ${z.length} Arabizi words; tiles need them to line up`);
@@ -123,12 +126,13 @@ for (const dialect of fs.readdirSync(ROOT)) {
       for (const id of l.teaches ?? []) if (!seen.has(id) || ![...(l.steps ?? [])].some((s) => s.type === 'teach' && s.phrase === id)) err(lfile, `"${id}" is in teaches but has no teach step`);
       const practised = new Set((l.steps ?? []).flatMap((s) => ['choose', 'build', 'type', 'match'].includes(s.type) ? (s.phrases ?? [s.phrase]) : []));
       for (const id of l.teaches ?? []) if (!practised.has(id)) err(lfile, `"${id}" is taught but never practised (choose, match, build or type) in this lesson`);
-      (l.steps ?? []).forEach((s, i) => { if (s.type === 'build' && bank.has(s.phrase) && words(bank.get(s.phrase).ar).length + (s.extra ?? []).length < 3) err(lfile, `step ${i + 1} (build): fewer than 3 tiles tests nothing; add an extra tile`); });
+      (l.steps ?? []).forEach((s, i) => { if (s.type === 'build' && has(s.phrase) && words(get(s.phrase).ar).length + (s.extra ?? []).length < 3) err(lfile, `step ${i + 1} (build): fewer than 3 tiles tests nothing; add an extra tile`); });
       if (seconds > MAX_SECONDS) err(lfile, `estimated ${Math.round(seconds / 60)} minutes, over the 10 minute limit`);
       (l.teaches ?? []).forEach((id) => taught.add(id));
     }
     for (const f of lessonFiles) err(path.join(udir, 'lessons', f), 'not listed in unit.json lessons');
     for (const id of bank.keys()) if (!taught.has(id)) err(pfile, `"${id}" is never taught in any lesson`);
+    for (const [id, ph] of bank) prior.set(id, ph);
   }
 }
 

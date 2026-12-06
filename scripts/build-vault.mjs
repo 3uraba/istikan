@@ -14,13 +14,15 @@ const fm = (o) => `---\n${Object.entries(o).map(([k, v]) => `${k}: ${Array.isArr
 const dialect = read(`${D}/dialect.json`);
 const tagNote = (t) => `Tag ${t}`;
 const allTags = new Map();
+const seenPhrases = {};
 const checks = [];
 const unitLinks = [];
 
 for (const uid of dialect.units) {
   const u = read(`${D}/units/${uid}/unit.json`);
   const phrases = read(`${D}/units/${uid}/phrases.json`);
-  const byId = Object.fromEntries(phrases.map((p) => [p.id, p]));
+  for (const p of phrases) seenPhrases[p.id] = p;
+  const byId = seenPhrases; // earlier units' phrases can appear in later lessons
   const unitName = `Unit ${u.order} ${u.title}`;
   unitLinks.push(unitName);
   const taughtIn = {};

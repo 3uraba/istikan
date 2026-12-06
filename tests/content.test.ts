@@ -15,7 +15,9 @@ describe('every phrase against the marker', () => {
   it('no two phrases look the same to the marker', () => {
     const seen = new Map<string, string>();
     for (const p of phrases) {
-      for (const k of [normArabizi(p.arabizi), 'loose:' + looseArabizi(p.arabizi), 'ar:' + normArabic(p.ar)]) {
+      const loose = looseArabizi(p.arabizi);
+      // checkArabizi ignores skeletons under 2 letters (3ammi and ummi are both "m"), so they can't collide.
+      for (const k of [normArabizi(p.arabizi), ...(loose.length >= 2 ? ['loose:' + loose] : []), 'ar:' + normArabic(p.ar)]) {
         expect(seen.get(k), `${p.id} collides with ${seen.get(k)}`).toBeUndefined();
         seen.set(k, p.id);
       }
