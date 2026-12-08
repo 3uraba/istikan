@@ -46,6 +46,34 @@ describe('Arabizi answers', () => {
   });
 });
 
+describe('Typos', () => {
+  const afya = { arabizi: 'ya3teek il-3afya', arabiziAlt: [] };
+  it('counts one swapped, missing or extra letter as nearly right', () => {
+    expect(checkArabizi('ya3teek il 3ayfa', afya)).toMatchObject({ result: 'near', why: 'typo' });
+    expect(checkArabizi('ya3tik il3afia', afya).result).not.toBe('wrong');
+    expect(checkArabizi('ya3teek il-3afyaa', afya).result).not.toBe('wrong');
+    expect(checkArabizi('ya3teek il-3fya', afya).result).toBe('near');
+  });
+  it('does not stretch short phrases', () => {
+    expect(checkArabizi('shlonk', { arabizi: 'shlon', arabiziAlt: [] }).result).toBe('wrong');
+    expect(checkArabizi('la', { arabizi: 'ii', arabiziAlt: [] }).result).toBe('wrong');
+  });
+  it('refuses a typo that is closer to another phrase or form', () => {
+    expect(checkArabizi('ya3teech il-3afya', { arabizi: 'ya3teek il-3afya' }, [{ arabizi: 'ya3teech il-3afya' }]).result).toBe('wrong');
+  });
+  it('allows a swapped or wrong letter inside an Arabic word, not at its start or end', () => {
+    expect(checkArabic('يعطيك العفاية', 'يَعْطيك العافِيَة')).toMatchObject({ result: 'near', why: 'typo' });
+    expect(checkArabic('يعطيك العافيه', 'يَعْطيك العافِيَة').result).toBe('right');
+    expect(checkArabic('يعطيك العاقية', 'يَعْطيك العافِيَة').result).toBe('near');
+    expect(checkArabic('تعطيك العافية', 'يَعْطيك العافِيَة').result).toBe('wrong');
+    expect(checkArabic('يعطيج العافية', 'يَعْطيك العافِيَة').result).toBe('wrong');
+    expect(checkArabic('بيتي', 'بيتك').result).toBe('wrong');
+  });
+  it('refuses an Arabic typo that matches another form', () => {
+    expect(checkArabic('شلونچ', 'شْلونَك؟', ['شْلونِچ؟']).result).toBe('wrong');
+  });
+});
+
 describe('Arabic answers', () => {
   it('ignores harakat, tatweel and punctuation', () => {
     expect(normArabic('شْلونَك؟')).toBe(normArabic('شلونك'));

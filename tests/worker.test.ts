@@ -120,4 +120,13 @@ describe('accounts worker', () => {
     expect((await call('/api/me', undefined, cookieOf(r))).status).toBe(200);
     expect((await call('/api/me', undefined, cookieOf(r))).status).toBe(429);
   });
+  it('stores anonymous answer reports, counts repeats and refuses junk', async () => {
+    const r = { phrase: 'greet-afya', kind: 'arabizi', answer: ' ya3teek  il 3afia ' };
+    expect((await call('/api/report', { reports: [r, r] })).status).toBe(200);
+    const row = await env.DB.prepare('SELECT answer, n FROM reports').first() as { answer: string; n: number };
+    expect(row).toEqual({ answer: 'ya3teek il 3afia', n: 2 });
+    expect((await call('/api/report', { reports: [{ phrase: 'x; DROP', kind: 'arabizi', answer: 'a' }] })).status).toBe(400);
+    expect((await call('/api/report', { reports: [{ ...r, kind: 'other' }] })).status).toBe(400);
+    expect((await call('/api/report', { reports: [r] }, '', 'https://evil.test')).status).toBe(403);
+  });
 });

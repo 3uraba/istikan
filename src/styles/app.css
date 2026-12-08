@@ -95,6 +95,7 @@ a.row:active { transform: translateX(var(--s-1)); }
 :root[data-show='arabizi'] .ph--big .ar { font-size: var(--t-ar-m); }
 :root[data-show='ar'] .ph .az.az--tuck, .ph .az.az--faded { display: none; }
 .reveal { align-self: flex-start; min-height: var(--tap); padding: 0; border: 0; background: none; color: var(--muted); font-size: var(--t-s); text-decoration: underline; cursor: pointer; }
+.flagged { display: flex; align-items: center; min-height: var(--tap); }
 
 /* Lesson runner */
 .runner { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }

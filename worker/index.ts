@@ -1,7 +1,8 @@
 // Accounts and progress sync. Only /api/* reaches this Worker (wrangler.jsonc run_worker_first); every page
 // is a static file, so the site still works offline and without an account.
 //
-// D1 (binding DB): users(name, salt, hash, created), progress(name, state JSON, updated) and profiles(name, display).
+// D1 (binding DB): users(name, salt, hash, created), progress(name, state JSON, updated), profiles(name, display) and
+// reports(phrase, kind, answer, n, first, last): anonymous "my answer was right" reports, read with `npm run reports`.
 // SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 500) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
 import { merge, isState } from '../src/lib/merge';
 import type { State } from '../src/lib/store';
@@ -21,6 +22,7 @@ const schema = (db: D1) => ready.get(db) ?? ready.set(db, db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS users (name TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, created INTEGER NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS progress (name TEXT PRIMARY KEY, state TEXT NOT NULL, updated INTEGER NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS profiles (name TEXT PRIMARY KEY, display TEXT NOT NULL)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS reports (phrase TEXT NOT NULL, kind TEXT NOT NULL, answer TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (phrase, kind, answer))'),
 ]).catch((e) => { ready.delete(db); throw e; })).get(db)!;
 
 const findUser = (db: D1) => (name: string) => db.prepare('SELECT name, salt, hash FROM users WHERE name = ?').bind(name).first<UserRec>();
@@ -51,7 +53,7 @@ async function displayOf(db: D1, name: string): Promise<string> {
   return row?.display || name;
 }
 
-type Body = { name?: unknown; password?: unknown; state?: unknown; display?: unknown };
+type Body = { name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown };
 const creds = (b: Body) => ({ name: String(b.name ?? '').trim().toLowerCase().slice(0, 40), password: String(b.password ?? '') });
 
 async function signup(request: Request, env: Env, b: Body) {
@@ -88,6 +90,23 @@ async function login(request: Request, env: Env, b: Body) {
   return json({ name, display: await displayOf(env.DB, name), state }, 200, { 'set-cookie': await makeCookie(env.SESSION_SECRET!, rec) });
 }
 
+const MAX_REPORTS = 5000;
+const REPORT_ID = /^[a-z0-9-]{1,60}$/;
+export const cleanAnswer = (v: unknown) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+
+/** Anonymous reports that a typed answer was marked wrong but is right. No account or address is stored. */
+async function report(env: Env, b: Body) {
+  const list: unknown[] = Array.isArray(b.reports) ? b.reports.slice(0, 50) : [];
+  const ok = list.map((r) => r as Record<string, unknown>).filter((r) => r && REPORT_ID.test(String(r.phrase)) && (r.kind === 'ar' || r.kind === 'arabizi') && cleanAnswer(r.answer));
+  if (!ok.length) return json({ error: 'Bad request.' }, 400);
+  const count = await env.DB.prepare('SELECT COUNT(*) AS c FROM reports').first<{ c: number }>();
+  if ((count?.c ?? 0) >= MAX_REPORTS) return json({ ok: true, stored: 0 }); // full: drop quietly so devices stop retrying
+  const now = Date.now();
+  await env.DB.batch(ok.map((r) => env.DB.prepare('INSERT INTO reports (phrase, kind, answer, n, first, last) VALUES (?, ?, ?, 1, ?, ?) ON CONFLICT(phrase, kind, answer) DO UPDATE SET n = n + 1, last = excluded.last')
+    .bind(String(r.phrase), String(r.kind), cleanAnswer(r.answer), now, now)));
+  return json({ ok: true, stored: ok.length });
+}
+
 async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
@@ -108,6 +127,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
   if (route === 'POST /api/signup') return signup(request, env, b);
   if (route === 'POST /api/login') return login(request, env, b);
+  if (route === 'POST /api/report') return report(env, b);
   const user = await cookieUser(request, env.SESSION_SECRET, findUser(env.DB));
   if (route === 'GET /api/me') return user ? json({ name: user.name, display: await displayOf(env.DB, user.name) }) : json({ error: 'Not signed in.' }, 401);
   if (route === 'GET /api/export') {

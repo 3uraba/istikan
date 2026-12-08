@@ -4,6 +4,7 @@ import { checkArabic, checkArabizi, normArabic, type Mark } from '../lib/match';
 import { load, update, countAnswer, type State } from '../lib/store';
 import { review, isDue } from '../lib/srs';
 import { streak, dayKey } from '../lib/progress';
+import { sendReport, flushReports } from '../lib/report';
 
 type Opts = {
   steps: Step[];
@@ -82,12 +83,28 @@ export function run(o: Opts) {
   let scored = 0;
   let scoredRight = 0;
 
+  /** Returns a function that turns this answer into a right one (used by "My answer was right"). */
   const record = (ids: string[], right: boolean, first: boolean) => {
+    const before1 = new Map(ids.map((id) => [id, firstTry.get(id)]));
+    const cardsBefore = new Map(ids.map((id) => [id, state.cards[id]]));
+    const day = dayKey();
+    const counted = first;
+    const makeRight = () => {
+      for (const [id, v] of before1) { if (v === undefined) firstTry.set(id, true); else firstTry.set(id, v); }
+      if (!counted) return;
+      scoredRight++;
+      state = update((s) => {
+        const e = s.days[day];
+        if (e && e.right < e.n) e.right++;
+        if (o.mode === 'review') for (const [id, prev] of cardsBefore) if (!prev || isDue(prev)) s.cards[id] = review(prev, true);
+      });
+      document.dispatchEvent(new CustomEvent('istikan:answer', { detail: { right: true } }));
+    };
     for (const id of ids) {
       if (!firstTry.has(id)) firstTry.set(id, right);
       else if (!right) firstTry.set(id, false);
     }
-    if (!first) return;
+    if (!first) return makeRight;
     scored++; if (right) scoredRight++;
     const before = state.days[dayKey()]?.n ?? 0;
     state = update((s) => {
@@ -98,6 +115,7 @@ export function run(o: Opts) {
     document.dispatchEvent(new CustomEvent('istikan:answer', { detail: { right } }));
     const t = state.settings.target;
     if (before < t && (state.days[dayKey()]?.n ?? 0) >= t) document.dispatchEvent(new CustomEvent('istikan:target'));
+    return makeRight;
   };
 
   const setProgress = () => { bar.style.transform = `scaleX(${done / (done + queue.length || 1)})`; };
@@ -115,7 +133,7 @@ export function run(o: Opts) {
     return b;
   }
 
-  function verdict(step: Step, mark: Mark['result'], answer: Node | null, why?: string) {
+  function verdict(step: Step, mark: Mark['result'], answer: Node | null, why?: string, extra?: Node) {
     const right = mark !== 'wrong';
     const first = !retried.has(step);
     if (!right) {
@@ -129,6 +147,7 @@ export function run(o: Opts) {
     footer.replaceChildren(h('div', { class: 'wrap' },
       h('p', { class: 'verdict', role: 'status' }, title),
       answer || why ? h('div', { class: 'feedback small stack' }, answer, why && h('p', { class: 'muted' }, why)) : null,
+      extra,
       b));
     setTimeout(() => b.focus({ preventScroll: true }), 0);
     return first;
@@ -136,6 +155,14 @@ export function run(o: Opts) {
 
   const answerLine = (label: string, p: Phrase) => h('div', {}, h('p', { class: 'spec' }, label), phraseEl(p));
   const whyFor = (step: { why?: string }, p: Phrase) => step.why || p.dialectNote || '';
+
+  /** Undo the retry that a wrong verdict queued. */
+  const unretry = (step: Step) => {
+    const i = queue.lastIndexOf(step);
+    if (i >= 0) queue.splice(i, 1);
+    const n = retried.get(step) ?? 0;
+    if (n <= 1) retried.delete(step); else retried.set(step, n - 1);
+  };
 
   // ----- step renderers -----
   function teach(step: Extract<Step, { type: 'teach' }>) {
@@ -188,7 +215,7 @@ export function run(o: Opts) {
       box.append(b);
       return b;
     });
-    stage.replaceChildren(h('p', { class: 'prompt' }, prompt), shown, box);
+    stage.replaceChildren(h('p', { class: 'prompt' }, prompt), ...(shown ? [shown] : []), box);
     footer.className = 'footer';
     footer.replaceChildren(h('div', { class: 'wrap' }, h('p', { class: 'small muted' }, matchMedia('(hover: hover) and (pointer: fine)').matches ? `Click or press 1 to ${options.length}.` : 'Tap an answer.')));
   }
@@ -266,12 +293,28 @@ export function run(o: Opts) {
     const submit = () => {
       if (!input.value.trim() || input.disabled) return;
       input.disabled = true;
-      const same = [p, ...Object.values(o.bank).filter((q) => q.id !== p.id && q.en === p.en)];
-      const marks = same.map((q) => (ar ? checkArabic(input.value, q.ar) : checkArabizi(input.value, q)));
+      const all = Object.values(o.bank);
+      const same = [p, ...all.filter((q) => q.id !== p.id && q.en === p.en)];
+      // Other phrases and forms the learner might have meant: a typo as close to one of them isn't counted.
+      const rivals = [...all.filter((q) => q.en !== p.en), ...all.flatMap((q) => Object.values(q.forms ?? {}).filter(Boolean) as Form[])]
+        .filter((f) => !same.some((q) => q.arabizi === f.arabizi));
+      const marks = same.map((q) => (ar ? checkArabic(input.value, q.ar, rivals.map((f) => f.ar)) : checkArabizi(input.value, q, rivals)));
       const m = marks.find((x) => x.result === 'right') ?? marks.find((x) => x.result === 'near') ?? marks[0];
-      const note = m.result === 'near' ? `Usually written ${p.arabizi}. Numbers stand for sounds English doesn't have: 3 = ع, 7 = ح, 9 = ص, 6 = ط.` : m.result === 'wrong' ? whyFor(step, p) : '';
-      const first = verdict(step, m.result, m.result === 'right' ? null : answerLine(m.result === 'near' ? 'Spelling' : 'Answer', p), note);
-      record([p.id], m.result !== 'wrong', first);
+      const note = m.result === 'wrong' ? whyFor(step, p)
+        : m.why === 'typo' ? (ar ? 'Looks like a typo. Check the spelling above.' : `Looks like a typo. Usually written ${p.arabizi}.`)
+        : m.result === 'near' ? `Usually written ${p.arabizi}. Numbers stand for sounds English doesn't have: 3 = ع, 7 = ح, 9 = ص, 6 = ط.` : '';
+      let makeRight: (() => void) | undefined;
+      const flag = m.result === 'wrong' ? h('button', { class: 'reveal', type: 'button' }, 'My answer was right') : undefined;
+      flag?.addEventListener('click', () => {
+        makeRight?.();
+        unretry(step);
+        sendReport({ phrase: p.id, answer: input.value.trim(), kind: ar ? 'ar' : 'arabizi' });
+        footer.className = 'footer is-right';
+        footer.querySelector('.verdict')!.textContent = 'Counted as right';
+        flag.replaceWith(h('p', { class: 'flagged small muted', role: 'status' }, 'Thanks. Sent so the marking can be fixed.'));
+      });
+      const first = verdict(step, m.result, m.result === 'right' ? null : answerLine(m.result === 'near' ? 'Spelling' : 'Answer', p), note, flag);
+      makeRight = record([p.id], m.result !== 'wrong', first);
     };
     const check = footerCheck(submit);
     input.addEventListener('input', () => (check.disabled = !input.value.trim()));
@@ -282,7 +325,7 @@ export function run(o: Opts) {
       h('p', { class: 'h-l' }, p.en),
       input,
       h('p', { class: 'hint xs muted' }, ar ? 'Harakat are optional.' : 'Spelling is flexible: 3, 7, 5 or kh, ee or i all work.'),
-      kb);
+      ...(kb ? [kb] : [])); // replaceChildren prints null as text
     setTimeout(() => input.focus({ preventScroll: true }), 50);
   }
 
@@ -392,5 +435,6 @@ export function run(o: Opts) {
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
 
+  void flushReports();
   next();
 }

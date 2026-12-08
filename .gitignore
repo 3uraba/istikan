@@ -5,3 +5,4 @@ dist/
 .env*
 vault/.obsidian/workspace*.json
 public/audio/
+.dev.vars
