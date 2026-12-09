@@ -1,5 +1,5 @@
 // Temporary preview worker. Scope: /student-preview/ only. Network first, cache fallback.
-const V = "student-preview-v10";
+const V = "student-preview-v11";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./tt-header.png", "./inter-Regular.woff2", "./inter-SemiBold.woff2"])).then(() => self.skipWaiting()));
 });

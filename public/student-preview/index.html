@@ -96,7 +96,7 @@ function card(w,dn,i,lesson){
 function render(){
  var w=wk,dn=DAYS[cur],L=w.letter,h="";
  h+='<div class="wk"><span>Week commencing Monday '+fmtD(w.mon)+'</span><select aria-label="Choose week">';
- for(var o=-12;o<=40;o++){var m=new Date(w.base.getFullYear(),w.base.getMonth(),w.base.getDate()+7*o);h+='<option value="'+o+'"'+(o===off?" selected":"")+'>Week commencing Monday '+fmtD(m)+'</option>'}
+ for(var o=-1;o<=1;o++){var m=new Date(w.base.getFullYear(),w.base.getMonth(),w.base.getDate()+7*o);h+='<option value="'+o+'"'+(o===off?" selected":"")+'>Week commencing Monday '+fmtD(m)+'</option>'}
  h+='</select></div><div class="dh">';
  h+='<button class="ar l" aria-label="Previous day" type="button"'+(cur===0?" hidden":"")+'><svg viewBox="0 0 22 40" fill="none" stroke="#7384a7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="19,2 3,20 19,38"/></svg></button>';
  h+='<div class="dn">'+L+dn+'</div><div class="dots">';
