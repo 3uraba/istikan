@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#4a90e2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Student Portal">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
 <title>Student Portal</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;overscroll-behavior:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;overscroll-behavior:none}
 body{display:flex;align-items:center;justify-content:center}
-.screen{position:relative;width:100vw;height:100dvh;height:100svh;overflow:hidden;background:#fff}
+.screen{position:relative;width:100vw;height:100dvh;height:100svh;overflow:hidden;background:#111}
 .screen img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 #homeTap{position:absolute;left:4.3%;top:calc(5.8% + env(safe-area-inset-top)*0);width:11.2%;height:5%;border:0;border-radius:50%;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeTap:focus-visible{outline:2px solid white;outline-offset:2px}
-@media (min-aspect-ratio:709/1536){.screen{height:100dvh;width:calc(100dvh * 709 / 1536)}}
+@media (min-aspect-ratio:3/4){.screen{height:100dvh;width:calc(100dvh * 709 / 1536)}}
 </style>
 </head>
 <body>
@@ -39,6 +41,9 @@ image.addEventListener("click",event=>{
  }
 });
 home.addEventListener("click",showOverview);
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}));
+}
 </script>
 </body>
 </html>
