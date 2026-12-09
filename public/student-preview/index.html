@@ -38,6 +38,12 @@ body{display:flex;align-items:center;justify-content:center}
 #overviewGear svg{display:block;width:4.7cqw;height:4.7cqw}
 #overviewNamePatch{position:absolute;z-index:1;left:30.5cqw;top:20.5cqw;width:22cqw;height:6.5cqw;pointer-events:none}
 #overviewName{position:absolute;z-index:1;left:31.8cqw;top:24.3cqw;transform:translateY(-50%);max-width:62cqw;overflow:hidden;color:white;font:400 4.7cqw Roboto,Arial,sans-serif;line-height:1;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.overview-tip{position:absolute;z-index:3;left:4cqw;right:4cqw;top:140cqw;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1cqw 3cqw;padding:3cqw 4cqw;border:1px solid #dce5ec;border-radius:1.5cqw;background:rgba(255,255,255,.97);box-shadow:0 .4cqw 1.5cqw rgba(40,70,100,.16);color:#193b58;font-family:"TTInter",Inter,system-ui,sans-serif}
+.overview-tip[hidden],.account-tip[hidden]{display:none}
+.overview-tip p,.account-tip p{margin:0;font-size:max(15px,3.8cqw);line-height:1.3}
+.tip-dismiss{min-height:44px;border:0;border-radius:1cqw;padding:0 3cqw;background:#e8f0f6;color:#244b6b;font:600 max(15px,3.8cqw) "TTInter",Inter,system-ui,sans-serif;cursor:pointer}
+.tip-error:empty{display:none}
+.overview-tip .tip-error,.account-tip .tip-error{grid-column:1/-1;color:#a03939;font-size:max(14px,3.5cqw)}
 #bodyAccount{background:#f3f6f8}
 .account-page{height:100%;overflow:auto;background:#f3f6f8;color:#193b58;font-family:"TTInter",Inter,system-ui,sans-serif}
 .account-header{height:15cqw;min-height:44px;display:flex;align-items:center;gap:2cqw;padding:0 4cqw;background:#4f8fc3;color:white;font-size:max(16px,4.8cqw);font-weight:600}
@@ -52,6 +58,7 @@ body{display:flex;align-items:center;justify-content:center}
 .account-action{min-height:max(44px,11cqw);border:0;border-radius:1cqw;padding:0 4cqw;background:#4f8fc3;color:white;font:600 max(16px,4cqw) "TTInter",Inter,system-ui,sans-serif;cursor:pointer}
 .account-action--quiet{background:#e8f0f6;color:#244b6b}
 .account-status{min-height:4cqw;margin:0;color:#526b7d;font-size:max(14px,3.5cqw)}
+.account-tip{display:grid;gap:2cqw;padding:3cqw;border:1px solid #dce5ec;border-radius:1cqw;background:#f4f7fa}
 @media (min-aspect-ratio:3/4){.screen{height:100dvh;width:calc(100dvh * 709 / 1576)}}
 @font-face{font-family:"TTInter";font-weight:400;src:url(./inter-Regular.woff2) format("woff2")}
 @font-face{font-family:"TTInter";font-weight:600;src:url(./inter-SemiBold.woff2) format("woff2")}
@@ -81,7 +88,36 @@ body{display:flex;align-items:center;justify-content:center}
 </head>
 <body>
 <main class="screen" id="screen" aria-label="Edulink overview">
-<div class="stack"><div class="body" id="bodyOv"><div id="overviewBlank" aria-hidden="true"></div><img id="overviewPicture" alt="" hidden><div id="overviewGear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 1.72l-.07.51a2 2 0 0 1-1 1.38l-.43.25a2 2 0 0 1-1.72.05l-.46-.22a2 2 0 0 0-2.67.9l-.22.38a2 2 0 0 0 .45 2.67l.39.31a2 2 0 0 1 .75 1.4v.5a2 2 0 0 1-.75 1.4l-.39.31a2 2 0 0 0-.45 2.67l.22.38a2 2 0 0 0 2.67.9l.46-.22a2 2 0 0 1 1.72.05l.43.25a2 2 0 0 1 1 1.38l.07.51a2 2 0 0 0 2 1.72h.44a2 2 0 0 0 2-1.72l.07-.51a2 2 0 0 1 1-1.38l.43-.25a2 2 0 0 1 1.72-.05l.46.22a2 2 0 0 0 2.67-.9l.22-.38a2 2 0 0 0-.45-2.67l-.39-.31a2 2 0 0 1-.75-1.4v-.5a2 2 0 0 1 .75-1.4l.39-.31a2 2 0 0 0 .45-2.67l-.22-.38a2 2 0 0 0-2.67-.9l-.46.22a2 2 0 0 1-1.72-.05l-.43-.25a2 2 0 0 1-1-1.38l-.07-.51a2 2 0 0 0-2-1.72z"/><circle cx="12" cy="12" r="3"/></svg></div><canvas id="overviewNamePatch" aria-hidden="true" hidden></canvas><span id="overviewName" hidden></span></div><div class="body" id="bodyTt" style="visibility:hidden;opacity:0"><div id="ttScroll"><div id="tt"></div></div><div id="ttHead"></div></div><div class="body" id="bodyAccount" style="visibility:hidden;opacity:0"><div class="account-page"><header class="account-header"><button class="account-back" id="accountBack" type="button" aria-label="Back to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/><path d="M9 12h11"/></svg></button><span>Account Info</span></header><form class="account-form" id="accountForm"><div class="account-photo"><div id="accountPlaceholder" class="account-placeholder" role="img" aria-label="No profile picture"></div><img id="accountPicture" alt="Profile picture" hidden><button class="account-action account-action--quiet" id="changePicture" type="button">Change picture</button><input id="accountFile" type="file" accept="image/*" hidden></div><label class="account-field">Name<input id="accountName" name="name" type="text" maxlength="40" autocomplete="name" required></label><p class="account-status" id="accountStatus" role="status" aria-live="polite"></p><button class="account-action" type="submit">Save changes</button></form></div></div><button id="homeTap" aria-label="Home" hidden></button><button id="accountTap" type="button" aria-label="Account Info" title="Account Info"></button></div>
+<div class="stack">
+  <div class="body" id="bodyOv">
+    <div id="overviewBlank" aria-hidden="true"></div><img id="overviewPicture" alt="" hidden>
+    <div id="overviewGear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 1.72l-.07.51a2 2 0 0 1-1 1.38l-.43.25a2 2 0 0 1-1.72.05l-.46-.22a2 2 0 0 0-2.67.9l-.22.38a2 2 0 0 0 .45 2.67l.39.31a2 2 0 0 1 .75 1.4v.5a2 2 0 0 1-.75 1.4l-.39.31a2 2 0 0 0-.45 2.67l.22.38a2 2 0 0 0 2.67.9l.46-.22a2 2 0 0 1 1.72.05l.43.25a2 2 0 0 1 1 1.38l.07.51a2 2 0 0 0 2 1.72h.44a2 2 0 0 0 2-1.72l.07-.51a2 2 0 0 1 1-1.38l.43-.25a2 2 0 0 1 1.72-.05l.46.22a2 2 0 0 0 2.67-.9l.22-.38a2 2 0 0 0-.45-2.67l-.39-.31a2 2 0 0 1-.75-1.4v-.5a2 2 0 0 1 .75-1.4l.39-.31a2 2 0 0 0 .45-2.67l-.22-.38a2 2 0 0 0-2.67-.9l-.46.22a2 2 0 0 1-1.72-.05l-.43-.25a2 2 0 0 1-1-1.38l-.07-.51a2 2 0 0 0-2-1.72z"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <canvas id="overviewNamePatch" aria-hidden="true" hidden></canvas><span id="overviewName" hidden></span>
+    <aside class="overview-tip" id="overviewTip">
+      <p>Tap Account Info to add your name and photo.</p>
+      <button class="tip-dismiss" id="dismissOverviewTip" type="button">Hide</button>
+      <p class="tip-error" data-tip-error></p>
+    </aside>
+  </div>
+  <div class="body" id="bodyTt" style="visibility:hidden;opacity:0"><div id="ttScroll"><div id="tt"></div></div><div id="ttHead"></div></div>
+  <div class="body" id="bodyAccount" style="visibility:hidden;opacity:0">
+    <div class="account-page">
+      <header class="account-header"><button class="account-back" id="accountBack" type="button" aria-label="Back to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/><path d="M9 12h11"/></svg></button><span>Account Info</span></header>
+      <form class="account-form" id="accountForm">
+        <div class="account-photo"><div id="accountPlaceholder" class="account-placeholder" role="img" aria-label="No profile picture"></div><img id="accountPicture" alt="Profile picture" hidden><button class="account-action account-action--quiet" id="changePicture" type="button">Change picture</button><input id="accountFile" type="file" accept="image/*" hidden></div>
+        <label class="account-field">Name<input id="accountName" name="name" type="text" maxlength="40" autocomplete="name" required></label>
+        <aside class="account-tip" id="accountTip">
+          <p>Choose a picture and edit your name here, then save your changes.</p>
+          <button class="tip-dismiss" id="dismissAccountTip" type="button">Hide tip</button>
+          <p class="tip-error" data-tip-error></p>
+        </aside>
+        <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
+        <button class="account-action" type="submit">Save changes</button>
+      </form>
+    </div>
+  </div>
+  <button id="homeTap" aria-label="Home" hidden></button><button id="accountTap" type="button" aria-label="Account Info" title="Account Info"></button>
+</div>
 <div class="bar" aria-hidden="true"></div>
 </main>
 <script>(function(){
@@ -157,8 +193,21 @@ const home=document.getElementById("homeTap");
 const accountTap=document.getElementById("accountTap"),accountBack=document.getElementById("accountBack"),accountForm=document.getElementById("accountForm");
 const accountFile=document.getElementById("accountFile"),accountPicture=document.getElementById("accountPicture"),accountPlaceholder=document.getElementById("accountPlaceholder"),accountNameInput=document.getElementById("accountName"),accountStatus=document.getElementById("accountStatus");
 const overviewBlank=document.getElementById("overviewBlank"),overviewPicture=document.getElementById("overviewPicture"),overviewName=document.getElementById("overviewName"),overviewNamePatch=document.getElementById("overviewNamePatch");
-const PROFILE_KEY="edulink-profile-picture",NAME_KEY="edulink-profile-name";
+const PROFILE_KEY="edulink-profile-picture",NAME_KEY="edulink-profile-name",DEFAULT_NAME="John Doe",OVERVIEW_TIP_KEY="edulink-hide-overview-tip",ACCOUNT_TIP_KEY="edulink-hide-account-tip";
+const overviewTip=document.getElementById("overviewTip"),accountTip=document.getElementById("accountTip");
 let pendingPicture="",namePatchPromise;
+function initializeTip(tip,key){
+ try{tip.hidden=localStorage.getItem(key)==="1";}
+ catch(error){tip.querySelector("[data-tip-error]").textContent="This tip's saved visibility could not be read.";console.error(error);}
+}
+function dismissTip(tip,key){
+ try{localStorage.setItem(key,"1");tip.hidden=true;}
+ catch(error){tip.querySelector("[data-tip-error]").textContent="This tip could not be hidden on this device.";console.error(error);}
+}
+initializeTip(overviewTip,OVERVIEW_TIP_KEY);
+initializeTip(accountTip,ACCOUNT_TIP_KEY);
+document.getElementById("dismissOverviewTip").addEventListener("click",()=>dismissTip(overviewTip,OVERVIEW_TIP_KEY));
+document.getElementById("dismissAccountTip").addEventListener("click",()=>dismissTip(accountTip,ACCOUNT_TIP_KEY));
 function drawNamePatch(){
  if(namePatchPromise)return namePatchPromise;
  namePatchPromise=new Promise((resolve,reject)=>{
@@ -189,18 +238,19 @@ function drawNamePatch(){
  return namePatchPromise;
 }
 function updateOverviewProfile(){
+ let picture=null,name=DEFAULT_NAME;
  try{
-  const picture=localStorage.getItem(PROFILE_KEY),name=localStorage.getItem(NAME_KEY);
-  overviewBlank.hidden=!!picture;
-  overviewPicture.hidden=!picture;if(picture)overviewPicture.src=picture;
-  overviewName.hidden=!name;overviewNamePatch.hidden=!name;
-  if(name){overviewName.textContent=name;drawNamePatch().catch(error=>console.error(error));}
+  picture=localStorage.getItem(PROFILE_KEY);name=localStorage.getItem(NAME_KEY)||DEFAULT_NAME;
  }catch(error){console.error(error);}
+ overviewBlank.hidden=!!picture;
+ overviewPicture.hidden=!picture;if(picture)overviewPicture.src=picture;
+ overviewName.hidden=false;overviewNamePatch.hidden=false;overviewName.textContent=name;
+ drawNamePatch().catch(error=>console.error(error));
 }
 updateOverviewProfile();
 function showAccount(){
  accountStatus.textContent="";pendingPicture="";
- let savedPicture=null,savedName="Yasin Ali";
+ let savedPicture=null,savedName=DEFAULT_NAME;
  try{savedPicture=localStorage.getItem(PROFILE_KEY);savedName=localStorage.getItem(NAME_KEY)||savedName;}
  catch(error){accountStatus.textContent="Saved profile details could not be read.";console.error(error);}
  accountNameInput.value=savedName;
