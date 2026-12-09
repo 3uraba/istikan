@@ -6,7 +6,9 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light dark; }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 body { margin: 0; min-height: 100dvh; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: var(--t-m); font-weight: var(--w-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, ul, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }

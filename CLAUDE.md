@@ -37,6 +37,7 @@ Run `git pull` before reading or changing anything.
 ## Look
 
 - Same cosy notebook style as Yasin's CS revision site: cream paper, warm ink, one terracotta accent used sparingly, Fraunces (display), DM Sans (body), JetBrains Mono (labels), Noto Naskh Arabic for Arabic, always right-to-left and larger than the Latin text.
+- Dark mode: the colour tokens are `light-dark(day, night)` pairs (night is the same notebook by lamplight: dark brown paper `#1d1915`, cream ink, lighter terracotta). `color-scheme` on `html` picks which one shows: the device setting by default, or `data-theme="light|dark"` from Settings > Appearance (`src/lib/theme.ts`, per device in `istikan:theme`, not synced; Base.astro's inline head script applies it before paint and keep both in step). Two `theme-color` metas (light and dark) are switched by media. New colours must be token pairs; check both schemes when changing anything visual.
 - All design values live in `src/styles/tokens.css`; `scripts/check-style.mjs` fails the build if raw colours, sizes, fonts, durations, easings, shadows or gradients appear elsewhere, or if anything but transform and opacity animates.
 - Rows with hairlines, no shadows, no gradients, no emoji, no exclamation marks, sentence case. Taps at least 44px, inputs at least 16px. Decorative motion off under reduced motion.
 - Don't change the visual identity without showing Yasin a preview first.
@@ -56,6 +57,8 @@ Password reset or email, social login, AI marking or chat (token cost), payments
 Blunt and short. Push back before doing something if a better long-term option exists: the problem, the better option, the cost of each. Ask a few specific questions when a request is unclear. Never put passwords or keys in the repo or chat.
 
 ## Status
+
+Pushed (9 Dec): dark mode (follows the device; Settings > Appearance can force light or dark on that device).
 
 Pushed (9 Dec): Saudi units 7 to 10 and the passcode-locked native-speaker questionnaire at `/verify/<dialect>/` (needs the `REVIEW_PASSCODE` secret set in Cloudflare before it opens).
 

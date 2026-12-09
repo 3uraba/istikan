@@ -14,6 +14,15 @@ import { TARGETS } from '../../lib/progress';
       </div>
     </section>
     <section class="stack">
+      <h2 class="h-l">Appearance</h2>
+      <p class="small muted">On this device only.</p>
+      <div class="rows" role="radiogroup" aria-label="Appearance">
+        <label class="choice"><input type="radio" name="theme" value="system" /> <span>Match my device<br /><span class="xs muted">Light by day, dark at night if your phone or computer does that.</span></span></label>
+        <label class="choice"><input type="radio" name="theme" value="light" /> <span>Light<br /><span class="xs muted">Cream paper, dark ink.</span></span></label>
+        <label class="choice"><input type="radio" name="theme" value="dark" /> <span>Dark<br /><span class="xs muted">Dark paper, cream ink. Easier at night.</span></span></label>
+      </div>
+    </section>
+    <section class="stack">
       <h2 class="h-l">Show first</h2>
       <div class="rows" role="radiogroup" aria-label="Show first">
         <label class="choice"><input type="radio" name="show" value="both" /> <span>Arabic and Arabizi together<br /><span class="xs muted">Arabic large, Arabizi under it, English last.</span></span></label>
@@ -67,6 +76,9 @@ import { TARGETS } from '../../lib/progress';
   import { load, update, save, reset, applySettings, type Show } from '../../lib/store';
   import { accountName, accountDisplay } from '../../lib/account';
   import { getDialect, setDialect } from '../../lib/dialect';
+  import { getTheme, setTheme, type Theme } from '../../lib/theme';
+  const theme = getTheme();
+  document.querySelectorAll<HTMLInputElement>('input[name=theme]').forEach((r) => { r.checked = r.value === theme; r.addEventListener('change', () => setTheme(r.value as Theme)); });
   const courseIds = [...document.querySelectorAll<HTMLInputElement>('input[name=course]')].map((r) => r.value);
   const course = getDialect(courseIds);
   document.querySelectorAll<HTMLInputElement>('input[name=course]').forEach((r) => { r.checked = r.value === course; r.addEventListener('change', () => { setDialect(r.value); location.reload(); }); });

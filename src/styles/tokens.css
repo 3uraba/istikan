@@ -2,15 +2,17 @@
    scripts/check-style.mjs fails the build if they appear anywhere else.
    Feel: a cosy notebook, copied from the CS revision site. Cream paper, warm ink, one terracotta accent. */
 :root {
-  --paper: #f6efe1;
-  --surface: #fbf7ee;
-  --ink: #2b2420;
-  --muted: #6c6056;
-  --accent: #a84a28;
-  --on-accent: #fbf7ee;
-  --wrong: #a9402a;
-  --amber: #946410;
-  --right: #4a7344;
+  /* light-dark(day, night): night is the same notebook by lamplight, warm dark brown paper and cream ink.
+     Which one shows is set by color-scheme in app.css (the device setting, or Settings > Appearance). */
+  --paper: light-dark(#f6efe1, #1d1915);
+  --surface: light-dark(#fbf7ee, #27211c);
+  --ink: light-dark(#2b2420, #ede4d4);
+  --muted: light-dark(#6c6056, #a8998a);
+  --accent: light-dark(#a84a28, #e0835c);
+  --on-accent: light-dark(#fbf7ee, #1d1915);
+  --wrong: light-dark(#a9402a, #e58a70);
+  --amber: light-dark(#946410, #d9a94e);
+  --right: light-dark(#4a7344, #93bb83);
   --line: color-mix(in srgb, var(--ink) 13%, transparent);
   --tint-right: color-mix(in srgb, var(--right) 13%, var(--paper));
   --tint-wrong: color-mix(in srgb, var(--wrong) 11%, var(--paper));

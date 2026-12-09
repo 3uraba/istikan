@@ -17,7 +17,8 @@ const tabs = [
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title ? `${title} · Istikan` : 'Istikan · spoken Arabic'}</title>
     <meta name="description" content="Short lessons in spoken Arabic (Iraqi and Saudi), in Arabic script, Arabizi and English." />
-    <meta name="theme-color" content="#f6efe1" /><!-- check-style-ignore: browser chrome needs a literal colour -->
+    <meta name="theme-color" content="#f6efe1" media="(prefers-color-scheme: light)" data-tc="light" /><!-- check-style-ignore: browser chrome needs a literal colour (tokens --paper) -->
+    <meta name="theme-color" content="#1d1915" media="(prefers-color-scheme: dark)" data-tc="dark" /><!-- check-style-ignore: browser chrome needs a literal colour (tokens --paper) -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-180.png" />
@@ -25,6 +26,8 @@ const tabs = [
     <meta name="apple-mobile-web-app-title" content="Istikan" />
     <script is:inline>
       try { const s = JSON.parse(localStorage.getItem('istikan:v1') || 'null'); if (s && s.settings) document.documentElement.dataset.show = s.settings.show; } catch {}
+      // Appearance (src/lib/theme.ts): applied here so a forced light or dark page never flashes the other one.
+      try { const t = localStorage.getItem('istikan:theme'); if (t === 'light' || t === 'dark') { document.documentElement.dataset.theme = t; document.querySelectorAll('meta[name=theme-color][data-tc]').forEach((m) => { m.media = m.dataset.tc === t ? 'all' : 'not all'; }); } } catch {}
       if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
     </script>
   </head>
