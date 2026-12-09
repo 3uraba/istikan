@@ -1,0 +1,556 @@
+[
+ {
+  "id": "sa-il-yoom",
+  "ar": "اليَوْم",
+  "arabizi": "il-yoom",
+  "arabiziAlt": [
+   "al-yoom",
+   "ilyoom",
+   "il-yom",
+   "el-yoom"
+  ],
+  "en": "Today",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Today, this day.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-bukra",
+  "ar": "بُكْرَة",
+  "arabizi": "bukra",
+  "arabiziAlt": [
+   "bukrah",
+   "bokra"
+  ],
+  "en": "Tomorrow",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Tomorrow.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-il-baarih",
+  "ar": "البارِح",
+  "arabizi": "il-baarih",
+  "arabiziAlt": [
+   "il-barih",
+   "al-baarih",
+   "il-baari7",
+   "ilbaarih"
+  ],
+  "en": "Yesterday",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Yesterday.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Najdi and Gulf il-baarih, or ams? Which does a Riyadh speaker say for yesterday?",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-il-heen",
+  "ar": "الحِين",
+  "arabizi": "il-heen",
+  "arabiziAlt": [
+   "al-heen",
+   "il-7een",
+   "ilheen",
+   "il-hin"
+  ],
+  "en": "Now",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Now, right now.",
+  "avoid": "",
+  "dialectNote": "Very Saudi. Iraqi says hissa.",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-ba3dein",
+  "ar": "بَعْدَيْن",
+  "arabizi": "ba3dein",
+  "arabiziAlt": [
+   "ba3dain",
+   "ba3den",
+   "baadain",
+   "ba3dayn"
+  ],
+  "en": "Later, afterwards",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Later, or putting something off politely.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-ana-mashghool-il-yoom",
+  "ar": "أَنا مَشْغول اليَوْم",
+  "arabizi": "ana mashghool il-yoom",
+  "arabiziAlt": [
+   "ana mashghul il-yoom",
+   "ana mashghool al-yoom"
+  ],
+  "en": "I am busy today",
+  "literal": "",
+  "addressee": null,
+  "speaker": "m",
+  "register": "neutral",
+  "forms": {},
+  "use": "Saying you cannot make it today (said by a man).",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-yom-il-jum3a",
+  "ar": "يَوْم الجُمْعَة",
+  "arabizi": "yom il-jum3a",
+  "arabiziAlt": [
+   "il-jum3a",
+   "yoom il-jum3a",
+   "yom aljum3a",
+   "yom il-jum3ah",
+   "yom il-juma"
+  ],
+  "en": "Friday",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Friday, the main day off.",
+  "avoid": "",
+  "dialectNote": "The Saudi weekend is Friday and Saturday; Sunday is the first working day.",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time",
+   "days"
+  ]
+ },
+ {
+  "id": "sa-yom-is-sabt",
+  "ar": "يَوْم السَّبْت",
+  "arabizi": "yom is-sabt",
+  "arabiziAlt": [
+   "is-sabt",
+   "yoom is-sabt",
+   "yom as-sabt",
+   "yom il-sabt"
+  ],
+  "en": "Saturday",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Saturday.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time",
+   "days"
+  ]
+ },
+ {
+  "id": "sa-yom-il-a7ad",
+  "ar": "يَوْم الأَحَد",
+  "arabizi": "yom il-a7ad",
+  "arabiziAlt": [
+   "il-a7ad",
+   "yom il-ahad",
+   "yoom il-a7ad",
+   "yom al-ahad"
+  ],
+  "en": "Sunday",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Sunday, the start of the working week.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time",
+   "days"
+  ]
+ },
+ {
+  "id": "sa-yom-il-ithnain",
+  "ar": "يَوْم الاثْنَيْن",
+  "arabizi": "yom il-ithnain",
+  "arabiziAlt": [
+   "il-ithnain",
+   "yom il-ithnein",
+   "yom il-ethnain",
+   "yoom il-ithnain"
+  ],
+  "en": "Monday",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Monday.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time",
+   "days"
+  ]
+ },
+ {
+  "id": "sa-weesh-il-yoom",
+  "ar": "وِيش اليَوْم",
+  "arabizi": "weesh il-yoom",
+  "arabiziAlt": [
+   "wish il-yoom",
+   "eesh il-yoom",
+   "weesh al-yoom"
+  ],
+  "en": "What day is it today?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Asking the day of the week.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Is \"weesh il-yoom?\" the natural way to ask what day it is, or would you say \"il-yoom weesh?\"",
+  "audio": null,
+  "tags": [
+   "time",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-yom-ith-thalaatha",
+  "ar": "يَوْم الثَّلاثاء",
+  "arabizi": "yom ith-thalaatha",
+  "arabiziAlt": [
+   "ith-thalaatha",
+   "yom il-thalatha",
+   "yom ith-thaloothaa",
+   "yom ath-thulatha"
+  ],
+  "en": "Tuesday",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Tuesday.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Riyadh: ith-thalaatha, or the older Najdi ith-thaloothaa (الثلوث)?",
+  "audio": null,
+  "tags": [
+   "time",
+   "days"
+  ]
+ },
+ {
+  "id": "sa-yom-il-arbi3aa",
+  "ar": "يَوْم الأَرْبِعاء",
+  "arabizi": "yom il-arbi3aa",
+  "arabiziAlt": [
+   "il-arbi3aa",
+   "yom il-arbi3a",
+   "yom il-arba3a",
+   "yom al-arbi3a"
+  ],
+  "en": "Wednesday",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Wednesday.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Vowels: il-arbi3aa or il-arba3aa?",
+  "audio": null,
+  "tags": [
+   "time",
+   "days"
+  ]
+ },
+ {
+  "id": "sa-yom-il-khamees",
+  "ar": "يَوْم الخَميس",
+  "arabizi": "yom il-khamees",
+  "arabiziAlt": [
+   "il-khamees",
+   "yom il-5amees",
+   "yom il-khamis",
+   "yoom il-khamees"
+  ],
+  "en": "Thursday",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Thursday, the last working day.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time",
+   "days"
+  ]
+ },
+ {
+  "id": "sa-il-usbuu3-ij-jaay",
+  "ar": "الأُسْبوع الجّاي",
+  "arabizi": "il-usbuu3 ij-jaay",
+  "arabiziAlt": [
+   "il-usboo3 ij-jaay",
+   "il-esboo3 ij-jay",
+   "al-usbu3 al-jaay",
+   "il-usbuu3 il-jaay"
+  ],
+  "en": "Next week",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Next week.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "\"il-usbuu3 ij-jaay\" or \"il-usbuu3 illi jaay\"? And is it usbuu3 or esbuu3 in speech?",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-kam-is-saa3a",
+  "ar": "كَم السّاعَة",
+  "arabizi": "kam is-saa3a",
+  "arabiziAlt": [
+   "kam il-saa3a",
+   "kam is-sa3a",
+   "kam assaa3a",
+   "kam is-saa3ah"
+  ],
+  "en": "What time is it?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Asking the time.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-is-saa3a-thalaath",
+  "ar": "السّاعَة ثَلاث",
+  "arabizi": "is-saa3a thalaath",
+  "arabiziAlt": [
+   "is-sa3a thalaath",
+   "il-saa3a thalaath",
+   "is-saa3a thalath"
+  ],
+  "en": "It's three o'clock",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Telling the time.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Najdi \"thalaath\" for three o'clock, or \"thalaatha\"?",
+  "audio": null,
+  "tags": [
+   "time",
+   "numbers"
+  ]
+ },
+ {
+  "id": "sa-mita",
+  "ar": "مَتى",
+  "arabizi": "mita",
+  "arabiziAlt": [
+   "mitaa",
+   "meta",
+   "mata"
+  ],
+  "en": "When?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Asking when something happens.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Riyadh pronunciation: mita, mitaa or mata?",
+  "audio": null,
+  "tags": [
+   "time",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-is-sub7",
+  "ar": "الصُّبْح",
+  "arabizi": "is-sub7",
+  "arabiziAlt": [
+   "is-subh",
+   "as-subh",
+   "il-sub7",
+   "is-sbu7"
+  ],
+  "en": "In the morning",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "The morning, in the morning.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-ba3d-il-3asr",
+  "ar": "بَعْد العَصْر",
+  "arabizi": "ba3d il-3asr",
+  "arabiziAlt": [
+   "ba3d il-asr",
+   "baad il-3asr",
+   "ba3d al-3asr"
+  ],
+  "en": "Late afternoon (after the afternoon prayer)",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Arranging to meet: times are often given by prayer.",
+  "avoid": "",
+  "dialectNote": "Prayer times are a normal way to fix a time in Saudi.",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ },
+ {
+  "id": "sa-ashoofak-bukra",
+  "ar": "أَشوفَك بُكْرَة",
+  "arabizi": "ashoofak bukra",
+  "arabiziAlt": [
+   "ashufak bukra",
+   "ashoofak bokra"
+  ],
+  "en": "See you tomorrow",
+  "literal": "",
+  "addressee": "m",
+  "speaker": null,
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "أَشوفِك بُكْرَة",
+    "arabizi": "ashoofich bukra"
+   }
+  },
+  "use": "Saying goodbye when you will meet again tomorrow.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Feminine: ashoofich or ashoofik?",
+  "audio": null,
+  "tags": [
+   "time",
+   "farewell"
+  ]
+ }
+]

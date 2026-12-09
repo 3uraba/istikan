@@ -1,0 +1,110 @@
+{
+  "id": "sa-42-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ta3baan",
+        "sa-mabsoot",
+        "sa-za3laan",
+        "sa-mareedh"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-wallah",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma3alaish",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sidg",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-inshallah",
+        "sa-mashallah",
+        "sa-yalla",
+        "sa-mabrook"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yaa-salaam",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-salaamtak",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mashghool",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Catching up",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-hala"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-weesh-akhbarak"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-mabsoot"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-sidg"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-wallah"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-mashallah"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-yalla"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ana-ta3baan-marra"
+    },
+    {
+      "type": "build",
+      "phrase": "sa-allah-yibaarik-feek"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-mabrook",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-inshallah",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

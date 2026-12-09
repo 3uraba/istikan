@@ -1,0 +1,131 @@
+{
+  "id": "sa-41-reactions",
+  "title": "Reacting to news",
+  "minutes": 7,
+  "teaches": [
+    "sa-sidg",
+    "sa-yaa-salaam",
+    "sa-mumtaaz",
+    "sa-mabrook",
+    "sa-allah-yibaarik-feek",
+    "sa-salaamtak"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-sidg"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yaa-salaam"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sidg",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mumtaaz"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mabrook"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mumtaaz",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-allah-yibaarik-feek"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-salaamtak"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-allah-yibaarik-feek",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-sidg",
+        "sa-yaa-salaam",
+        "sa-mumtaaz"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-mabrook",
+        "sa-allah-yibaarik-feek",
+        "sa-salaamtak"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yaa-salaam",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mabrook",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-salaamtak",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Good news, bad news",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-mabrook"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-allah-yibaarik-feek"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-mashallah"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-mareedh"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-salaamtak"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-allah-yisalmak"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-allah-yibaarik-feek"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-mabrook",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-mumtaaz",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

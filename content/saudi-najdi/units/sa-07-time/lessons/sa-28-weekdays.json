@@ -1,0 +1,102 @@
+{
+  "id": "sa-28-weekdays",
+  "title": "The rest of the week",
+  "minutes": 5,
+  "teaches": [
+    "sa-yom-ith-thalaatha",
+    "sa-yom-il-arbi3aa",
+    "sa-yom-il-khamees",
+    "sa-il-usbuu3-ij-jaay"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-yom-ith-thalaatha"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yom-il-arbi3aa"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yom-ith-thalaatha",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yom-il-khamees"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-usbuu3-ij-jaay"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yom-il-khamees",
+      "show": "en"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-yom-ith-thalaatha",
+        "sa-yom-il-arbi3aa",
+        "sa-yom-il-khamees",
+        "sa-il-usbuu3-ij-jaay"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yom-il-arbi3aa",
+      "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-usbuu3-ij-jaay",
+      "show": "ar"
+    },
+    {
+      "type": "dialogue",
+      "title": "End of the week",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-weesh-il-yoom"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-yom-il-khamees"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-il-usbuu3-ij-jaay"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ma-feeh-mushkila"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-il-usbuu3-ij-jaay",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-yom-il-khamees",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-yom-ith-thalaatha",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

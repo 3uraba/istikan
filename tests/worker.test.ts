@@ -1,7 +1,7 @@
 // The accounts Worker against an in-memory SQLite database standing in for D1.
 import { describe, it, expect, beforeEach } from 'vitest';
 import { DatabaseSync } from 'node:sqlite';
-import worker from '../worker/index';
+import worker, { _resetPassTries } from '../worker/index';
 import { _resetTries } from '../worker/auth';
 import type { State } from '../src/lib/store';
 
@@ -11,6 +11,7 @@ function fakeD1() {
     bind: (...v: unknown[]) => stmt(sql, v),
     first: async () => (db.prepare(sql).get(...(args as never[])) as unknown) ?? null,
     run: async () => db.prepare(sql).run(...(args as never[])),
+    all: async () => ({ results: db.prepare(sql).all(...(args as never[])) }),
   });
   return { prepare: (sql: string) => stmt(sql), batch: async (s: { run: () => Promise<unknown> }[]) => { for (const x of s) await x.run(); } };
 }
@@ -22,8 +23,8 @@ const state = (cards: Record<string, number>, settingsAt = 0): State => ({
   lessons: {}, units: {}, days: {}, lastBackup: 0, streak: { last: '', days: 0 },
 });
 
-let env: { DB: ReturnType<typeof fakeD1>; SESSION_SECRET: string };
-beforeEach(() => { env = { DB: fakeD1(), SESSION_SECRET: 'test-secret' }; _resetTries(); });
+let env: { DB: ReturnType<typeof fakeD1>; SESSION_SECRET: string; REVIEW_PASSCODE?: string };
+beforeEach(() => { env = { DB: fakeD1(), SESSION_SECRET: 'test-secret' }; _resetTries(); _resetPassTries(); });
 
 const call = (path: string, body?: unknown, cookie = '', origin = ORIGIN) => worker.fetch(new Request(ORIGIN + path, {
   method: body === undefined ? 'GET' : 'POST',
@@ -128,5 +129,38 @@ describe('accounts worker', () => {
     expect((await call('/api/report', { reports: [{ phrase: 'x; DROP', kind: 'arabizi', answer: 'a' }] })).status).toBe(400);
     expect((await call('/api/report', { reports: [{ ...r, kind: 'other' }] })).status).toBe(400);
     expect((await call('/api/report', { reports: [r] }, '', 'https://evil.test')).status).toBe(403);
+  });
+});
+
+describe('native-speaker questionnaire', () => {
+  const D = 'saudi-najdi';
+  it('is closed until REVIEW_PASSCODE is set, and refuses a wrong passcode', async () => {
+    expect((await call('/api/verify/unlock', { dialect: D, passcode: 'x' })).status).toBe(503);
+    env.REVIEW_PASSCODE = 'long tea passcode';
+    expect((await call('/api/verify/unlock', { dialect: D, passcode: 'admin' })).status).toBe(401);
+    expect((await call('/api/verify/results', { dialect: D, passcode: 'admin' })).status).toBe(401);
+    expect((await call('/api/verify/unlock', { dialect: D, passcode: 'long tea passcode' })).status).toBe(200);
+    for (let i = 0; i < 6; i++) await call('/api/verify/unlock', { dialect: D, passcode: 'guess' + i });
+    expect((await call('/api/verify/unlock', { dialect: D, passcode: 'long tea passcode' })).status).toBe(429);
+  }, 20000);
+
+  it('stores answers, needs a note when incorrect, and replaces a resent answer', async () => {
+    env.REVIEW_PASSCODE = 'pc';
+    const base = { dialect: D, passcode: 'pc', reviewer: 'Abu Fahad' };
+    const noNote = await call('/api/verify/submit', { ...base, answers: [{ phrase: 'sa-mai', verdict: 'wrong', note: ' ' }] });
+    expect(noNote.status).toBe(400);
+    expect((await noNote.json() as { missing: string[] }).missing).toEqual(['sa-mai']);
+    expect((await call('/api/verify/submit', { ...base, reviewer: '', answers: [{ phrase: 'sa-mai', verdict: 'right' }] })).status).toBe(400);
+    const ok = await call('/api/verify/submit', { ...base, answers: [
+      { phrase: 'sa-mai', verdict: 'wrong', note: 'We say <b>moya</b>', shown: 'مَيّ mai' },
+      { phrase: 'sa-shahi', verdict: 'right', note: 'ignored' },
+      { phrase: 'BAD ID', verdict: 'right' },
+    ] });
+    expect(ok.status).toBe(200);
+    expect((await ok.json() as { stored: number }).stored).toBe(2);
+    await call('/api/verify/submit', { ...base, answers: [{ phrase: 'sa-shahi', verdict: 'wrong', note: 'chai' }] });
+    const res = await call('/api/verify/results', { dialect: D, passcode: 'pc' });
+    const rows = (await res.json() as { results: { phrase: string; verdict: string; note: string }[] }).results;
+    expect(rows.map((r) => [r.phrase, r.verdict, r.note])).toEqual([['sa-mai', 'wrong', 'We say  b moya /b'.replace(/\s+/g, ' ')], ['sa-shahi', 'wrong', 'chai']]);
   });
 });

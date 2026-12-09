@@ -1,0 +1,109 @@
+{
+  "id": "sa-40-little-words",
+  "title": "The little words",
+  "minutes": 6,
+  "teaches": [
+    "sa-inshallah",
+    "sa-mashallah",
+    "sa-wallah",
+    "sa-yalla",
+    "sa-ma3alaish"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-inshallah"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mashallah"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-inshallah",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-wallah"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yalla"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-wallah",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ma3alaish"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma3alaish",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-inshallah",
+        "sa-mashallah",
+        "sa-wallah",
+        "sa-yalla",
+        "sa-ma3alaish"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mashallah",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yalla",
+      "show": "en"
+    },
+    {
+      "type": "dialogue",
+      "title": "Making a plan",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-ashoofak-bukra"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-inshallah"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-yalla"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ma3a-salama"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-yalla",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-wallah",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ma3alaish",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

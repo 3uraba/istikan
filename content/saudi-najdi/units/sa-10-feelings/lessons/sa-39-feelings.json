@@ -1,0 +1,123 @@
+{
+  "id": "sa-39-feelings",
+  "title": "How you feel",
+  "minutes": 7,
+  "teaches": [
+    "sa-ta3baan",
+    "sa-mabsoot",
+    "sa-za3laan",
+    "sa-mashghool",
+    "sa-mareedh",
+    "sa-ana-ta3baan-marra"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-ta3baan"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mabsoot"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ta3baan",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-za3laan"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mashghool"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-za3laan",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mareedh"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ana-ta3baan-marra"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mareedh",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ta3baan",
+        "sa-mabsoot",
+        "sa-za3laan"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-mashghool",
+        "sa-mareedh",
+        "sa-ana-ta3baan-marra"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mabsoot",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mashghool",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ana-ta3baan-marra",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "How are you, really",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-shlonak"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ana-ta3baan-marra"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-mabsoot"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ana-ta3baan-marra"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ta3baan",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-mabsoot",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

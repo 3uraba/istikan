@@ -3,14 +3,16 @@
 //
 // D1 (binding DB): users(name, salt, hash, created), progress(name, state JSON, updated), profiles(name, display) and
 // reports(phrase, kind, answer, n, first, last): anonymous "my answer was right" reports, read with `npm run reports`.
+// verifications(dialect, phrase, reviewer, verdict, note, shown, updated): a native speaker's answers from /verify/<dialect>/,
+// gated by the REVIEW_PASSCODE secret; read on that page or with `npm run verifications`.
 // SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 500) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
 import { merge, isState } from '../src/lib/merge';
 import type { State } from '../src/lib/store';
 import { NAME_RE, MAX_PASSWORD, passwordProblem, hashPassword, checkPassword, DUMMY, makeCookie, clearCookie, cookieUser, allowed, failed, sameOrigin, type RateLimit, type UserRec } from './auth';
 
-interface Stmt { bind(...v: unknown[]): Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown> }
+interface Stmt { bind(...v: unknown[]): Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown>; all<T = Record<string, unknown>>(): Promise<{ results: T[] }> }
 interface D1 { prepare(sql: string): Stmt; batch(s: Stmt[]): Promise<unknown> }
-interface Env { DB: D1; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; API_LIMIT?: RateLimit; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string }
+interface Env { DB: D1; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; API_LIMIT?: RateLimit; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string; REVIEW_PASSCODE?: string }
 
 const MAX_BODY = 1_500_000;
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -22,6 +24,7 @@ const schema = (db: D1) => ready.get(db) ?? ready.set(db, db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS users (name TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, created INTEGER NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS progress (name TEXT PRIMARY KEY, state TEXT NOT NULL, updated INTEGER NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS profiles (name TEXT PRIMARY KEY, display TEXT NOT NULL)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS verifications (dialect TEXT NOT NULL, phrase TEXT NOT NULL, reviewer TEXT NOT NULL, verdict TEXT NOT NULL, note TEXT NOT NULL, shown TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (phrase, reviewer))'),
   db.prepare('CREATE TABLE IF NOT EXISTS reports (phrase TEXT NOT NULL, kind TEXT NOT NULL, answer TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (phrase, kind, answer))'),
 ]).catch((e) => { ready.delete(db); throw e; })).get(db)!;
 
@@ -53,7 +56,7 @@ async function displayOf(db: D1, name: string): Promise<string> {
   return row?.display || name;
 }
 
-type Body = { name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown };
+type Body = { name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown; passcode?: unknown; reviewer?: unknown; dialect?: unknown; answers?: unknown };
 const creds = (b: Body) => ({ name: String(b.name ?? '').trim().toLowerCase().slice(0, 40), password: String(b.password ?? '') });
 
 async function signup(request: Request, env: Env, b: Body) {
@@ -107,6 +110,63 @@ async function report(env: Env, b: Body) {
   return json({ ok: true, stored: ok.length });
 }
 
+// ---- Native-speaker questionnaire (/verify/<dialect>/). Not tied to accounts: anyone with the passcode can answer.
+const MAX_VERIFICATIONS = 5000;
+const DIALECT_ID = /^[a-z][a-z-]{1,29}$/;
+export const cleanNote = (v: unknown) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500);
+
+async function digest(s: string) { return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))); }
+/** Wrong passcodes per address in this Worker instance: 8 in 15 minutes, then refused. Only failures count, so a
+ *  reviewer using the page is never slowed down; API_LIMIT still caps all requests. */
+const passTries = new Map<string, { n: number; since: number }>();
+export const _resetPassTries = () => passTries.clear();
+
+/** Compares the passcode in constant time. Unset secret: the questionnaire is closed. */
+async function passcodeProblem(request: Request, env: Env, b: Body): Promise<Response | null> {
+  if (!env.REVIEW_PASSCODE) return json({ error: 'The questionnaire is not open yet.' }, 503);
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  const t = passTries.get(ip);
+  if (t && Date.now() - t.since > 15 * 60_000) passTries.delete(ip);
+  if ((passTries.get(ip)?.n ?? 0) >= 8) return json({ error: 'Too many wrong passcodes. Wait 15 minutes.' }, 429, { 'retry-after': '900' });
+  const [a, c] = await Promise.all([digest(String(b.passcode ?? '').slice(0, 200)), digest(env.REVIEW_PASSCODE)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ c[i];
+  if (diff) {
+    const cur = passTries.get(ip) ?? { n: 0, since: Date.now() };
+    cur.n++; passTries.set(ip, cur);
+    await new Promise((r) => setTimeout(r, 800));
+    return json({ error: 'Wrong passcode.' }, 401);
+  }
+  return null;
+}
+
+async function verifyResults(env: Env, dialect: string) {
+  const res = await env.DB.prepare('SELECT phrase, reviewer, verdict, note, shown, updated FROM verifications WHERE dialect = ? ORDER BY phrase, reviewer').bind(dialect).all();
+  return res.results ?? [];
+}
+
+async function verify(request: Request, env: Env, b: Body, action: 'unlock' | 'submit' | 'results') {
+  const dialect = String(b.dialect ?? '');
+  if (!DIALECT_ID.test(dialect)) return json({ error: 'Bad request.' }, 400);
+  const problem = await passcodeProblem(request, env, b);
+  if (problem) return problem;
+  if (action === 'unlock') return json({ ok: true });
+  if (action === 'results') return json({ results: await verifyResults(env, dialect) });
+  const reviewer = cleanDisplay(b.reviewer);
+  if (!reviewer) return json({ error: 'Add your name first.' }, 400);
+  const list: Record<string, unknown>[] = (Array.isArray(b.answers) ? b.answers.slice(0, 400) : []).filter((x) => x && typeof x === 'object');
+  const ok = list.filter((r) => REPORT_ID.test(String(r.phrase)) && (r.verdict === 'right' || r.verdict === 'wrong'));
+  if (!ok.length) return json({ error: 'Nothing to send yet.' }, 400);
+  const missing = ok.filter((r) => r.verdict === 'wrong' && !cleanNote(r.note)).map((r) => String(r.phrase));
+  if (missing.length) return json({ error: 'Add a note to every phrase marked incorrect.', missing }, 400);
+  const count = await env.DB.prepare('SELECT COUNT(*) AS c FROM verifications').first<{ c: number }>();
+  if ((count?.c ?? 0) + ok.length > MAX_VERIFICATIONS) return json({ error: 'The answer store is full. Tell the app owner.' }, 507);
+  const now = Date.now();
+  await env.DB.batch(ok.map((r) => env.DB.prepare('INSERT INTO verifications (dialect, phrase, reviewer, verdict, note, shown, updated) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(phrase, reviewer) DO UPDATE SET dialect = excluded.dialect, verdict = excluded.verdict, note = excluded.note, shown = excluded.shown, updated = excluded.updated')
+    .bind(dialect, String(r.phrase), reviewer, String(r.verdict), r.verdict === 'wrong' ? cleanNote(r.note) : '', cleanNote(r.shown).slice(0, 200), now)));
+  return json({ ok: true, stored: ok.length });
+}
+
 async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
@@ -128,6 +188,9 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (route === 'POST /api/signup') return signup(request, env, b);
   if (route === 'POST /api/login') return login(request, env, b);
   if (route === 'POST /api/report') return report(env, b);
+  if (route === 'POST /api/verify/unlock') return verify(request, env, b, 'unlock');
+  if (route === 'POST /api/verify/submit') return verify(request, env, b, 'submit');
+  if (route === 'POST /api/verify/results') return verify(request, env, b, 'results');
   const user = await cookieUser(request, env.SESSION_SECRET, findUser(env.DB));
   if (route === 'GET /api/me') return user ? json({ name: user.name, display: await displayOf(env.DB, user.name) }) : json({ error: 'Not signed in.' }, 401);
   if (route === 'GET /api/export') {

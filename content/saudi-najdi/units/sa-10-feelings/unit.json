@@ -1,0 +1,17 @@
+{
+  "id": "sa-10-feelings",
+  "order": 10,
+  "title": "Feelings and everyday words",
+  "summary": "Say how you feel and use the small words that fill every Saudi conversation.",
+  "canDo": [
+    "Say how you feel today",
+    "Use inshallah, mashallah, wallah and yalla in the right place",
+    "React to news with a short phrase"
+  ],
+  "lessons": [
+    "sa-39-feelings",
+    "sa-40-little-words",
+    "sa-41-reactions",
+    "sa-42-review"
+  ]
+}

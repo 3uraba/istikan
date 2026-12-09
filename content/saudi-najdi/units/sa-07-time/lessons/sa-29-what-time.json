@@ -1,0 +1,143 @@
+{
+  "id": "sa-29-what-time",
+  "title": "What time is it?",
+  "minutes": 7,
+  "teaches": [
+    "sa-kam-is-saa3a",
+    "sa-is-saa3a-thalaath",
+    "sa-mita",
+    "sa-is-sub7",
+    "sa-ba3d-il-3asr",
+    "sa-ashoofak-bukra"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-kam-is-saa3a"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-is-saa3a-thalaath"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kam-is-saa3a",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-mita"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-is-sub7"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mita",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ba3d-il-3asr"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ashoofak-bukra"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ba3d-il-3asr",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-kam-is-saa3a",
+        "sa-is-saa3a-thalaath",
+        "sa-mita"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-is-sub7",
+        "sa-ba3d-il-3asr",
+        "sa-ashoofak-bukra"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-is-saa3a-thalaath",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-is-sub7",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ashoofak-bukra",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Meeting later",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-kam-is-saa3a"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-is-saa3a-thalaath"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-mita"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ba3d-il-3asr"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ashoofak-bukra"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-kam-is-saa3a",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ashoofak-bukra",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-mita",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-is-sub7",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

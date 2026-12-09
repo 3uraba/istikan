@@ -1,0 +1,112 @@
+{
+  "id": "sa-30-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-il-yoom",
+        "sa-bukra",
+        "sa-il-baarih",
+        "sa-il-heen"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ba3dein",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kam-is-saa3a",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-mita",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-yom-il-jum3a",
+        "sa-yom-is-sabt",
+        "sa-yom-il-a7ad",
+        "sa-yom-il-khamees"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yom-il-ithnain",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-usbuu3-ij-jaay",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ba3d-il-3asr",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Running late",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-salam"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-salam-reply"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kam-is-saa3a"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-is-saa3a-thalaath"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ana-mashghool-il-yoom"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ashoofak-bukra"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ashoofak-bukra",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ana-mashghool-il-yoom"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-il-baarih",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-yom-il-jum3a",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

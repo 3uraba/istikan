@@ -1,0 +1,133 @@
+{
+  "id": "sa-31-places",
+  "title": "Places in town",
+  "minutes": 7,
+  "teaches": [
+    "sa-il-mataar",
+    "sa-il-fundug",
+    "sa-il-mool",
+    "sa-il-masjid",
+    "sa-il-mustashfa",
+    "sa-wein-il-fundug"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-il-mataar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-fundug"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-mataar",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-mool"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-masjid"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-mool",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-mustashfa"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-wein-il-fundug"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-mustashfa",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-il-mataar",
+        "sa-il-fundug",
+        "sa-il-mool"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-il-masjid",
+        "sa-il-mustashfa",
+        "sa-wein-il-fundug"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-fundug",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-masjid",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-wein-il-fundug",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Finding the hotel",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-wein-il-fundug"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-dughri"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-gareeb"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shukran"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-wein-il-fundug",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-il-mataar",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-il-mool",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

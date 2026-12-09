@@ -1,0 +1,131 @@
+{
+  "id": "sa-32-taxi",
+  "title": "In a taxi",
+  "minutes": 6,
+  "teaches": [
+    "sa-taksi",
+    "sa-sayyaara",
+    "sa-waddni-il-mataar",
+    "sa-waggif-hina",
+    "sa-3ala-yameenak"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-taksi"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-sayyaara"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-taksi",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-waddni-il-mataar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-waggif-hina"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-waddni-il-mataar",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3ala-yameenak"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3ala-yameenak",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-taksi",
+        "sa-sayyaara",
+        "sa-waddni-il-mataar",
+        "sa-waggif-hina",
+        "sa-3ala-yameenak"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-sayyaara",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-waggif-hina",
+      "show": "en"
+    },
+    {
+      "type": "dialogue",
+      "title": "To the airport",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-salam"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-salam-reply"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-waddni-il-mataar"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-tamam"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-waggif-hina"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ya3teek-il-3afya"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-waddni-il-mataar",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-waggif-hina",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-taksi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-sayyaara",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

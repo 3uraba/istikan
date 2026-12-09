@@ -1,0 +1,116 @@
+{
+  "id": "sa-38-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-aswad",
+        "sa-abyadh",
+        "sa-ahmar",
+        "sa-azrag"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-atfarraj-bas",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma-3ajabni",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-feeh-magaas-akbar",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-zain",
+        "sa-kaash",
+        "sa-khalaas",
+        "sa-loon"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kam-aakhir-si3r",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-nazzil-shwayy",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3indak-ghairah",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "At the market",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-bikam-hatha"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-miyya"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ghaali-marra"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kam-aakhir-si3r"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-khamseen-riyaal"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-agdar-adfa3-bish-shabaka"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-khalaas"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-kam-aakhir-si3r"
+    },
+    {
+      "type": "build",
+      "phrase": "sa-nazzil-shwayy",
+      "extra": [
+        {
+          "ar": "مَرَّة",
+          "arabizi": "marra"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-abyadh",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-azrag",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

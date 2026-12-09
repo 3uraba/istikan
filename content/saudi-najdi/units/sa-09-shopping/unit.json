@@ -1,0 +1,17 @@
+{
+  "id": "sa-09-shopping",
+  "order": 9,
+  "title": "Shopping",
+  "summary": "Browse, ask for another size or colour, haggle a little and pay.",
+  "canDo": [
+    "Say you are just looking and ask for something else",
+    "Ask about sizes and colours",
+    "Ask for a better price and pay by card or cash"
+  ],
+  "lessons": [
+    "sa-35-looking",
+    "sa-36-size-colour",
+    "sa-37-price",
+    "sa-38-review"
+  ]
+}

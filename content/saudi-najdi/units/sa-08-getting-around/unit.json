@@ -1,0 +1,17 @@
+{
+  "id": "sa-08-getting-around",
+  "order": 8,
+  "title": "Getting around",
+  "summary": "Name places in town, tell a driver where to go and stop, and ask how far and how long.",
+  "canDo": [
+    "Name places in town and ask where they are",
+    "Tell a driver where to go and where to stop",
+    "Ask how far somewhere is and how long it takes"
+  ],
+  "lessons": [
+    "sa-31-places",
+    "sa-32-taxi",
+    "sa-33-how-far",
+    "sa-34-review"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "sa-27-weekend",
+  "title": "The weekend and the week",
+  "minutes": 6,
+  "teaches": [
+    "sa-yom-il-jum3a",
+    "sa-yom-is-sabt",
+    "sa-yom-il-a7ad",
+    "sa-yom-il-ithnain",
+    "sa-weesh-il-yoom"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-yom-il-jum3a"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yom-is-sabt"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yom-il-jum3a",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yom-il-a7ad"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-yom-il-ithnain"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yom-il-a7ad",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-weesh-il-yoom"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-weesh-il-yoom",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-yom-il-jum3a",
+        "sa-yom-is-sabt",
+        "sa-yom-il-a7ad",
+        "sa-yom-il-ithnain",
+        "sa-weesh-il-yoom"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yom-is-sabt",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-yom-il-ithnain",
+      "show": "en"
+    },
+    {
+      "type": "dialogue",
+      "title": "What day is it",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-weesh-il-yoom"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-yom-il-jum3a"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-alhamdulillah"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-yom-il-jum3a",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-weesh-il-yoom",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-yom-is-sabt",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-yom-il-a7ad",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

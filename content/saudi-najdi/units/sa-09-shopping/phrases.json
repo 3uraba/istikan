@@ -1,0 +1,446 @@
+[
+ {
+  "id": "sa-atfarraj-bas",
+  "ar": "أَتْفَرَّج بَس",
+  "arabizi": "atfarraj bas",
+  "arabiziAlt": [
+   "atfarrej bas",
+   "atfarraj bass",
+   "atfaraj bas"
+  ],
+  "en": "I am just looking",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Telling a shop assistant you are only browsing.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Natural in Riyadh, or would you say \"bas ashoof\"?",
+  "audio": null,
+  "tags": [
+   "shopping"
+  ]
+ },
+ {
+  "id": "sa-3indak-ghairah",
+  "ar": "عِنْدَك غَيْرَه",
+  "arabizi": "3indak ghairah",
+  "arabiziAlt": [
+   "indak ghairah",
+   "3indak ghairuh",
+   "3indak gheirah",
+   "3indak ghera"
+  ],
+  "en": "Do you have another one?",
+  "literal": "",
+  "addressee": "m",
+  "speaker": null,
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "عِنْدِك غَيْرَه",
+    "arabizi": "3indich ghairah"
+   }
+  },
+  "use": "Asking for a different one.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Feminine 3indich or 3indik? And is ghairah (غيره) the natural word here?",
+  "audio": null,
+  "tags": [
+   "shopping",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-abgha-hatha",
+  "ar": "أَبْغَى هَذا",
+  "arabizi": "abgha hatha",
+  "arabiziAlt": [
+   "abga hatha",
+   "abgha haatha",
+   "abgha hadha",
+   "abi hatha"
+  ],
+  "en": "I want this one",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Pointing at what you want.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "shopping"
+  ]
+ },
+ {
+  "id": "sa-zain",
+  "ar": "زَيْن",
+  "arabizi": "zain",
+  "arabiziAlt": [
+   "zein",
+   "zayn",
+   "zen"
+  ],
+  "en": "Good, nice",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Saying something is good, or \"OK, fine\".",
+  "avoid": "",
+  "dialectNote": "Iraqi uses zein too; Saudi uses it constantly.",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "shopping",
+   "reply"
+  ]
+ },
+ {
+  "id": "sa-ma-3ajabni",
+  "ar": "ما عَجَبْني",
+  "arabizi": "ma 3ajabni",
+  "arabiziAlt": [
+   "ma ajabni",
+   "maa 3ajabni",
+   "ma 3ijabni",
+   "ma3ajabni"
+  ],
+  "en": "I do not like it",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Turning something down after looking at it.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "\"ma 3ajabni\" for \"I don't like it\": natural, and are the vowels right?",
+  "audio": null,
+  "tags": [
+   "shopping"
+  ]
+ },
+ {
+  "id": "sa-feeh-magaas-akbar",
+  "ar": "فيه مَقاس أَكْبَر",
+  "arabizi": "feeh magaas akbar",
+  "arabiziAlt": [
+   "fih magaas akbar",
+   "feeh maqaas akbar",
+   "fee magaas akbar",
+   "feeh magas akbar"
+  ],
+  "en": "Is there a bigger size?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Asking for a bigger size.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Najdi magaas (g) or maqaas?",
+  "audio": null,
+  "tags": [
+   "shopping",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-loon",
+  "ar": "لَوْن",
+  "arabizi": "loon",
+  "arabiziAlt": [
+   "lon",
+   "lawn",
+   "loun"
+  ],
+  "en": "Colour",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Colour.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "shopping",
+   "colours"
+  ]
+ },
+ {
+  "id": "sa-aswad",
+  "ar": "أَسْوَد",
+  "arabizi": "aswad",
+  "arabiziAlt": [
+   "aswed",
+   "eswad"
+  ],
+  "en": "Black",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Black.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "colours"
+  ]
+ },
+ {
+  "id": "sa-abyadh",
+  "ar": "أَبْيَض",
+  "arabizi": "abyadh",
+  "arabiziAlt": [
+   "abyad",
+   "abya9",
+   "abyath"
+  ],
+  "en": "White",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "White.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "colours"
+  ]
+ },
+ {
+  "id": "sa-ahmar",
+  "ar": "أَحْمَر",
+  "arabizi": "ahmar",
+  "arabiziAlt": [
+   "a7mar",
+   "ahmer"
+  ],
+  "en": "Red",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Red.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "colours"
+  ]
+ },
+ {
+  "id": "sa-azrag",
+  "ar": "أَزْرَق",
+  "arabizi": "azrag",
+  "arabiziAlt": [
+   "azraq",
+   "azreg"
+  ],
+  "en": "Blue",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Blue.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Najdi azrag (g) or azraq?",
+  "audio": null,
+  "tags": [
+   "colours"
+  ]
+ },
+ {
+  "id": "sa-kam-aakhir-si3r",
+  "ar": "كَم آخِر سِعْر",
+  "arabizi": "kam aakhir si3r",
+  "arabiziAlt": [
+   "kam akhir si3r",
+   "kam aakhir sir",
+   "kam a5ir si3r"
+  ],
+  "en": "What is your best price?",
+  "literal": "how much is the last price",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Haggling, in markets and small shops.",
+  "avoid": "Big chain shops have fixed prices.",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "shopping",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-nazzil-shwayy",
+  "ar": "نَزِّل شُوَيّ",
+  "arabizi": "nazzil shwayy",
+  "arabiziAlt": [
+   "nazzil shway",
+   "nazil shwayy",
+   "nazzel shwayy"
+  ],
+  "en": "Bring it down a little",
+  "literal": "",
+  "addressee": "m",
+  "speaker": null,
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "نَزِّلي شُوَيّ",
+    "arabizi": "nazzili shwayy"
+   }
+  },
+  "use": "Asking for a lower price.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Is \"nazzil shwayy\" what people say when haggling, or something else?",
+  "audio": null,
+  "tags": [
+   "shopping"
+  ]
+ },
+ {
+  "id": "sa-ghaali-marra",
+  "ar": "غالي مَرَّة",
+  "arabizi": "ghaali marra",
+  "arabiziAlt": [
+   "ghali marra",
+   "ghaali marrah",
+   "gali marra"
+  ],
+  "en": "Very expensive",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Complaining about a price.",
+  "avoid": "",
+  "dialectNote": "marra (very) is typically Saudi. Iraqi says kullish.",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "shopping"
+  ]
+ },
+ {
+  "id": "sa-agdar-adfa3-bish-shabaka",
+  "ar": "أَقْدَر أَدْفَع بِالشَّبَكَة",
+  "arabizi": "agdar adfa3 bish-shabaka",
+  "arabiziAlt": [
+   "agdar adfa3 bil-shabaka",
+   "aqdar adfa3 bish-shabaka",
+   "agdar adfaa bish-shabaka"
+  ],
+  "en": "Can I pay by card?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Asking to pay by card.",
+  "avoid": "",
+  "dialectNote": "In Saudi a card machine is called ash-shabaka (the network); you may also hear \"mada\", the local card.",
+  "check": true,
+  "checkNote": "Is \"bish-shabaka\" how people ask to pay by card? agdar (g) right?",
+  "audio": null,
+  "tags": [
+   "shopping",
+   "money",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-kaash",
+  "ar": "كاش",
+  "arabizi": "kaash",
+  "arabiziAlt": [
+   "kash",
+   "kaush"
+  ],
+  "en": "Cash",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Paying in cash.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "shopping",
+   "money"
+  ]
+ },
+ {
+  "id": "sa-khalaas",
+  "ar": "خَلاص",
+  "arabizi": "khalaas",
+  "arabiziAlt": [
+   "khalas",
+   "5alaas",
+   "khalass"
+  ],
+  "en": "Done, that is it",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Agreeing a deal, or saying \"enough, that's all\".",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "shopping",
+   "reply"
+  ]
+ }
+]

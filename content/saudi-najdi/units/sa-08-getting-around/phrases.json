@@ -1,0 +1,423 @@
+[
+ {
+  "id": "sa-il-mataar",
+  "ar": "المَطار",
+  "arabizi": "il-mataar",
+  "arabiziAlt": [
+   "al-mataar",
+   "il-matar",
+   "ilmataar"
+  ],
+  "en": "The airport",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "The airport.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "places"
+  ]
+ },
+ {
+  "id": "sa-il-fundug",
+  "ar": "الفُنْدُق",
+  "arabizi": "il-fundug",
+  "arabiziAlt": [
+   "al-fundug",
+   "il-funduq",
+   "il-fundig"
+  ],
+  "en": "The hotel",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "The hotel.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Najdi g: il-fundug, or is it said il-funduq?",
+  "audio": null,
+  "tags": [
+   "places"
+  ]
+ },
+ {
+  "id": "sa-il-mool",
+  "ar": "المول",
+  "arabizi": "il-mool",
+  "arabiziAlt": [
+   "il-mol",
+   "al-mool",
+   "il-mall"
+  ],
+  "en": "The shopping centre",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "A shopping centre, where many people spend the evening.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "places"
+  ]
+ },
+ {
+  "id": "sa-il-masjid",
+  "ar": "المَسْجِد",
+  "arabizi": "il-masjid",
+  "arabiziAlt": [
+   "al-masjid",
+   "il-masjed",
+   "ilmasjid"
+  ],
+  "en": "The mosque",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "The mosque.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "places"
+  ]
+ },
+ {
+  "id": "sa-il-mustashfa",
+  "ar": "المُسْتَشْفى",
+  "arabizi": "il-mustashfa",
+  "arabiziAlt": [
+   "al-mustashfa",
+   "il-mustashfaa",
+   "il-mistashfa"
+  ],
+  "en": "The hospital",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "The hospital.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "places"
+  ]
+ },
+ {
+  "id": "sa-wein-il-fundug",
+  "ar": "وَين الفُنْدُق",
+  "arabizi": "wein il-fundug",
+  "arabiziAlt": [
+   "wain il-fundug",
+   "wein il-funduq",
+   "ween il-fundug"
+  ],
+  "en": "Where is the hotel?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Asking the way.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "places",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-taksi",
+  "ar": "تاكْسي",
+  "arabizi": "taksi",
+  "arabiziAlt": [
+   "taxi",
+   "taksee",
+   "tiksi"
+  ],
+  "en": "Taxi",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "A taxi.",
+  "avoid": "",
+  "dialectNote": "Most rides are booked on an app; people also just say \"oobar\" or \"kareem\".",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "transport"
+  ]
+ },
+ {
+  "id": "sa-sayyaara",
+  "ar": "سَيّارَة",
+  "arabizi": "sayyaara",
+  "arabiziAlt": [
+   "sayyara",
+   "sayara",
+   "sayyaarah"
+  ],
+  "en": "Car",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "A car.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "transport"
+  ]
+ },
+ {
+  "id": "sa-waddni-il-mataar",
+  "ar": "وَدِّني المَطار",
+  "arabizi": "waddni il-mataar",
+  "arabiziAlt": [
+   "waddini il-mataar",
+   "waddeeni il-mataar",
+   "wadni il-mataar"
+  ],
+  "en": "Take me to the airport",
+  "literal": "",
+  "addressee": "m",
+  "speaker": null,
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "وَدِّيني المَطار",
+    "arabizi": "waddeeni il-mataar"
+   }
+  },
+  "use": "Telling a driver where to go.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "To a man: waddni or waddini? To a woman: waddeeni?",
+  "audio": null,
+  "tags": [
+   "transport"
+  ]
+ },
+ {
+  "id": "sa-waggif-hina",
+  "ar": "وَقِّف هِنا",
+  "arabizi": "waggif hina",
+  "arabiziAlt": [
+   "wagguf hina",
+   "waqqif hina",
+   "wagif hina",
+   "waggif hnaa"
+  ],
+  "en": "Stop here",
+  "literal": "",
+  "addressee": "m",
+  "speaker": null,
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "وَقِّفي هِنا",
+    "arabizi": "waggifi hina"
+   }
+  },
+  "use": "Telling a driver to stop.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Najdi: waggif or wagguf? hina or hnaa?",
+  "audio": null,
+  "tags": [
+   "transport"
+  ]
+ },
+ {
+  "id": "sa-3ala-yameenak",
+  "ar": "عَلى يَمينَك",
+  "arabizi": "3ala yameenak",
+  "arabiziAlt": [
+   "ala yameenak",
+   "3a yameenak",
+   "3ala yaminak"
+  ],
+  "en": "On your right",
+  "literal": "",
+  "addressee": "m",
+  "speaker": null,
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "عَلى يَمينِك",
+    "arabizi": "3ala yameenich"
+   }
+  },
+  "use": "Giving or following directions.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Feminine: yameenich or yameenik?",
+  "audio": null,
+  "tags": [
+   "directions"
+  ]
+ },
+ {
+  "id": "sa-bis-sayyaara",
+  "ar": "بِالسَّيّارَة",
+  "arabizi": "bis-sayyaara",
+  "arabiziAlt": [
+   "bis-sayyara",
+   "bil-sayyaara",
+   "bissayyara"
+  ],
+  "en": "By car",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Saying how you are getting there.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "transport"
+  ]
+ },
+ {
+  "id": "sa-kam-yaakhith-wagt",
+  "ar": "كَم ياخِذ وَقْت",
+  "arabizi": "kam yaakhith wagt",
+  "arabiziAlt": [
+   "kam yakhith wagt",
+   "kam yaakhuth wagt",
+   "kam yaakhith waqt"
+  ],
+  "en": "How long does it take?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Asking how long a trip takes.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Najdi: \"kam yaakhith wagt?\" Is the th in yaakhith right, and is it wagt (g)?",
+  "audio": null,
+  "tags": [
+   "transport",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-ba3eed-min-hina",
+  "ar": "بَعيد مِن هِنا",
+  "arabizi": "ba3eed min hina",
+  "arabiziAlt": [
+   "ba3id min hina",
+   "baeed min hina",
+   "ba3eed min hnaa"
+  ],
+  "en": "Is it far from here?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Asking about distance. As a statement it means \"it is far from here\".",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "directions",
+   "question"
+  ]
+ },
+ {
+  "id": "sa-3ashr-dagaayig",
+  "ar": "عَشْر دَقايِق",
+  "arabizi": "3ashr dagaayig",
+  "arabiziAlt": [
+   "ashr dagaayig",
+   "3ashr daqaayiq",
+   "3ashr dagayig",
+   "3ashar dagaayig"
+  ],
+  "en": "Ten minutes",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Saying how long something takes.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "dagaayig (Najdi g) or daqaayiq? And 3ashr or 3ashar before it?",
+  "audio": null,
+  "tags": [
+   "time",
+   "numbers"
+  ]
+ },
+ {
+  "id": "sa-saa3a",
+  "ar": "ساعَة",
+  "arabizi": "saa3a",
+  "arabiziAlt": [
+   "sa3a",
+   "saa3ah",
+   "saaa"
+  ],
+  "en": "An hour",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "One hour. Also means a watch or a clock.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "time"
+  ]
+ }
+]

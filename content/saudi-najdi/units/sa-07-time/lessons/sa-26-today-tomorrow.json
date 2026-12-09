@@ -1,0 +1,133 @@
+{
+  "id": "sa-26-today-tomorrow",
+  "title": "Today, tomorrow, now",
+  "minutes": 7,
+  "teaches": [
+    "sa-il-yoom",
+    "sa-bukra",
+    "sa-il-baarih",
+    "sa-il-heen",
+    "sa-ba3dein",
+    "sa-ana-mashghool-il-yoom"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-il-yoom"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-bukra"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-yoom",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-baarih"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-il-heen"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-baarih",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ba3dein"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ana-mashghool-il-yoom"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ba3dein",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-il-yoom",
+        "sa-bukra",
+        "sa-il-baarih"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-il-heen",
+        "sa-ba3dein",
+        "sa-ana-mashghool-il-yoom"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-bukra",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-heen",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ana-mashghool-il-yoom",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Making plans",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-hala"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-hala-wallah"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ana-mashghool-il-yoom"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-bukra"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-tamam"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ana-mashghool-il-yoom"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-il-yoom",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-bukra",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-il-heen",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

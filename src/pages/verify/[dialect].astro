@@ -1,0 +1,251 @@
+---
+// Native-speaker questionnaire: the phrases marked `check` for one dialect, each ticked correct or incorrect,
+// with a note when incorrect. Locked by the REVIEW_PASSCODE secret (checked by the Worker, never in this page).
+// Answers go to D1 `verifications`; anyone with the passcode can see what has been sent so far.
+import Base from '../../layouts/Base.astro';
+import { units, dialects } from '../../lib/content';
+
+export function getStaticPaths() {
+  return dialects.map((d) => ({ params: { dialect: d.id } }));
+}
+const { dialect } = Astro.params;
+const d = dialects.find((x) => x.id === dialect)!;
+const groups = units.filter((u) => u.dialect === d.id).map((u) => ({ u, flagged: u.phrases.filter((p) => p.check) })).filter((g) => g.flagged.length);
+const total = groups.reduce((n, g) => n + g.flagged.length, 0);
+---
+<Base title={`Check the ${d.short} phrases`} bare>
+  <main class="wrap"><div class="page stack-l vf" data-vf data-dialect={d.id} data-total={total}>
+    <header class="stack">
+      <p class="vf__brand">Isti<em>kan</em></p>
+      <h1 class="h-xl">Check the {d.name} phrases</h1>
+      <p>Istikan is a small app for learning spoken {d.name}, {d.variety}. Its phrases were written with an AI tool, not by a native speaker. These {total} are the ones we are least sure of, and each comes with a question. Thank you for checking them.</p>
+    </header>
+
+    <form class="stack" data-gate novalidate>
+      <label class="vf__label">Your name
+        <input class="field" name="reviewer" autocomplete="name" maxlength="30" required />
+      </label>
+      <label class="vf__label">Passcode
+        <input class="field" name="passcode" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" required />
+      </label>
+      <p class="small vf__error" role="alert" data-gate-msg></p>
+      <button class="btn btn--wide" type="submit">Start</button>
+    </form>
+
+    <section class="stack-l" data-sheet hidden>
+      <div class="stack">
+        <p>For each phrase, tick <strong>Correct</strong> if it is right and natural in {d.variety} speech, spelling included. Tick <strong>Incorrect</strong> if anything is off, and write what is wrong and how you would say it. Your answers are kept on this device as you go, so you can stop and come back.</p>
+        <p class="spec vf__count" aria-live="polite" data-count>0 of {total} done</p>
+      </div>
+      {groups.map(({ u, flagged }) => (
+        <section class="stack">
+          <h2 class="h-l">{u.title}</h2>
+          <ol class="rows vf__list">
+            {flagged.map((p) => (
+              <li class="vf__item stack" data-id={p.id} data-shown={`${p.ar} ${p.arabizi}`}>
+                <p class="ar vf__ar" lang="ar" dir="rtl">{p.ar}</p>
+                <p><span class="vf__arabizi">{p.arabizi}</span> <span class="muted">· {p.en}</span></p>
+                {p.forms.f && <p class="small muted">To a woman or said by a woman: <span class="ar vf__form" lang="ar" dir="rtl">{p.forms.f.ar}</span> {p.forms.f.arabizi}</p>}
+                {p.use && <p class="small muted">Used for: {p.use}</p>}
+                <p class="small vf__q">{p.checkNote}</p>
+                <fieldset class="vf__choices">
+                  <legend class="xs muted vf__legend">Is it right?</legend>
+                  <label class="vf__choice"><input type="radio" name={`v-${p.id}`} value="right" /> Correct</label>
+                  <label class="vf__choice"><input type="radio" name={`v-${p.id}`} value="wrong" /> Incorrect</label>
+                </fieldset>
+                <label class="vf__label" data-note hidden>What is wrong, and how would you say it?
+                  <textarea class="field vf__note" name={`n-${p.id}`} rows="3" maxlength="500"></textarea>
+                </label>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      <div class="stack vf__send">
+        <p class="small vf__error" role="alert" data-send-msg></p>
+        <p class="small" role="status" data-sent></p>
+        <button class="btn btn--wide" type="button" data-send>Send answers</button>
+        <p class="xs muted">You can send part of the list now and the rest later. Sending again replaces your earlier answer for a phrase.</p>
+      </div>
+      <details class="stack vf__results" data-results>
+        <summary class="small">Answers sent so far</summary>
+        <div data-results-body><p class="small muted">Open to load.</p></div>
+      </details>
+    </section>
+  </div></main>
+</Base>
+
+<script>
+  type Answer = { verdict?: 'right' | 'wrong'; note?: string };
+  type Row = { phrase: string; reviewer: string; verdict: string; note: string; shown: string; updated: number };
+  const root = document.querySelector<HTMLElement>('[data-vf]')!;
+  const dialect = root.dataset.dialect!;
+  const total = Number(root.dataset.total);
+  const KEY = `istikan:verify:${dialect}`;
+  const PASS = `istikan:verify-pass:${dialect}`;
+  const gate = root.querySelector<HTMLFormElement>('[data-gate]')!;
+  const sheet = root.querySelector<HTMLElement>('[data-sheet]')!;
+  const items = [...root.querySelectorAll<HTMLElement>('.vf__item')];
+
+  let draft: { reviewer: string; answers: Record<string, Answer> } = { reviewer: '', answers: {} };
+  try { draft = { ...draft, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch {} };
+  let passcode = '';
+  try { passcode = sessionStorage.getItem(PASS) || ''; } catch {}
+
+  async function post(path: string, body: object) {
+    const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dialect, passcode, ...body }) });
+    let data: Record<string, unknown> = {};
+    try { data = await res.json(); } catch {}
+    return { ok: res.ok, status: res.status, data };
+  }
+  const say = (el: Element | null, text: string) => { if (el) el.textContent = text; };
+
+  function count() {
+    const done = items.filter((li) => { const a = draft.answers[li.dataset.id!]; return a?.verdict === 'right' || (a?.verdict === 'wrong' && a.note?.trim()); }).length;
+    say(root.querySelector('[data-count]'), `${done} of ${total} done`);
+  }
+
+  function paint(li: HTMLElement) {
+    const a = draft.answers[li.dataset.id!] ?? {};
+    for (const r of li.querySelectorAll<HTMLInputElement>('input[type=radio]')) r.checked = r.value === a.verdict;
+    const note = li.querySelector<HTMLElement>('[data-note]')!;
+    note.hidden = a.verdict !== 'wrong';
+    li.querySelector<HTMLTextAreaElement>('textarea')!.value = a.note ?? '';
+    li.dataset.verdict = a.verdict ?? '';
+  }
+
+  function open() {
+    gate.hidden = true;
+    sheet.hidden = false;
+    items.forEach(paint);
+    count();
+  }
+
+  (gate.elements.namedItem('reviewer') as HTMLInputElement).value = draft.reviewer;
+  gate.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = gate.querySelector('[data-gate-msg]');
+    const reviewer = (gate.elements.namedItem('reviewer') as HTMLInputElement).value.trim();
+    passcode = (gate.elements.namedItem('passcode') as HTMLInputElement).value;
+    if (!reviewer) return say(msg, 'Add your name first.');
+    if (!passcode) return say(msg, 'Type the passcode you were given.');
+    say(msg, '');
+    const btn = gate.querySelector('button')!;
+    btn.disabled = true;
+    try {
+      const r = await post('/api/verify/unlock', {});
+      if (!r.ok) return say(msg, String(r.data.error ?? 'Could not check the passcode. Try again.'));
+      draft.reviewer = reviewer; save();
+      try { sessionStorage.setItem(PASS, passcode); } catch {}
+      open();
+    } catch { say(msg, 'No connection. Check you are online and try again.'); }
+    finally { btn.disabled = false; }
+  });
+
+  for (const li of items) {
+    const id = li.dataset.id!;
+    li.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.type !== 'radio') return;
+      draft.answers[id] = { ...draft.answers[id], verdict: t.value as Answer['verdict'] };
+      save(); paint(li); count();
+      if (t.value === 'wrong') li.querySelector('textarea')!.focus();
+    });
+    li.querySelector('textarea')!.addEventListener('input', (e) => {
+      draft.answers[id] = { ...draft.answers[id], note: (e.target as HTMLTextAreaElement).value };
+      li.classList.remove('vf__item--missing');
+      save(); count();
+    });
+  }
+
+  root.querySelector('[data-send]')!.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const msg = root.querySelector('[data-send-msg]');
+    const sent = root.querySelector('[data-sent]');
+    say(msg, ''); say(sent, '');
+    const answers = items.map((li) => ({ li, a: draft.answers[li.dataset.id!] })).filter(({ a }) => a?.verdict);
+    const missing = answers.filter(({ a }) => a.verdict === 'wrong' && !a.note?.trim());
+    items.forEach((li) => li.classList.remove('vf__item--missing'));
+    if (!answers.length) return say(msg, 'Tick at least one phrase first.');
+    if (missing.length) {
+      missing.forEach(({ li }) => li.classList.add('vf__item--missing'));
+      missing[0].li.scrollIntoView({ block: 'center' });
+      missing[0].li.querySelector('textarea')!.focus({ preventScroll: true });
+      return say(msg, `Add a note to ${missing.length === 1 ? 'the phrase' : `the ${missing.length} phrases`} marked incorrect.`);
+    }
+    btn.disabled = true;
+    try {
+      const r = await post('/api/verify/submit', {
+        reviewer: draft.reviewer,
+        answers: answers.map(({ li, a }) => ({ phrase: li.dataset.id, verdict: a.verdict, note: a.note ?? '', shown: li.dataset.shown })),
+      });
+      if (r.status === 401) { gate.hidden = false; sheet.hidden = true; return say(gate.querySelector('[data-gate-msg]'), 'Type the passcode again.'); }
+      if (!r.ok) return say(msg, String(r.data.error ?? 'Could not send. Try again.'));
+      const left = total - answers.length;
+      say(sent, `Sent ${answers.length} answer${answers.length === 1 ? '' : 's'}. Thank you.${left ? ` ${left} still to do.` : ''}`);
+      loadResults();
+    } catch { say(msg, 'No connection. Your answers are kept here; try again when you are online.'); }
+    finally { btn.disabled = false; }
+  });
+
+  const results = root.querySelector<HTMLDetailsElement>('[data-results]')!;
+  async function loadResults() {
+    if (!results.open) return;
+    const body = results.querySelector('[data-results-body]')!;
+    const r = await post('/api/verify/results', {}).catch(() => null);
+    if (!r?.ok) { body.textContent = 'Could not load answers.'; return; }
+    const rows = (r.data.results as Row[]) ?? [];
+    if (!rows.length) { body.textContent = 'Nothing sent yet.'; return; }
+    const wrong = rows.filter((x) => x.verdict === 'wrong').length;
+    const list = document.createElement('ol');
+    list.className = 'rows';
+    for (const x of rows) {
+      const li = document.createElement('li');
+      li.className = 'vf__result small';
+      const head = document.createElement('p');
+      head.textContent = `${x.verdict === 'right' ? 'Correct' : 'Incorrect'} · ${x.shown || x.phrase} · ${x.reviewer}`;
+      li.append(head);
+      if (x.note) { const n = document.createElement('p'); n.className = 'muted'; n.textContent = x.note; li.append(n); }
+      li.dataset.verdict = x.verdict;
+      list.append(li);
+    }
+    const sum = document.createElement('p');
+    sum.className = 'small';
+    sum.textContent = `${rows.length} answer${rows.length === 1 ? '' : 's'}, ${wrong} marked incorrect.`;
+    body.replaceChildren(sum, list);
+  }
+  results.addEventListener('toggle', loadResults);
+
+  if (passcode && draft.reviewer) open();
+</script>
+
+<style>
+  .vf { padding-block: var(--s-5); }
+  .vf__brand { font-family: var(--display); font-size: var(--t-l); font-weight: var(--w-display); }
+  .vf__brand em { font-style: italic; font-weight: var(--w-accent); color: var(--accent); }
+  .vf__label { display: block; font-size: var(--t-s); font-weight: var(--w-strong); }
+  .vf__label .field { margin-top: var(--s-1); font-size: var(--t-input); font-weight: normal; }
+  .vf__note { resize: vertical; }
+  .vf__error:empty, [data-sent]:empty { display: none; }
+  .vf__error { color: var(--accent); }
+  .vf__count { position: sticky; top: 0; z-index: 1; padding-block: var(--s-2); background: var(--paper); border-bottom: var(--hair) solid var(--line); }
+  .vf__list { list-style: none; padding: 0; }
+  .vf__item { padding-block: var(--s-4); border-bottom: var(--hair) solid var(--line); }
+  .vf__item--missing .vf__note { border-color: var(--accent); }
+  .vf__ar { font-size: var(--t-ar-l); }
+  .vf__form { font-size: var(--t-ar-s); }
+  .vf__arabizi { font-family: var(--mono); font-size: var(--t-s); }
+  .vf__q { padding-left: var(--s-3); border-left: var(--hair) solid var(--accent); }
+  .vf__choices { display: flex; gap: var(--s-2); border: 0; padding: 0; margin-inline: 0; }
+  .vf__legend { padding: 0; margin-bottom: var(--s-2); }
+  .vf__choice { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: var(--tap); padding: var(--s-2) var(--s-3); border: var(--hair) solid var(--line); border-radius: var(--r-pill); font-weight: var(--w-strong); font-size: var(--t-s); cursor: pointer; }
+  .vf__choice input { accent-color: var(--ink); }
+  [data-verdict='right'] .vf__choice:has(input[value='right']:checked) { border-color: var(--right); background: var(--tint-right); }
+  [data-verdict='wrong'] .vf__choice:has(input[value='wrong']:checked) { border-color: var(--wrong); background: var(--tint-wrong); }
+  .vf__send { padding-top: var(--s-4); }
+  .vf__results { padding-top: var(--s-4); border-top: var(--hair) solid var(--line); }
+  .vf__results summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; }
+  .vf__result { padding-block: var(--s-3); border-bottom: var(--hair) solid var(--line); }
+  .vf__result[data-verdict='wrong'] p:first-child { color: var(--wrong); }
+</style>

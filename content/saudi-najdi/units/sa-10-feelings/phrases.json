@@ -1,0 +1,465 @@
+[
+ {
+  "id": "sa-ta3baan",
+  "ar": "تَعْبان",
+  "arabizi": "ta3baan",
+  "arabiziAlt": [
+   "taabaan",
+   "ta3ban"
+  ],
+  "en": "Tired",
+  "literal": "",
+  "addressee": null,
+  "speaker": "m",
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "تَعْبانَة",
+    "arabizi": "ta3baana"
+   }
+  },
+  "use": "Saying you are tired (said by a man).",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "feelings"
+  ]
+ },
+ {
+  "id": "sa-mabsoot",
+  "ar": "مَبْسوط",
+  "arabizi": "mabsoot",
+  "arabiziAlt": [
+   "mabsut",
+   "mabsout"
+  ],
+  "en": "Happy, glad",
+  "literal": "",
+  "addressee": null,
+  "speaker": "m",
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "مَبْسوطَة",
+    "arabizi": "mabsoota"
+   }
+  },
+  "use": "Saying you are happy or enjoying yourself (said by a man).",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "feelings"
+  ]
+ },
+ {
+  "id": "sa-za3laan",
+  "ar": "زَعْلان",
+  "arabizi": "za3laan",
+  "arabiziAlt": [
+   "zaalaan",
+   "za3lan"
+  ],
+  "en": "Upset",
+  "literal": "",
+  "addressee": null,
+  "speaker": "m",
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "زَعْلانَة",
+    "arabizi": "za3laana"
+   }
+  },
+  "use": "Saying you are upset or annoyed (said by a man).",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "feelings"
+  ]
+ },
+ {
+  "id": "sa-mashghool",
+  "ar": "مَشْغول",
+  "arabizi": "mashghool",
+  "arabiziAlt": [
+   "mashghul",
+   "mashgool",
+   "mash8ool"
+  ],
+  "en": "Busy",
+  "literal": "",
+  "addressee": null,
+  "speaker": "m",
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "مَشْغولَة",
+    "arabizi": "mashghoola"
+   }
+  },
+  "use": "Saying you are busy (said by a man).",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "feelings"
+  ]
+ },
+ {
+  "id": "sa-mareedh",
+  "ar": "مَريض",
+  "arabizi": "mareedh",
+  "arabiziAlt": [
+   "mareed",
+   "marith",
+   "mareeth"
+  ],
+  "en": "Ill",
+  "literal": "",
+  "addressee": null,
+  "speaker": "m",
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "مَريضَة",
+    "arabizi": "mareedha"
+   }
+  },
+  "use": "Saying you are ill (said by a man).",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "feelings"
+  ]
+ },
+ {
+  "id": "sa-ana-ta3baan-marra",
+  "ar": "أَنا تَعْبان مَرَّة",
+  "arabizi": "ana ta3baan marra",
+  "arabiziAlt": [
+   "ana taabaan marra",
+   "ana ta3ban marra",
+   "ana ta3baan marrah"
+  ],
+  "en": "I am really tired",
+  "literal": "",
+  "addressee": null,
+  "speaker": "m",
+  "register": "neutral",
+  "forms": {},
+  "use": "Saying you are very tired (a man).",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "feelings"
+  ]
+ },
+ {
+  "id": "sa-inshallah",
+  "ar": "إِنْ شاءَ الله",
+  "arabizi": "inshallah",
+  "arabiziAlt": [
+   "in sha allah",
+   "insha allah",
+   "inshalla",
+   "inshaallah",
+   "in shaa allah"
+  ],
+  "en": "God willing, hopefully",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Whenever you talk about the future, even about tomorrow.",
+  "avoid": "",
+  "dialectNote": "Can also be a soft \"maybe\" or a polite no.",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "everyday"
+  ]
+ },
+ {
+  "id": "sa-mashallah",
+  "ar": "ما شاءَ الله",
+  "arabizi": "mashallah",
+  "arabiziAlt": [
+   "ma sha allah",
+   "masha allah",
+   "mashaallah",
+   "maashallah"
+  ],
+  "en": "How lovely (God has willed it)",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Praising something or someone: a child, a house, good news.",
+  "avoid": "Praising without it can sound like envy.",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "everyday"
+  ]
+ },
+ {
+  "id": "sa-wallah",
+  "ar": "وَالله",
+  "arabizi": "wallah",
+  "arabiziAlt": [
+   "walla",
+   "wala",
+   "wallahi"
+  ],
+  "en": "Really, I swear",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Stressing that you mean it, or \"really?\" as a question.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "everyday"
+  ]
+ },
+ {
+  "id": "sa-yalla",
+  "ar": "يَلّا",
+  "arabizi": "yalla",
+  "arabiziAlt": [
+   "yala",
+   "yallah",
+   "yallaa"
+  ],
+  "en": "Come on, let us go",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Getting someone moving, or \"right then\".",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "everyday"
+  ]
+ },
+ {
+  "id": "sa-ma3alaish",
+  "ar": "مَعَلَيْش",
+  "arabizi": "ma3alaish",
+  "arabiziAlt": [
+   "ma3alesh",
+   "maalaish",
+   "ma3laish",
+   "maalesh",
+   "ma3aleish"
+  ],
+  "en": "Sorry, never mind",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "A light sorry (bumping someone), or telling someone not to worry.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "everyday",
+   "politeness"
+  ]
+ },
+ {
+  "id": "sa-sidg",
+  "ar": "صِدْق",
+  "arabizi": "sidg",
+  "arabiziAlt": [
+   "sidq",
+   "sedg",
+   "sidj"
+  ],
+  "en": "Really?",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Reacting to surprising news.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Najdi \"sidg?\" for \"really?\": natural, and is it sidg or sidj?",
+  "audio": null,
+  "tags": [
+   "reactions"
+  ]
+ },
+ {
+  "id": "sa-yaa-salaam",
+  "ar": "يا سَلام",
+  "arabizi": "yaa salaam",
+  "arabiziAlt": [
+   "ya salaam",
+   "ya salam",
+   "yaa salam"
+  ],
+  "en": "Wow",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Reacting to something impressive or lovely.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "reactions"
+  ]
+ },
+ {
+  "id": "sa-mumtaaz",
+  "ar": "مُمْتاز",
+  "arabizi": "mumtaaz",
+  "arabiziAlt": [
+   "mumtaz",
+   "momtaz"
+  ],
+  "en": "Excellent",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Saying something is excellent.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "reactions"
+  ]
+ },
+ {
+  "id": "sa-mabrook",
+  "ar": "مَبْروك",
+  "arabizi": "mabrook",
+  "arabiziAlt": [
+   "mabruk",
+   "mabrouk",
+   "mabrok"
+  ],
+  "en": "Congratulations",
+  "literal": "",
+  "addressee": null,
+  "speaker": null,
+  "register": "neutral",
+  "forms": {},
+  "use": "Good news: a new job, a wedding, a new car.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": false,
+  "checkNote": "",
+  "audio": null,
+  "tags": [
+   "reactions"
+  ]
+ },
+ {
+  "id": "sa-allah-yibaarik-feek",
+  "ar": "الله يِبارِك فيك",
+  "arabizi": "allah yibaarik feek",
+  "arabiziAlt": [
+   "allah yibarik feek",
+   "allah ybaarik feek",
+   "allah yibaarik fik"
+  ],
+  "en": "Thank you (God bless you)",
+  "literal": "",
+  "addressee": "m",
+  "speaker": null,
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "الله يِبارِك فيچ",
+    "arabizi": "allah yibaarik feech"
+   }
+  },
+  "use": "The reply to mabrook.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Feminine: feech (فيچ) or feek? And yibaarik or ybaarik?",
+  "audio": null,
+  "tags": [
+   "reactions",
+   "reply"
+  ]
+ },
+ {
+  "id": "sa-salaamtak",
+  "ar": "سَلامْتَك",
+  "arabizi": "salaamtak",
+  "arabiziAlt": [
+   "salamtak",
+   "salaamtek",
+   "slaamtak"
+  ],
+  "en": "Get well soon",
+  "literal": "",
+  "addressee": "m",
+  "speaker": null,
+  "register": "neutral",
+  "forms": {
+   "f": {
+    "ar": "سَلامْتِك",
+    "arabizi": "salaamtich"
+   }
+  },
+  "use": "Said to someone who is ill or hurt. The reply is allah yisalmak.",
+  "avoid": "",
+  "dialectNote": "",
+  "check": true,
+  "checkNote": "Feminine: salaamtich or salaamtik?",
+  "audio": null,
+  "tags": [
+   "reactions"
+  ]
+ }
+]

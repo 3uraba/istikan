@@ -1,0 +1,129 @@
+{
+  "id": "sa-36-size-colour",
+  "title": "Sizes and colours",
+  "minutes": 7,
+  "teaches": [
+    "sa-feeh-magaas-akbar",
+    "sa-loon",
+    "sa-aswad",
+    "sa-abyadh",
+    "sa-ahmar",
+    "sa-azrag"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-feeh-magaas-akbar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-loon"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-feeh-magaas-akbar",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-aswad"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-abyadh"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-aswad",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ahmar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-azrag"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ahmar",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-feeh-magaas-akbar",
+        "sa-loon",
+        "sa-aswad"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-abyadh",
+        "sa-ahmar",
+        "sa-azrag"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-loon",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abyadh",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-azrag",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Another size",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-feeh-magaas-akbar"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-loon"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-aswad"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-tamam"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-feeh-magaas-akbar"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-aswad",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-ahmar",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-loon",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

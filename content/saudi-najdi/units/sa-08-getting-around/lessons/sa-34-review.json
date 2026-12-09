@@ -1,0 +1,112 @@
+{
+  "id": "sa-34-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-il-mataar",
+        "sa-il-fundug",
+        "sa-il-masjid",
+        "sa-il-mustashfa"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-wein-il-fundug",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-waggif-hina",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3ala-yameenak",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-taksi",
+        "sa-sayyaara",
+        "sa-saa3a",
+        "sa-3ashr-dagaayig"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-il-mool",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kam-yaakhith-wagt",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-bis-sayyaara",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "A long ride",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-waddni-il-mataar"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-tamam"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kam-yaakhith-wagt"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-saa3a"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-3ala-yameenak"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-waggif-hina"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-wein-il-fundug",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ba3eed-min-hina"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-taksi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-il-mataar",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

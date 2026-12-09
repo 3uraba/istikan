@@ -1,0 +1,115 @@
+{
+  "id": "sa-33-how-far",
+  "title": "How far, how long",
+  "minutes": 6,
+  "teaches": [
+    "sa-bis-sayyaara",
+    "sa-kam-yaakhith-wagt",
+    "sa-ba3eed-min-hina",
+    "sa-3ashr-dagaayig",
+    "sa-saa3a"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-bis-sayyaara"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-kam-yaakhith-wagt"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-bis-sayyaara",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ba3eed-min-hina"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3ashr-dagaayig"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ba3eed-min-hina",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-saa3a"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-saa3a",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-bis-sayyaara",
+        "sa-kam-yaakhith-wagt",
+        "sa-ba3eed-min-hina",
+        "sa-3ashr-dagaayig",
+        "sa-saa3a"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kam-yaakhith-wagt",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3ashr-dagaayig",
+      "show": "en"
+    },
+    {
+      "type": "dialogue",
+      "title": "Is it far",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-ba3eed-min-hina"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-gareeb"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kam-yaakhith-wagt"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-3ashr-dagaayig"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-bis-sayyaara"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-kam-yaakhith-wagt"
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ba3eed-min-hina"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-saa3a",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-bis-sayyaara",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

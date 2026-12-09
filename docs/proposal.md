@@ -214,3 +214,12 @@ Sources were thin. Wiktionary has none of the family words in an Iraqi section, 
 - [Wiktionary: أخ, Hijazi akhūya, plurals ikhwa/ikhwān](https://en.wiktionary.org/wiki/%D8%A3%D8%AE)
 - [Wiktionary: عم, informal address to an older person](https://en.wiktionary.org/wiki/%D8%B9%D9%85)
 - [Wiktionary: بيبي, Gulf baby (hence the check on bibi)](https://en.wiktionary.org/wiki/%D8%A8%D9%8A%D8%A8%D9%8A)
+
+## Saudi units 7 to 10 (decisions, 9 Dec 2026)
+
+Units: Time and days (22 phrases), Getting around (16), Shopping (17), Feelings and everyday words (17). 71 phrases, 17 lessons, 24 marked `check`. Written from Claude's own knowledge of Najdi and Gulf speech, not researched against sources this time, so anything less than sure is flagged and goes to the native speaker through `/verify/saudi-najdi/`.
+
+Decisions: days are taught as *yom il-...* (يوم الجمعة) because bare *il-ithnain*, *il-khamees* and *il-arbi3aa* look the same as the numbers 2, 5 and 4 to the marker; the bare forms are accepted as `arabiziAlt`. Najdi q is written ق and spelled g in Arabizi (*azrag*, *magaas*, *wagt*, *dagaayig*, *sidg*), as with *gahwa*. *marra* for "very", *il-heen* for now, *bish-shabaka* for paying by card, *khalaas*, *zain* and *yalla* kept as everyday Saudi. Feelings are said by a man with a feminine form, like *jaw3aan*.
+
+Marked for a native speaker: yesterday (*il-baarih* or *ams*), *weesh il-yoom*, Tuesday and Wednesday forms, *il-usbuu3 ij-jaay*, *thalaath* for o'clock, *mita*, feminine -ich/-ik in *ashoofich*, *yameenich*, *3indich*, *feech*, *salaamtich*, *waddni/waddeeni*, *waggif hina*, *kam yaakhith wagt*, *dagaayig*, *il-fundug*, *atfarraj bas*, *ma 3ajabni*, *magaas*, *azrag*, *nazzil shwayy*, *bish-shabaka*, *sidg*.
+

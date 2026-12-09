@@ -1,0 +1,141 @@
+{
+  "id": "sa-37-price",
+  "title": "The price",
+  "minutes": 7,
+  "teaches": [
+    "sa-kam-aakhir-si3r",
+    "sa-ghaali-marra",
+    "sa-nazzil-shwayy",
+    "sa-khalaas",
+    "sa-agdar-adfa3-bish-shabaka",
+    "sa-kaash"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-kam-aakhir-si3r"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ghaali-marra"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kam-aakhir-si3r",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-nazzil-shwayy"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-khalaas"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-nazzil-shwayy",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-agdar-adfa3-bish-shabaka"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-kaash"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-agdar-adfa3-bish-shabaka",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-kam-aakhir-si3r",
+        "sa-ghaali-marra",
+        "sa-nazzil-shwayy"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-khalaas",
+        "sa-agdar-adfa3-bish-shabaka",
+        "sa-kaash"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ghaali-marra",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-khalaas",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-kaash",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Haggling",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-kam-aakhir-si3r"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-khamseen-riyaal"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ghaali-marra"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-nazzil-shwayy"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-3ishreen-riyaal"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-khalaas"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-ghaali-marra",
+      "extra": [
+        {
+          "ar": "هَذا",
+          "arabizi": "hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-agdar-adfa3-bish-shabaka"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-kaash",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-khalaas",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

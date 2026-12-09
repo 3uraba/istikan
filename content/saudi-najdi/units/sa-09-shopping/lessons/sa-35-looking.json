@@ -1,0 +1,131 @@
+{
+  "id": "sa-35-looking",
+  "title": "Just looking",
+  "minutes": 6,
+  "teaches": [
+    "sa-atfarraj-bas",
+    "sa-3indak-ghairah",
+    "sa-abgha-hatha",
+    "sa-zain",
+    "sa-ma-3ajabni"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "sa-atfarraj-bas"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-3indak-ghairah"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-atfarraj-bas",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-abgha-hatha"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-zain"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-abgha-hatha",
+      "show": "en"
+    },
+    {
+      "type": "teach",
+      "phrase": "sa-ma-3ajabni"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-ma-3ajabni",
+      "show": "arabizi"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "sa-atfarraj-bas",
+        "sa-3indak-ghairah",
+        "sa-abgha-hatha",
+        "sa-zain",
+        "sa-ma-3ajabni"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-3indak-ghairah",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "sa-zain",
+      "show": "en"
+    },
+    {
+      "type": "dialogue",
+      "title": "In a shop",
+      "lines": [
+        {
+          "who": "B",
+          "phrase": "sa-ahlan-wa-sahlan"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-atfarraj-bas"
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ma-feeh-mushkila"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-3indak-ghairah"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-zain"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-abgha-hatha"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-abgha-hatha",
+      "extra": [
+        {
+          "ar": "شُوَيّ",
+          "arabizi": "shwayy"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "sa-3indak-ghairah",
+      "extra": [
+        {
+          "ar": "شُوَيّ",
+          "arabizi": "shwayy"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "sa-zain",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "sa-atfarraj-bas",
+      "from": "en",
+      "answerIn": "arabizi"
+    }
+  ]
+}

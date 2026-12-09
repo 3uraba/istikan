@@ -1,0 +1,18 @@
+{
+  "id": "sa-07-time",
+  "order": 7,
+  "title": "Time and days",
+  "summary": "Say today, tomorrow and now, name the days of the week and ask what time it is.",
+  "canDo": [
+    "Talk about today, yesterday and tomorrow",
+    "Name the days of the week",
+    "Ask the time and say when something happens"
+  ],
+  "lessons": [
+    "sa-26-today-tomorrow",
+    "sa-27-weekend",
+    "sa-28-weekdays",
+    "sa-29-what-time",
+    "sa-30-review"
+  ]
+}
