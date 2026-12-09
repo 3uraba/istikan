@@ -1,7 +1,7 @@
 // Temporary preview worker. Scope: /student-preview/ only. Network first, cache fallback.
-const V = "student-preview-v8";
+const V = "student-preview-v9";
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(V).then((c) => c.addAll(["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./tt-header.jpg", "./tt-strip.jpg"])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then((c) => c.addAll(["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./tt-header.png", "./inter-Regular.woff2", "./inter-SemiBold.woff2"])).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
