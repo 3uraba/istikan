@@ -1,11 +1,11 @@
 {
   "name": "Edulink",
-  "short_name": "Portal",
+  "short_name": "Edulink",
   "start_url": "/student-preview/",
   "scope": "/student-preview/",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#414d65",
+  "background_color": "#00355f",
   "theme_color": "#6a8ec9",
   "icons": [
     {
