@@ -5,8 +5,8 @@
   "scope": "/student-preview/",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#ededed",
-  "theme_color": "#6190d3",
+  "background_color": "#404c64",
+  "theme_color": "#6a8ec9",
   "icons": [
     {
       "src": "icon-192.png",
