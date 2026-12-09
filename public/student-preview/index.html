@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Student Portal">
+<meta name="apple-mobile-web-app-title" content="Edulink">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
-<title>Student Portal</title>
+<title>Edulink</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;overscroll-behavior:none}
@@ -57,7 +57,7 @@ body{display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
-<main class="screen" id="screen" aria-label="Student portal overview">
+<main class="screen" id="screen" aria-label="Edulink overview">
 <div class="stack"><div class="body" id="bodyOv"></div><div class="body" id="bodyTt" style="visibility:hidden;opacity:0"><div id="ttScroll"><div id="tt"></div></div><div id="ttHead"></div></div><button id="homeTap" aria-label="Home" hidden></button></div>
 <div class="bar" aria-hidden="true"></div>
 </main>
@@ -150,7 +150,7 @@ function swap(to){
  out.style.transition="opacity "+FADE+"ms ease-out";out.style.opacity="0";
  timer=setTimeout(()=>{out.style.visibility="hidden";},FADE+60);
 }
-function showOverview(){swap("overview");screen.setAttribute("aria-label","Student portal overview");home.hidden=true;setEdges("overview");}
+function showOverview(){swap("overview");screen.setAttribute("aria-label","Edulink overview");home.hidden=true;setEdges("overview");}
 function showTimetable(){ttOpen();ttScroll.scrollTop=0;swap("timetable");screen.setAttribute("aria-label","My timetable");home.hidden=false;setEdges("timetable");}
 screen.addEventListener("click",event=>{
  if(event.target===home||!home.hidden)return;
