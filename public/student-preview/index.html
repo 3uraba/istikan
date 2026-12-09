@@ -29,6 +29,29 @@ body{display:flex;align-items:center;justify-content:center}
 #ttHead{position:absolute;left:0;top:0;width:100%;height:37.037cqw;background:url(./tt-header.png) top left/100% 100% no-repeat;pointer-events:none}
 #homeTap{position:absolute;z-index:3;left:4.259259259259259cqw;top:15.185cqw;width:10.555555555555555cqw;height:10.556cqw;border:0;border-radius:50%;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #homeTap:focus-visible{outline:2px solid white;outline-offset:2px}
+#accountTap{position:absolute;z-index:3;left:54cqw;top:97cqw;width:25cqw;height:27cqw;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#accountTap:focus-visible{outline:2px solid white;outline-offset:2px}
+#overviewBlank{position:absolute;z-index:1;left:8.7cqw;top:13.9cqw;width:20.9cqw;height:20.9cqw;border:1px solid #cbd7e0;border-radius:50%;background:#e8f0f6;box-shadow:0 .4cqw 1.5cqw rgba(40,70,100,.2);pointer-events:none}
+#overviewPicture{position:absolute;z-index:1;left:8.7cqw;top:13.9cqw;width:20.9cqw;height:20.9cqw;border-radius:50%;object-fit:cover;pointer-events:none}
+#overviewBlank[hidden],#overviewPicture[hidden],#overviewName[hidden],#overviewNamePatch[hidden]{display:none}
+#overviewGear{position:absolute;z-index:2;left:3.6cqw;top:14cqw;width:8cqw;height:8cqw;display:grid;place-items:center;border:.25cqw solid rgba(255,255,255,.45);border-radius:50%;background:#343941;pointer-events:none}
+#overviewGear svg{display:block;width:4.7cqw;height:4.7cqw}
+#overviewNamePatch{position:absolute;z-index:1;left:30.5cqw;top:20.5cqw;width:22cqw;height:6.5cqw;pointer-events:none}
+#overviewName{position:absolute;z-index:1;left:31.8cqw;top:24.3cqw;transform:translateY(-50%);max-width:62cqw;overflow:hidden;color:white;font:400 4.7cqw Roboto,Arial,sans-serif;line-height:1;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+#bodyAccount{background:#f3f6f8}
+.account-page{height:100%;overflow:auto;background:#f3f6f8;color:#193b58;font-family:"TTInter",Inter,system-ui,sans-serif}
+.account-header{height:15cqw;min-height:44px;display:flex;align-items:center;gap:2cqw;padding:0 4cqw;background:#4f8fc3;color:white;font-size:max(16px,4.8cqw);font-weight:600}
+.account-back{width:max(44px,10cqw);height:max(44px,10cqw);display:grid;place-items:center;border:0;padding:0;background:transparent;color:inherit;cursor:pointer}
+.account-back svg{width:4cqw;height:4cqw}
+.account-form{display:grid;gap:5cqw;margin:6cqw;padding:6cqw;border:1px solid #dce5ec;border-radius:1.5cqw;background:white;box-shadow:0 .4cqw 1.5cqw rgba(40,70,100,.16)}
+.account-photo{display:grid;justify-items:center;gap:3cqw;padding:2cqw 0 3cqw}
+.account-placeholder{width:28cqw;height:28cqw;border:1px solid #cbd7e0;border-radius:50%;background:#e8f0f6}
+.account-photo img{width:28cqw;height:28cqw;border:1px solid #dce5ec;border-radius:50%;object-fit:cover}
+.account-field{display:grid;gap:2cqw;font-size:max(16px,4cqw);font-weight:600}
+.account-field input{width:100%;min-height:max(44px,12cqw);border:1px solid #cbd7e0;border-radius:1cqw;padding:0 3cqw;background:white;color:#193b58;font:400 max(16px,4cqw) "TTInter",Inter,system-ui,sans-serif}
+.account-action{min-height:max(44px,11cqw);border:0;border-radius:1cqw;padding:0 4cqw;background:#4f8fc3;color:white;font:600 max(16px,4cqw) "TTInter",Inter,system-ui,sans-serif;cursor:pointer}
+.account-action--quiet{background:#e8f0f6;color:#244b6b}
+.account-status{min-height:4cqw;margin:0;color:#526b7d;font-size:max(14px,3.5cqw)}
 @media (min-aspect-ratio:3/4){.screen{height:100dvh;width:calc(100dvh * 709 / 1576)}}
 @font-face{font-family:"TTInter";font-weight:400;src:url(./inter-Regular.woff2) format("woff2")}
 @font-face{font-family:"TTInter";font-weight:600;src:url(./inter-SemiBold.woff2) format("woff2")}
@@ -58,7 +81,7 @@ body{display:flex;align-items:center;justify-content:center}
 </head>
 <body>
 <main class="screen" id="screen" aria-label="Edulink overview">
-<div class="stack"><div class="body" id="bodyOv"></div><div class="body" id="bodyTt" style="visibility:hidden;opacity:0"><div id="ttScroll"><div id="tt"></div></div><div id="ttHead"></div></div><button id="homeTap" aria-label="Home" hidden></button></div>
+<div class="stack"><div class="body" id="bodyOv"><div id="overviewBlank" aria-hidden="true"></div><img id="overviewPicture" alt="" hidden><div id="overviewGear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 1.72l-.07.51a2 2 0 0 1-1 1.38l-.43.25a2 2 0 0 1-1.72.05l-.46-.22a2 2 0 0 0-2.67.9l-.22.38a2 2 0 0 0 .45 2.67l.39.31a2 2 0 0 1 .75 1.4v.5a2 2 0 0 1-.75 1.4l-.39.31a2 2 0 0 0-.45 2.67l.22.38a2 2 0 0 0 2.67.9l.46-.22a2 2 0 0 1 1.72.05l.43.25a2 2 0 0 1 1 1.38l.07.51a2 2 0 0 0 2 1.72h.44a2 2 0 0 0 2-1.72l.07-.51a2 2 0 0 1 1-1.38l.43-.25a2 2 0 0 1 1.72-.05l.46.22a2 2 0 0 0 2.67-.9l.22-.38a2 2 0 0 0-.45-2.67l-.39-.31a2 2 0 0 1-.75-1.4v-.5a2 2 0 0 1 .75-1.4l.39-.31a2 2 0 0 0 .45-2.67l-.22-.38a2 2 0 0 0-2.67-.9l-.46.22a2 2 0 0 1-1.72-.05l-.43-.25a2 2 0 0 1-1-1.38l-.07-.51a2 2 0 0 0-2-1.72z"/><circle cx="12" cy="12" r="3"/></svg></div><canvas id="overviewNamePatch" aria-hidden="true" hidden></canvas><span id="overviewName" hidden></span></div><div class="body" id="bodyTt" style="visibility:hidden;opacity:0"><div id="ttScroll"><div id="tt"></div></div><div id="ttHead"></div></div><div class="body" id="bodyAccount" style="visibility:hidden;opacity:0"><div class="account-page"><header class="account-header"><button class="account-back" id="accountBack" type="button" aria-label="Back to overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/><path d="M9 12h11"/></svg></button><span>Account Info</span></header><form class="account-form" id="accountForm"><div class="account-photo"><div id="accountPlaceholder" class="account-placeholder" role="img" aria-label="No profile picture"></div><img id="accountPicture" alt="Profile picture" hidden><button class="account-action account-action--quiet" id="changePicture" type="button">Change picture</button><input id="accountFile" type="file" accept="image/*" hidden></div><label class="account-field">Name<input id="accountName" name="name" type="text" maxlength="40" autocomplete="name" required></label><p class="account-status" id="accountStatus" role="status" aria-live="polite"></p><button class="account-action" type="submit">Save changes</button></form></div></div><button id="homeTap" aria-label="Home" hidden></button><button id="accountTap" type="button" aria-label="Account Info" title="Account Info"></button></div>
 <div class="bar" aria-hidden="true"></div>
 </main>
 <script>(function(){
@@ -129,20 +152,103 @@ const themeMeta=document.querySelector('meta[name="theme-color"]');
 const sides=[];
 for(const k of ["overview","timetable"])for(const s of ["l","r"]){const d=document.createElement("div");d.className="side "+s;d.setAttribute("aria-hidden","true");d.style.background=edges[k][s];d.style.opacity=k==="overview"?"1":"0";document.body.insertBefore(d,document.body.firstChild);sides.push([k,d]);}
 function setEdges(k){themeMeta.content=themes[k];for(const [n,d] of sides)d.style.opacity=n===k?"1":"0";}
-const screen=document.getElementById("screen"),bodyOv=document.getElementById("bodyOv"),bodyTt=document.getElementById("bodyTt");
+const screen=document.getElementById("screen"),bodyOv=document.getElementById("bodyOv"),bodyTt=document.getElementById("bodyTt"),bodyAccount=document.getElementById("bodyAccount");
 const home=document.getElementById("homeTap");
+const accountTap=document.getElementById("accountTap"),accountBack=document.getElementById("accountBack"),accountForm=document.getElementById("accountForm");
+const accountFile=document.getElementById("accountFile"),accountPicture=document.getElementById("accountPicture"),accountPlaceholder=document.getElementById("accountPlaceholder"),accountNameInput=document.getElementById("accountName"),accountStatus=document.getElementById("accountStatus");
+const overviewBlank=document.getElementById("overviewBlank"),overviewPicture=document.getElementById("overviewPicture"),overviewName=document.getElementById("overviewName"),overviewNamePatch=document.getElementById("overviewNamePatch");
+const PROFILE_KEY="edulink-profile-picture",NAME_KEY="edulink-profile-name";
+let pendingPicture="",namePatchPromise;
+function drawNamePatch(){
+ if(namePatchPromise)return namePatchPromise;
+ namePatchPromise=new Promise((resolve,reject)=>{
+  const source=new Image();
+  source.onload=()=>{
+   try{
+    const width=source.naturalWidth,height=source.naturalHeight,base=document.createElement("canvas");base.width=width;base.height=height;
+    const baseContext=base.getContext("2d");if(!baseContext)throw new Error("Canvas is unavailable.");
+    baseContext.drawImage(source,0,0);const pixels=baseContext.getImageData(0,0,width,height).data;
+    const x0=Math.round(width*.305),x1=Math.round(width*.525),y0=Math.round(width*.205),y1=Math.round(width*.27);
+    const patchWidth=x1-x0,patchHeight=y1-y0;overviewNamePatch.width=patchWidth;overviewNamePatch.height=patchHeight;
+    const patchContext=overviewNamePatch.getContext("2d");if(!patchContext)throw new Error("Canvas is unavailable.");
+    const patch=patchContext.createImageData(patchWidth,patchHeight);
+    for(let y=0;y<patchHeight;y++){
+     const left=((y0+y)*width+x0)*4,right=((y0+y)*width+x1)*4;
+     for(let x=0;x<patchWidth;x++){
+      const ratio=x/(patchWidth-1),target=(y*patchWidth+x)*4;
+      for(let channel=0;channel<3;channel++)patch.data[target+channel]=Math.round(pixels[left+channel]*(1-ratio)+pixels[right+channel]*ratio);
+      patch.data[target+3]=255;
+     }
+    }
+    patchContext.putImageData(patch,0,0);resolve();
+   }catch(error){reject(error);}
+  };
+  source.onerror=()=>reject(new Error("The overview background could not be loaded."));
+  source.src=overviewImage;
+ });
+ return namePatchPromise;
+}
+function updateOverviewProfile(){
+ try{
+  const picture=localStorage.getItem(PROFILE_KEY),name=localStorage.getItem(NAME_KEY);
+  overviewBlank.hidden=!!picture;
+  overviewPicture.hidden=!picture;if(picture)overviewPicture.src=picture;
+  overviewName.hidden=!name;overviewNamePatch.hidden=!name;
+  if(name){overviewName.textContent=name;drawNamePatch().catch(error=>console.error(error));}
+ }catch(error){console.error(error);}
+}
+updateOverviewProfile();
+function showAccount(){
+ accountStatus.textContent="";pendingPicture="";
+ let savedPicture=null,savedName="Yasin Ali";
+ try{savedPicture=localStorage.getItem(PROFILE_KEY);savedName=localStorage.getItem(NAME_KEY)||savedName;}
+ catch(error){accountStatus.textContent="Saved profile details could not be read.";console.error(error);}
+ accountNameInput.value=savedName;
+ accountPicture.hidden=!savedPicture;accountPlaceholder.hidden=!!savedPicture;
+ if(savedPicture)accountPicture.src=savedPicture;
+ swap("account");screen.setAttribute("aria-label","Account Info");home.hidden=true;accountTap.hidden=true;setEdges("overview");
+}
+accountTap.addEventListener("click",showAccount);
+accountBack.addEventListener("click",showOverview);
+document.getElementById("changePicture").addEventListener("click",()=>accountFile.click());
+accountFile.addEventListener("change",()=>{
+ const file=accountFile.files&&accountFile.files[0];accountFile.value="";if(!file)return;
+ if(!file.type.startsWith("image/")){accountStatus.textContent="Choose an image file.";return;}
+ if(file.size>10*1024*1024){accountStatus.textContent="That image is too large. Choose one under 10 MB.";return;}
+ const url=URL.createObjectURL(file),image=new Image();
+ image.onload=()=>{
+  try{
+   const side=Math.min(image.naturalWidth,image.naturalHeight),canvas=document.createElement("canvas");canvas.width=192;canvas.height=192;
+   const context=canvas.getContext("2d");if(!context)throw new Error("Canvas is unavailable.");
+   context.drawImage(image,(image.naturalWidth-side)/2,(image.naturalHeight-side)/2,side,side,0,0,192,192);
+   pendingPicture=canvas.toDataURL("image/jpeg",.82);accountPicture.src=pendingPicture;accountPicture.hidden=false;accountPlaceholder.hidden=true;accountStatus.textContent="Picture ready. Save changes to keep it.";
+  }catch(error){accountStatus.textContent="This browser could not edit the picture.";console.error(error);}
+  URL.revokeObjectURL(url);
+ };
+ image.onerror=()=>{URL.revokeObjectURL(url);accountStatus.textContent="This image could not be opened.";};
+ image.src=url;
+});
+accountForm.addEventListener("submit",event=>{
+ event.preventDefault();
+ const name=accountNameInput.value.trim();if(!name){accountStatus.textContent="Enter a name first.";return;}
+ try{
+  localStorage.setItem(NAME_KEY,name);
+  if(pendingPicture)localStorage.setItem(PROFILE_KEY,pendingPicture);
+  pendingPicture="";accountNameInput.value=name;accountStatus.textContent="Changes saved.";updateOverviewProfile();
+ }catch(error){accountStatus.textContent="Changes could not be saved on this device.";console.error(error);}
+});
 bodyOv.style.backgroundImage='url("'+overviewImage+'"),url("'+overviewFill+'")';
 bodyOv.style.backgroundSize="100% auto,100% 100%";
 bodyOv.style.backgroundColor="#ececec";
 const ttScroll=document.getElementById("ttScroll");
 [overviewImage,overviewFill,"./tt-header.png"].forEach(u=>{const i=new Image();i.src=u;if(i.decode)i.decode().catch(()=>{});});
 const FADE=180;
-const BAND={overview:"polygon(0 0,100% 0,100% 28.5cqw,0 35.5cqw)",timetable:"polygon(0 0,100% 0,100% 28.8cqw,0 35.28cqw)"};
+const BAND={overview:"polygon(0 0,100% 0,100% 28.5cqw,0 35.5cqw)",timetable:"polygon(0 0,100% 0,100% 28.8cqw,0 35.28cqw)",account:"polygon(0 0,100% 0,100% 100%,0 100%)"};
 let current="overview",timer=0;
 function swap(to){
  if(to===current)return;
  const from=current;current=to;
- const inc=to==="overview"?bodyOv:bodyTt,out=to==="overview"?bodyTt:bodyOv;
+ const pages={overview:bodyOv,timetable:bodyTt,account:bodyAccount},inc=pages[to],out=pages[from];
  clearTimeout(timer);
  inc.style.transition="none";inc.style.clipPath="none";inc.style.opacity="1";inc.style.visibility="visible";inc.style.zIndex="1";
  out.style.transition="none";out.style.clipPath=BAND[from];out.style.opacity="1";out.style.visibility="visible";out.style.zIndex="2";
@@ -150,10 +256,10 @@ function swap(to){
  out.style.transition="opacity "+FADE+"ms ease-out";out.style.opacity="0";
  timer=setTimeout(()=>{out.style.visibility="hidden";},FADE+60);
 }
-function showOverview(){swap("overview");screen.setAttribute("aria-label","Edulink overview");home.hidden=true;setEdges("overview");}
-function showTimetable(){ttOpen();ttScroll.scrollTop=0;swap("timetable");screen.setAttribute("aria-label","My timetable");home.hidden=false;setEdges("timetable");}
+function showOverview(){updateOverviewProfile();swap("overview");screen.setAttribute("aria-label","Edulink overview");home.hidden=true;accountTap.hidden=false;setEdges("overview");}
+function showTimetable(){ttOpen();ttScroll.scrollTop=0;swap("timetable");screen.setAttribute("aria-label","My timetable");home.hidden=false;accountTap.hidden=true;setEdges("timetable");}
 screen.addEventListener("click",event=>{
- if(event.target===home||!home.hidden)return;
+ if(event.target===home||current!=="overview")return;
  const r=screen.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,row=(event.clientY-r.top)/r.width*709;
  if(x>=.06&&x<=.27&&row>=276&&row<=495)showTimetable();
 });
