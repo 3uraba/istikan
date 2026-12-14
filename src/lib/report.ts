@@ -1,5 +1,5 @@
 // "My answer was right" reports. Anonymous: phrase id, what was typed and which script. Kept on the device until
-// the server has them, so reports made offline go up later. Yasin reads them with `npm run reports` and adds good
+// the server has them, so reports made offline go up later. Read them with `npm run reports` and add good
 // spellings to the phrase's arabiziAlt (or fixes the phrase).
 export type Report = { phrase: string; answer: string; kind: 'arabizi' | 'ar' };
 const KEY = 'istikan:reports';
