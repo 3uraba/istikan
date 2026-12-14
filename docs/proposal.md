@@ -217,7 +217,7 @@ Sources were thin. Wiktionary has none of the family words in an Iraqi section, 
 
 ## Saudi units 7 to 10 (decisions, 9 Dec 2026)
 
-Units: Time and days (22 phrases), Getting around (16), Shopping (17), Feelings and everyday words (17). 71 phrases, 17 lessons, 24 marked `check`. Written from Claude's own knowledge of Najdi and Gulf speech, not researched against sources this time, so anything less than sure is flagged and goes to the native speaker through `/verify/saudi-najdi/`.
+Units: Time and days (22 phrases), Getting around (16), Shopping (17), Feelings and everyday words (17). 71 phrases, 17 lessons, 24 marked `check`. Written without a native speaker, from general knowledge of Najdi and Gulf speech, not researched against sources this time, so anything less than sure is flagged and goes to the native speaker through `/verify/saudi-najdi/`.
 
 Decisions: days are taught as *yom il-...* (يوم الجمعة) because bare *il-ithnain*, *il-khamees* and *il-arbi3aa* look the same as the numbers 2, 5 and 4 to the marker; the bare forms are accepted as `arabiziAlt`. Najdi q is written ق and spelled g in Arabizi (*azrag*, *magaas*, *wagt*, *dagaayig*, *sidg*), as with *gahwa*. *marra* for "very", *il-heen* for now, *bish-shabaka* for paying by card, *khalaas*, *zain* and *yalla* kept as everyday Saudi. Feelings are said by a man with a feminine form, like *jaw3aan*.
 
