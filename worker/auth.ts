@@ -84,20 +84,45 @@ export async function cookieUser(request: Request, secret: string, find: (name: 
   return (await same(sig, await hmac(secret, `${name}|${exp}|${version(rec)}`))) ? rec : null;
 }
 
-// Wrong-password limit: Cloudflare's rate-limit binding (5 a minute per key) plus an in-memory backstop of
-// 8 wrong tries per 15 minutes per address and 10 per username.
+// Sign-in limits. A whole class can share one address (school wifi), so the per-address limits are loose and
+// the per-username ones are tight: Cloudflare rate-limit bindings (LOGIN_LIMIT, 5 a minute per username;
+// IP_AUTH_LIMIT, 60 a minute per address) plus an in-memory backstop of 10 wrong tries per username and
+// 50 per address in 15 minutes.
 const tries = new Map<string, { n: number; since: number }>();
 export const _resetTries = () => tries.clear();
-const keys = (request: Request, name: string) => [`ip:${request.headers.get('cf-connecting-ip') ?? 'unknown'}`, `user:${name}`];
+export const ipOf = (request: Request) => request.headers.get('cf-connecting-ip') ?? 'unknown';
+const keys = (request: Request, name: string) => [`ip:${ipOf(request)}`, `user:${name}`];
+const WRONG_PER_IP = 50;
+const WRONG_PER_USER = 10;
 
-export async function allowed(request: Request, limit: RateLimit | undefined, name: string) {
+export async function allowed(request: Request, userLimit: RateLimit | undefined, name: string, ipLimit?: RateLimit) {
   for (const k of keys(request, name)) {
+    const limit = k.startsWith('ip:') ? ipLimit ?? userLimit : userLimit;
     if (limit && !(await limit.limit({ key: k })).success) return false;
     const t = tries.get(k);
     if (t && Date.now() - t.since > 15 * 60_000) tries.delete(k);
-    if ((tries.get(k)?.n ?? 0) >= (k.startsWith('ip:') ? 8 : 10)) return false;
+    if ((tries.get(k)?.n ?? 0) >= (k.startsWith('ip:') ? WRONG_PER_IP : WRONG_PER_USER)) return false;
   }
   return true;
+}
+
+/** New accounts per address: the binding (if set) plus at most 40 an hour from one address in this Worker instance. */
+const signups = new Map<string, { n: number; since: number }>();
+export const _resetSignups = () => signups.clear();
+export async function signupAllowed(request: Request, ipLimit: RateLimit | undefined) {
+  const ip = ipOf(request);
+  if (ipLimit && !(await ipLimit.limit({ key: `signup:${ip}` })).success) return false;
+  const t = signups.get(ip);
+  if (t && Date.now() - t.since > 60 * 60_000) signups.delete(ip);
+  const cur = signups.get(ip) ?? { n: 0, since: Date.now() };
+  if (cur.n >= 40) return false;
+  cur.n++; signups.set(ip, cur);
+  return true;
+}
+
+/** A stable, one-way code for an account, so its answer reports can be counted once without storing its name. */
+export async function voterId(secret: string, name: string) {
+  return (await hmac(secret, `report-voter|${name}`)).slice(0, 32);
 }
 
 export function failed(request: Request, name: string) {

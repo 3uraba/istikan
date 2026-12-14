@@ -5,14 +5,16 @@
 // reports(phrase, kind, answer, n, first, last): anonymous "my answer was right" reports, read with `npm run reports`.
 // verifications(dialect, phrase, reviewer, verdict, note, shown, updated): a native speaker's answers from /verify/<dialect>/,
 // gated by the REVIEW_PASSCODE secret; read on that page or with `npm run verifications`.
-// SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 500) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
+// report_votes(phrase, kind, answer, voter, day): one row per account per reported answer; voter is a one-way code
+// (voterId), so a report counts once per account without storing who sent it.
+// SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 1000) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
 import { merge, isState } from '../src/lib/merge';
 import type { State } from '../src/lib/store';
-import { NAME_RE, MAX_PASSWORD, passwordProblem, hashPassword, checkPassword, DUMMY, makeCookie, clearCookie, cookieUser, allowed, failed, sameOrigin, type RateLimit, type UserRec } from './auth';
+import { NAME_RE, MAX_PASSWORD, passwordProblem, hashPassword, checkPassword, DUMMY, makeCookie, clearCookie, cookieUser, allowed, signupAllowed, failed, sameOrigin, voterId, ipOf, type RateLimit, type UserRec } from './auth';
 
 interface Stmt { bind(...v: unknown[]): Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown>; all<T = Record<string, unknown>>(): Promise<{ results: T[] }> }
 interface D1 { prepare(sql: string): Stmt; batch(s: Stmt[]): Promise<unknown> }
-interface Env { DB: D1; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; API_LIMIT?: RateLimit; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string; REVIEW_PASSCODE?: string }
+interface Env { DB: D1; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; IP_AUTH_LIMIT?: RateLimit; API_LIMIT?: RateLimit; ASSETS?: { fetch(r: Request): Promise<Response> }; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string; REVIEW_PASSCODE?: string }
 
 const MAX_BODY = 1_500_000;
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -26,6 +28,8 @@ const schema = (db: D1) => ready.get(db) ?? ready.set(db, db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS profiles (name TEXT PRIMARY KEY, display TEXT NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS verifications (dialect TEXT NOT NULL, phrase TEXT NOT NULL, reviewer TEXT NOT NULL, verdict TEXT NOT NULL, note TEXT NOT NULL, shown TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (phrase, reviewer))'),
   db.prepare('CREATE TABLE IF NOT EXISTS reports (phrase TEXT NOT NULL, kind TEXT NOT NULL, answer TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (phrase, kind, answer))'),
+  db.prepare('CREATE TABLE IF NOT EXISTS report_votes (phrase TEXT NOT NULL, kind TEXT NOT NULL, answer TEXT NOT NULL, voter TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (phrase, kind, answer, voter))'),
+  db.prepare('CREATE INDEX IF NOT EXISTS report_votes_voter_day ON report_votes (voter, day)'),
 ]).catch((e) => { ready.delete(db); throw e; })).get(db)!;
 
 const findUser = (db: D1) => (name: string) => db.prepare('SELECT name, salt, hash FROM users WHERE name = ?').bind(name).first<UserRec>();
@@ -65,9 +69,9 @@ async function signup(request: Request, env: Env, b: Body) {
   if (!NAME_RE.test(name)) return json({ error: 'Usernames are 2 to 20 lowercase letters, numbers, - or _, starting with a letter or number.' }, 400);
   const problem = passwordProblem(password, name);
   if (problem) return json({ error: problem }, 400);
-  if (!(await allowed(request, env.LOGIN_LIMIT, `signup:${request.headers.get('cf-connecting-ip') ?? ''}`))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
+  if (!(await signupAllowed(request, env.IP_AUTH_LIMIT))) return json({ error: 'Too many new accounts from here. Wait a few minutes.' }, 429);
   const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first<{ n: number }>();
-  if ((count?.n ?? 0) >= Number(env.MAX_ACCOUNTS || 500)) return json({ error: 'No places left for new accounts.' }, 403);
+  if ((count?.n ?? 0) >= Number(env.MAX_ACCOUNTS || 1000)) return json({ error: 'No places left for new accounts.' }, 403);
   const rec = { name, ...(await hashPassword(password)) };
   try {
     await env.DB.prepare('INSERT INTO users (name, salt, hash, created) VALUES (?, ?, ?, ?)').bind(rec.name, rec.salt, rec.hash, Date.now()).run();
@@ -82,7 +86,7 @@ async function signup(request: Request, env: Env, b: Body) {
 
 async function login(request: Request, env: Env, b: Body) {
   const { name, password } = creds(b);
-  if (!(await allowed(request, env.LOGIN_LIMIT, name))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
+  if (!(await allowed(request, env.LOGIN_LIMIT, name, env.IP_AUTH_LIMIT))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
   const rec = name && password.length <= MAX_PASSWORD ? await findUser(env.DB)(name) : null;
   if (!(await checkPassword(password.slice(0, MAX_PASSWORD), rec ?? DUMMY)) || !rec) {
     failed(request, name);
@@ -93,21 +97,52 @@ async function login(request: Request, env: Env, b: Body) {
   return json({ name, display: await displayOf(env.DB, name), state }, 200, { 'set-cookie': await makeCookie(env.SESSION_SECRET!, rec) });
 }
 
-const MAX_REPORTS = 5000;
+const MAX_REPORTS = 20_000;
+const REPORTS_PER_REQUEST = 10;
+const REPORTS_PER_DAY = 30; // per account
 const REPORT_ID = /^[a-z0-9-]{1,60}$/;
 export const cleanAnswer = (v: unknown) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
 
-/** Anonymous reports that a typed answer was marked wrong but is right. No account or address is stored. */
-async function report(env: Env, b: Body) {
-  const list: unknown[] = Array.isArray(b.reports) ? b.reports.slice(0, 50) : [];
-  const ok = list.map((r) => r as Record<string, unknown>).filter((r) => r && REPORT_ID.test(String(r.phrase)) && (r.kind === 'ar' || r.kind === 'arabizi') && cleanAnswer(r.answer));
+/** Phrase ids from the built site (/phrase-ids.json), so reports can only name real phrases. Cached per instance. */
+let phraseIds: Promise<Set<string> | null> | null = null;
+export const _resetPhraseIds = () => { phraseIds = null; };
+function knownPhrases(env: Env, request: Request): Promise<Set<string> | null> {
+  if (!env.ASSETS) return Promise.resolve(null);
+  phraseIds ??= env.ASSETS.fetch(new Request(new URL('/phrase-ids.json', request.url)))
+    .then(async (r) => (r.ok ? new Set<string>(await r.json() as string[]) : null))
+    .catch(() => null)
+    .then((s) => { if (!s) phraseIds = null; return s; });
+  return phraseIds;
+}
+
+/** Reports that a typed answer was marked wrong but is right. Signed-in accounts only. Each account counts once per
+ *  answer, so one person can't push an answer up the list, and at most REPORTS_PER_DAY a day. The account name isn't
+ *  stored with the report: only a one-way code (voterId) to tell repeat votes apart, deleted with the account. */
+async function report(request: Request, env: Env, b: Body, user: UserRec | null) {
+  if (!user) return json({ error: 'Log in to report answers.' }, 401);
+  const known = await knownPhrases(env, request);
+  const list: unknown[] = Array.isArray(b.reports) ? b.reports.slice(0, REPORTS_PER_REQUEST) : [];
+  const seen = new Set<string>();
+  const ok = list.map((r) => r as Record<string, unknown>)
+    .filter((r) => r && REPORT_ID.test(String(r.phrase)) && (!known || known.has(String(r.phrase))) && (r.kind === 'ar' || r.kind === 'arabizi') && cleanAnswer(r.answer))
+    .map((r) => ({ phrase: String(r.phrase), kind: String(r.kind), answer: cleanAnswer(r.answer) }))
+    .filter((r) => { const k = `${r.phrase}|${r.kind}|${r.answer}`; if (seen.has(k)) return false; seen.add(k); return true; });
   if (!ok.length) return json({ error: 'Bad request.' }, 400);
-  const count = await env.DB.prepare('SELECT COUNT(*) AS c FROM reports').first<{ c: number }>();
-  if ((count?.c ?? 0) >= MAX_REPORTS) return json({ ok: true, stored: 0 }); // full: drop quietly so devices stop retrying
+  const voter = await voterId(env.SESSION_SECRET!, user.name);
+  const day = new Date().toISOString().slice(0, 10);
+  const today = await env.DB.prepare('SELECT COUNT(*) AS c FROM report_votes WHERE voter = ? AND day = ?').bind(voter, day).first<{ c: number }>();
+  const room = Math.max(0, REPORTS_PER_DAY - (today?.c ?? 0));
+  const total = await env.DB.prepare('SELECT COUNT(*) AS c FROM reports').first<{ c: number }>();
+  // Over the daily allowance or the store is full: accept and drop, so the device stops retrying.
+  if (!room || (total?.c ?? 0) >= MAX_REPORTS) return json({ ok: true, stored: 0 });
+  const take = ok.slice(0, room);
   const now = Date.now();
-  await env.DB.batch(ok.map((r) => env.DB.prepare('INSERT INTO reports (phrase, kind, answer, n, first, last) VALUES (?, ?, ?, 1, ?, ?) ON CONFLICT(phrase, kind, answer) DO UPDATE SET n = n + 1, last = excluded.last')
-    .bind(String(r.phrase), String(r.kind), cleanAnswer(r.answer), now, now)));
-  return json({ ok: true, stored: ok.length });
+  await env.DB.batch(take.flatMap((r) => [
+    env.DB.prepare('INSERT OR IGNORE INTO report_votes (phrase, kind, answer, voter, day) VALUES (?, ?, ?, ?, ?)').bind(r.phrase, r.kind, r.answer, voter, day),
+    env.DB.prepare('INSERT INTO reports (phrase, kind, answer, n, first, last) VALUES (?1, ?2, ?3, (SELECT COUNT(*) FROM report_votes WHERE phrase = ?1 AND kind = ?2 AND answer = ?3), ?4, ?4) ON CONFLICT(phrase, kind, answer) DO UPDATE SET n = (SELECT COUNT(*) FROM report_votes WHERE phrase = ?1 AND kind = ?2 AND answer = ?3), last = ?4')
+      .bind(r.phrase, r.kind, r.answer, now),
+  ]));
+  return json({ ok: true, stored: take.length });
 }
 
 // ---- Native-speaker questionnaire (/verify/<dialect>/). Not tied to accounts: anyone with the passcode can answer.
@@ -172,8 +207,8 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
   if (request.method !== 'GET' && !sameOrigin(request)) return json({ error: 'Cross-site request refused.' }, 403);
   if (!env.SESSION_SECRET || !env.DB) { console.error('accounts not configured: SESSION_SECRET or DB missing'); return json({ error: 'Accounts are not set up yet.' }, 503); }
-  // General request limit: 120 a minute per address (the sign-in limits above are stricter).
-  if (env.API_LIMIT && !(await env.API_LIMIT.limit({ key: `ip:${request.headers.get('cf-connecting-ip') ?? 'unknown'}` })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429, { 'retry-after': '60' });
+  // General request limit: 600 a minute per address, loose because a classroom can share one address.
+  if (env.API_LIMIT && !(await env.API_LIMIT.limit({ key: `ip:${ipOf(request)}` })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429, { 'retry-after': '60' });
   await schema(env.DB);
   if (route === 'POST /api/logout') return json({ ok: true }, 200, { 'set-cookie': clearCookie() });
   let b: Body = {};
@@ -187,11 +222,11 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
   if (route === 'POST /api/signup') return signup(request, env, b);
   if (route === 'POST /api/login') return login(request, env, b);
-  if (route === 'POST /api/report') return report(env, b);
   if (route === 'POST /api/verify/unlock') return verify(request, env, b, 'unlock');
   if (route === 'POST /api/verify/submit') return verify(request, env, b, 'submit');
   if (route === 'POST /api/verify/results') return verify(request, env, b, 'results');
   const user = await cookieUser(request, env.SESSION_SECRET, findUser(env.DB));
+  if (route === 'POST /api/report') return report(request, env, b, user);
   if (route === 'GET /api/me') return user ? json({ name: user.name, display: await displayOf(env.DB, user.name) }) : json({ error: 'Not signed in.' }, 401);
   if (route === 'GET /api/export') {
     if (!user) return json({ error: 'Not signed in.' }, 401);
@@ -200,10 +235,11 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
   if (route === 'POST /api/delete') {
     if (!user) return json({ error: 'Not signed in.' }, 401);
-    if (!(await allowed(request, env.LOGIN_LIMIT, user.name))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
+    if (!(await allowed(request, env.LOGIN_LIMIT, user.name, env.IP_AUTH_LIMIT))) return json({ error: 'Too many tries. Wait a few minutes.' }, 429);
     const password = String(b.password ?? '').slice(0, MAX_PASSWORD);
     if (!(await checkPassword(password, user))) { failed(request, user.name); return json({ error: 'Wrong password.' }, 401); }
     await env.DB.batch([
+      env.DB.prepare('DELETE FROM report_votes WHERE voter = ?').bind(await voterId(env.SESSION_SECRET!, user.name)),
       env.DB.prepare('DELETE FROM progress WHERE name = ?').bind(user.name),
       env.DB.prepare('DELETE FROM profiles WHERE name = ?').bind(user.name),
       env.DB.prepare('DELETE FROM users WHERE name = ?').bind(user.name),

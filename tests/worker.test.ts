@@ -1,8 +1,8 @@
 // The accounts Worker against an in-memory SQLite database standing in for D1.
 import { describe, it, expect, beforeEach } from 'vitest';
 import { DatabaseSync } from 'node:sqlite';
-import worker, { _resetPassTries } from '../worker/index';
-import { _resetTries } from '../worker/auth';
+import worker, { _resetPassTries, _resetPhraseIds } from '../worker/index';
+import { _resetTries, _resetSignups } from '../worker/auth';
 import type { State } from '../src/lib/store';
 
 function fakeD1() {
@@ -24,7 +24,7 @@ const state = (cards: Record<string, number>, settingsAt = 0): State => ({
 });
 
 let env: { DB: ReturnType<typeof fakeD1>; SESSION_SECRET: string; REVIEW_PASSCODE?: string };
-beforeEach(() => { env = { DB: fakeD1(), SESSION_SECRET: 'test-secret' }; _resetTries(); _resetPassTries(); });
+beforeEach(() => { env = { DB: fakeD1(), SESSION_SECRET: 'test-secret' }; _resetTries(); _resetPassTries(); _resetSignups(); _resetPhraseIds(); });
 
 const call = (path: string, body?: unknown, cookie = '', origin = ORIGIN) => worker.fetch(new Request(ORIGIN + path, {
   method: body === undefined ? 'GET' : 'POST',
@@ -121,14 +121,45 @@ describe('accounts worker', () => {
     expect((await call('/api/me', undefined, cookieOf(r))).status).toBe(200);
     expect((await call('/api/me', undefined, cookieOf(r))).status).toBe(429);
   });
-  it('stores anonymous answer reports, counts repeats and refuses junk', async () => {
+  it('takes answer reports only from accounts, once per account per answer, within a daily allowance', async () => {
     const r = { phrase: 'greet-afya', kind: 'arabizi', answer: ' ya3teek  il 3afia ' };
-    expect((await call('/api/report', { reports: [r, r] })).status).toBe(200);
-    const row = await env.DB.prepare('SELECT answer, n FROM reports').first() as { answer: string; n: number };
-    expect(row).toEqual({ answer: 'ya3teek il 3afia', n: 2 });
-    expect((await call('/api/report', { reports: [{ phrase: 'x; DROP', kind: 'arabizi', answer: 'a' }] })).status).toBe(400);
-    expect((await call('/api/report', { reports: [{ ...r, kind: 'other' }] })).status).toBe(400);
-    expect((await call('/api/report', { reports: [r] }, '', 'https://evil.test')).status).toBe(403);
+    expect((await call('/api/report', { reports: [r] })).status).toBe(401);
+    const a = cookieOf(await call('/api/signup', { name: 'sami', password: 'tea glass river' }));
+    const b = cookieOf(await call('/api/signup', { name: 'noor', password: 'river tea glass' }));
+    expect((await call('/api/report', { reports: [r, r] }, a)).status).toBe(200);
+    expect((await call('/api/report', { reports: [r] }, a)).status).toBe(200);
+    let row = await env.DB.prepare('SELECT answer, n FROM reports').first() as { answer: string; n: number };
+    expect(row).toEqual({ answer: 'ya3teek il 3afia', n: 1 });
+    await call('/api/report', { reports: [r] }, b);
+    row = await env.DB.prepare('SELECT answer, n FROM reports').first() as { answer: string; n: number };
+    expect(row.n).toBe(2);
+    const votes = await env.DB.prepare('SELECT voter FROM report_votes').all() as { results: { voter: string }[] };
+    expect(votes.results.every((v) => !v.voter.includes('sami') && v.voter.length === 32)).toBe(true);
+    expect((await call('/api/report', { reports: [{ phrase: 'x; DROP', kind: 'arabizi', answer: 'a' }] }, a)).status).toBe(400);
+    expect((await call('/api/report', { reports: [{ ...r, kind: 'other' }] }, a)).status).toBe(400);
+    expect((await call('/api/report', { reports: [r] }, a, 'https://evil.test')).status).toBe(403);
+    // 30 a day per account; the rest are accepted and dropped.
+    for (let i = 0; i < 4; i++) await call('/api/report', { reports: Array.from({ length: 10 }, (_, j) => ({ ...r, answer: `try ${i} ${j}` })) }, a);
+    const mine = await env.DB.prepare('SELECT COUNT(*) AS c FROM report_votes').first() as { c: number };
+    expect(mine.c).toBe(30 + 1); // 30 from sami (1 earlier + 29 more), 1 from noor
+    // Deleting the account removes its votes.
+    await call('/api/delete', { password: 'tea glass river' }, a);
+    const left = await env.DB.prepare('SELECT COUNT(*) AS c FROM report_votes').first() as { c: number };
+    expect(left.c).toBe(1);
+  });
+
+  it('only accepts reports for phrases the site has', async () => {
+    (env as never as { ASSETS: unknown }).ASSETS = { fetch: async () => Response.json(['greet-afya']) };
+    _resetPhraseIds();
+    const a = cookieOf(await call('/api/signup', { name: 'sami', password: 'tea glass river' }));
+    expect((await call('/api/report', { reports: [{ phrase: 'made-up', kind: 'arabizi', answer: 'x' }] }, a)).status).toBe(400);
+    expect((await call('/api/report', { reports: [{ phrase: 'greet-afya', kind: 'arabizi', answer: 'x' }] }, a)).status).toBe(200);
+  });
+
+  it('lets a classroom sign up from one address, but not endlessly', async () => {
+    for (let i = 0; i < 30; i++) expect((await call('/api/signup', { name: `pupil${i}`, password: 'tea glass river' })).status).toBe(200);
+    for (let i = 30; i < 40; i++) await call('/api/signup', { name: `pupil${i}`, password: 'tea glass river' });
+    expect((await call('/api/signup', { name: 'pupil99', password: 'tea glass river' })).status).toBe(429);
   });
 });
 

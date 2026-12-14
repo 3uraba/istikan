@@ -14,16 +14,18 @@
   },
   // Accounts and progress. The Worker creates its tables on first use.
   "d1_databases": [{ "binding": "DB", "database_name": "istikan", "database_id": "04a41f4d-7480-4a09-b9a2-db28db436494" }],
-  // Wrong-password limit for /api/login and /api/signup: 5 tries a minute per key.
   "ratelimits": [
+    // Sign-in and delete-account attempts: 5 a minute per username.
     { "name": "LOGIN_LIMIT", "namespace_id": "4402", "simple": { "limit": 5, "period": 60 } },
-    // Every /api request: 120 a minute per address.
-    { "name": "API_LIMIT", "namespace_id": "4403", "simple": { "limit": 120, "period": 60 } }
+    // Every /api request: 600 a minute per address (loose: a classroom can share one address).
+    { "name": "API_LIMIT", "namespace_id": "4403", "simple": { "limit": 600, "period": 60 } },
+    // Sign-in and sign-up attempts: 60 a minute per address.
+    { "name": "IP_AUTH_LIMIT", "namespace_id": "4404", "simple": { "limit": 60, "period": 60 } }
   ],
   // keep_vars stops each deploy wiping variables set in the dashboard.
   "keep_vars": true,
   "observability": { "enabled": true }
   // Set as secrets (wrangler secret put or the dashboard): SESSION_SECRET, a long random string; REVIEW_PASSCODE,
   // the passcode for the native-speaker questionnaire at /verify/<dialect>/ (unset = questionnaire closed).
-  // Optional text variables: MAX_ACCOUNTS (default 500), SIGNUPS_CLOSED=1 to stop new accounts.
+  // Optional text variables: MAX_ACCOUNTS (default 1000), SIGNUPS_CLOSED=1 to stop new accounts.
 }

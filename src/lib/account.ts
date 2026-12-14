@@ -84,15 +84,19 @@ export async function sync(keepalive = false) {
   } catch { pending = true; }
 }
 
-/** Call once per page: syncs now, after every save (a second later), and when the page is hidden. */
+/** Saves are batched: one sync 20 seconds after the last save, and straight away when the page is hidden or closed.
+ *  Syncing after every answer would mean dozens of requests per lesson per learner. */
+const SYNC_DELAY = 20_000;
 export function startSync() {
   onSave(() => {
     if (!accountName()) return;
     pending = true;
     clearTimeout(timer);
-    timer = setTimeout(() => void sync(), 1000);
+    timer = setTimeout(() => void sync(), SYNC_DELAY);
   });
-  addEventListener('pagehide', () => { if (pending) { clearTimeout(timer); void sync(true); } });
+  const flush = () => { if (pending) { clearTimeout(timer); void sync(true); } };
+  addEventListener('pagehide', flush);
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   addEventListener('online', () => void sync());
   void sync();
 }

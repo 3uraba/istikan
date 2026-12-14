@@ -5,6 +5,7 @@ import { load, update, countAnswer, type State } from '../lib/store';
 import { review, isDue } from '../lib/srs';
 import { streak, dayKey } from '../lib/progress';
 import { sendReport, flushReports } from '../lib/report';
+import { accountName } from '../lib/account';
 
 type Opts = {
   steps: Step[];
@@ -304,7 +305,8 @@ export function run(o: Opts) {
         : m.why === 'typo' ? (ar ? 'Looks like a typo. Check the spelling above.' : `Looks like a typo. Usually written ${p.arabizi}.`)
         : m.result === 'near' ? `Usually written ${p.arabizi}. Numbers stand for sounds English doesn't have: 3 = ع, 7 = ح, 9 = ص, 6 = ط.` : '';
       let makeRight: (() => void) | undefined;
-      const flag = m.result === 'wrong' ? h('button', { class: 'reveal', type: 'button' }, 'My answer was right') : undefined;
+      // Logged-in accounts only, so reports can be counted once per person.
+      const flag = m.result === 'wrong' && accountName() ? h('button', { class: 'reveal', type: 'button' }, 'My answer was right') : undefined;
       flag?.addEventListener('click', () => {
         makeRight?.();
         unretry(step);
