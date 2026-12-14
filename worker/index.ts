@@ -103,9 +103,18 @@ const REPORTS_PER_DAY = 30; // per account
 const REPORT_ID = /^[a-z0-9-]{1,60}$/;
 export const cleanAnswer = (v: unknown) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
 
+/** COUNT(*) reads every row, and D1's free plan counts rows read, so the total is checked at most every 10 minutes. */
+let reportTotal: { n: number; at: number } | null = null;
+async function reportCount(db: D1) {
+  if (reportTotal && Date.now() - reportTotal.at < 10 * 60_000) return reportTotal.n;
+  const row = await db.prepare('SELECT COUNT(*) AS c FROM reports').first<{ c: number }>();
+  reportTotal = { n: row?.c ?? 0, at: Date.now() };
+  return reportTotal.n;
+}
+
 /** Phrase ids from the built site (/phrase-ids.json), so reports can only name real phrases. Cached per instance. */
 let phraseIds: Promise<Set<string> | null> | null = null;
-export const _resetPhraseIds = () => { phraseIds = null; };
+export const _resetPhraseIds = () => { phraseIds = null; reportTotal = null; };
 function knownPhrases(env: Env, request: Request): Promise<Set<string> | null> {
   if (!env.ASSETS) return Promise.resolve(null);
   phraseIds ??= env.ASSETS.fetch(new Request(new URL('/phrase-ids.json', request.url)))
@@ -132,9 +141,8 @@ async function report(request: Request, env: Env, b: Body, user: UserRec | null)
   const day = new Date().toISOString().slice(0, 10);
   const today = await env.DB.prepare('SELECT COUNT(*) AS c FROM report_votes WHERE voter = ? AND day = ?').bind(voter, day).first<{ c: number }>();
   const room = Math.max(0, REPORTS_PER_DAY - (today?.c ?? 0));
-  const total = await env.DB.prepare('SELECT COUNT(*) AS c FROM reports').first<{ c: number }>();
   // Over the daily allowance or the store is full: accept and drop, so the device stops retrying.
-  if (!room || (total?.c ?? 0) >= MAX_REPORTS) return json({ ok: true, stored: 0 });
+  if (!room || (await reportCount(env.DB)) >= MAX_REPORTS) return json({ ok: true, stored: 0 });
   const take = ok.slice(0, room);
   const now = Date.now();
   await env.DB.batch(take.flatMap((r) => [
