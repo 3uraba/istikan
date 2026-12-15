@@ -6,6 +6,17 @@ Short lessons in spoken Arabic for your phone: Iraqi (Baghdadi) and Saudi (Najdi
 
 [Try it](https://istikan.y3uraba.workers.dev). On a phone, use "Add to Home Screen" to install it.
 
+[![Istikan home on a desktop: today's answers filling a tea glass, the streak, the next lesson and the course contents](docs/screenshots/home-desktop-light.webp)](https://istikan.y3uraba.workers.dev)
+
+<p align="center">
+  <img src="docs/screenshots/home-phone-light.webp" width="200" alt="Home on a phone, light theme">
+  <img src="docs/screenshots/home-phone-dark.webp" width="200" alt="Home on a phone, dark theme">
+  <img src="docs/screenshots/lesson.webp" width="200" alt="A lesson question: what does this Arabic word mean, with four answers">
+  <img src="docs/screenshots/keyboard.webp" width="200" alt="Typing an answer with the app's own Arabic keyboard">
+</p>
+
+<p align="center"><img src="docs/screenshots/demo.gif" width="260" alt="Answering questions in a lesson: choosing a meaning, a new phrase, then matching pairs"></p>
+
 ## What it does
 
 - Lessons of 5 to 8 minutes, each teaching 4 to 7 phrases. The Iraqi course has 3 units (Greetings, About you, Family and home); the Saudi course has 10. Each unit ends with a review lesson and a checkpoint.
