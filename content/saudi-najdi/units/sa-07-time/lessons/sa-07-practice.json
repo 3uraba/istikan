@@ -1,0 +1,78 @@
+{
+  "id": "sa-07-practice",
+  "title": "Longer practice: time and days",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-il-yoom",
+        "sa-bukra",
+        "sa-il-baarih",
+        "sa-il-heen"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Running late",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-salam"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-salam-reply",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kam-is-saa3a"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-is-saa3a-thalaath",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ana-mashghool-il-yoom"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-ashoofak-bukra",
+          "you": true
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Making plans",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-hala"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-hala-wallah",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ana-mashghool-il-yoom"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-bukra",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-tamam"
+        }
+      ]
+    }
+  ]
+}

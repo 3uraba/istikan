@@ -29,6 +29,8 @@ const tabs = [
       // Appearance (src/lib/theme.ts): applied here so a forced light or dark page never flashes the other one.
       try { const t = localStorage.getItem('istikan:theme'); if (t === 'light' || t === 'dark') { document.documentElement.dataset.theme = t; document.querySelectorAll('meta[name=theme-color][data-tc]').forEach((m) => { m.media = m.dataset.tc === t ? 'all' : 'not all'; }); } } catch {}
       if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+      // Keep the install prompt for our own Install button (src/lib/install.ts) instead of the browser's banner.
+      addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__bip = e; dispatchEvent(new Event('istikan:installable')); });
     </script>
   </head>
   <body>

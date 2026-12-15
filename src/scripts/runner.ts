@@ -1,11 +1,12 @@
 // Runs a lesson or a review session in the browser. Plain DOM, no framework.
-import type { Phrase, Step, Form } from '../lib/types';
+import type { Phrase, Step, Form, Line } from '../lib/types';
 import { checkArabic, checkArabizi, normArabic, type Mark } from '../lib/match';
 import { load, update, countAnswer, type State } from '../lib/store';
 import { review, isDue } from '../lib/srs';
 import { streak, dayKey } from '../lib/progress';
 import { sendReport, flushReports } from '../lib/report';
 import { accountName } from '../lib/account';
+import { installWay, howTo, promptInstall, snoozed } from '../lib/install';
 
 type Opts = {
   steps: Step[];
@@ -75,7 +76,10 @@ export function run(o: Opts) {
   const footer = root.querySelector<HTMLElement>('.footer')!;
   const bar = root.querySelector<HTMLElement>('.progress span')!;
 
-  const queue: Step[] = o.steps.filter((s) => s.type !== 'listen' || !!o.bank[s.phrase]?.audio);
+  // A role-play becomes one typing step per line of yours, each showing the conversation up to it.
+  const expand = (s: Step): Step[] => s.type !== 'reply' ? [s]
+    : s.lines.flatMap((l, i) => l.you ? [{ type: 'type', phrase: l.phrase, from: 'en', answerIn: 'arabizi', title: s.title, context: s.lines.slice(0, i) } as Step] : []);
+  const queue: Step[] = o.steps.flatMap(expand).filter((s) => s.type !== 'listen' || !!o.bank[s.phrase]?.audio);
   const retried = new Map<Step, number>();
   const firstTry = new Map<string, boolean>(); // phrase id -> right every time so far
   // Wrong options come from phrases already seen, preferring ones that share a tag (shlonak vs shlonich).
@@ -261,17 +265,32 @@ export function run(o: Opts) {
   }
 
   function build(step: Extract<Step, { type: 'build' }>) {
-    const p = o.bank[step.phrase];
-    const target = words(p.ar).map((ar, i) => ({ ar, arabizi: words(p.arabizi)[i] }));
-    const tiles = shuffle([...target, ...(step.extra ?? [])]);
+    tileBuild(step, [o.bank[step.phrase]], step.extra ?? [], step.why);
+  }
+
+  // Longer build: distractors are words from other phrases already met, unless the lesson gives its own.
+  function sentence(step: Extract<Step, { type: 'sentence' }>) {
+    const ps = step.phrases.map((id) => o.bank[id]);
+    const mine = new Set(ps.flatMap((p) => words(p.ar).map(normArabic)));
+    const pool = shuffle(Object.values(o.bank).filter((p) => !step.phrases.includes(p.id))).sort((a, b) => Number(!seen.has(a.id)) - Number(!seen.has(b.id)))
+      .flatMap((p) => { const a = words(p.ar), z = words(p.arabizi); return a.length === z.length ? a.map((ar, i) => ({ ar, arabizi: z[i] })) : []; })
+      .filter((t, i, all) => !mine.has(normArabic(t.ar)) && all.findIndex((u) => normArabic(u.ar) === normArabic(t.ar)) === i);
+    tileBuild(step, ps, step.extra ?? pool.slice(0, 3), step.why);
+  }
+
+  function tileBuild(step: Step, ps: Phrase[], extra: Form[], why?: string) {
+    const target = ps.flatMap((p) => words(p.ar).map((ar, i) => ({ ar, arabizi: words(p.arabizi)[i] })));
+    const tiles = shuffle([...target, ...extra]);
     const answer = h('div', { class: 'tiles answer', 'aria-label': 'Your answer' });
     const bank = h('div', { class: 'tiles bank' });
     const chosen: { t: Form; src: HTMLButtonElement; el: HTMLButtonElement }[] = [];
     const check = footerCheck(() => {
       const right = chosen.map((c) => normArabic(c.t.ar)).join(' ') === target.map((t) => normArabic(t.ar)).join(' ');
       [...answer.children, ...bank.children].forEach((x) => ((x as HTMLButtonElement).disabled = true));
-      const first = verdict(step, right ? 'right' : 'wrong', right ? null : answerLine('Answer', p), right ? '' : whyFor(step, p));
-      record([p.id], right, first);
+      const shown = right ? null : ps.length === 1 ? answerLine('Answer', ps[0]) : h('div', { class: 'stack' }, h('p', { class: 'spec' }, 'Answer'), ...ps.map((p) => phraseEl(p)));
+      const note = right ? '' : why || ps.map((p) => p.dialectNote).filter(Boolean).join(' ');
+      const first = verdict(step, right ? 'right' : 'wrong', shown, note);
+      record(ps.map((p) => p.id), right, first);
     });
     const tileEl = (t: Form) => h('button', { class: 'tile', type: 'button' }, h('span', { class: 'ar', lang: 'ar', dir: 'rtl' }, t.ar), h('span', { class: 'az' }, t.arabizi));
     for (const t of tiles) {
@@ -284,7 +303,11 @@ export function run(o: Opts) {
       });
       bank.append(src);
     }
-    stage.replaceChildren(h('p', { class: 'prompt' }, 'Build this in Arabic'), h('p', { class: 'h-l' }, p.en), answer, bank);
+    stage.replaceChildren(
+      h('p', { class: 'prompt' }, ps.length > 1 ? 'Build the whole thing in Arabic' : 'Build this in Arabic'),
+      h('p', { class: 'h-l' }, ps.length === 1 ? ps[0].en : ps.map((p) => (/[.?!]$/.test(p.en.replace(/\s*\([^)]*\)$/, '')) ? p.en : `${p.en}.`)).join(' ')),
+      ...(ps.length > 1 ? [h('p', { class: 'hint xs muted' }, `${ps.length} phrases, ${target.length} words. Some tiles don't belong.`)] : []),
+      answer, bank);
   }
 
   function type(step: Extract<Step, { type: 'type' }>) {
@@ -322,8 +345,9 @@ export function run(o: Opts) {
     input.addEventListener('input', () => (check.disabled = !input.value.trim()));
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
     const kb = ar && !state.settings.phoneKeyboard ? keyboard(input) : null;
+    const ctx = step.context?.length ? conversation(step.context.slice(-3)) : null; // the last few lines, so the answer box stays on screen
     stage.replaceChildren(
-      h('p', { class: 'prompt' }, ar ? 'Type this in Arabic script' : 'Type this in Arabizi'),
+      ...(ctx ? [h('p', { class: 'prompt' }, step.title ? `Your turn: ${step.title.toLowerCase()}` : 'Your turn'), ctx, h('p', { class: 'spec' }, 'You say')] : [h('p', { class: 'prompt' }, ar ? 'Type this in Arabic script' : 'Type this in Arabizi')]),
       h('p', { class: 'h-l' }, p.en),
       input,
       h('p', { class: 'hint xs muted' }, ar ? 'Harakat are optional.' : 'Spelling is flexible: 3, 7, 5 or kh, ee or i all work.'),
@@ -367,15 +391,20 @@ export function run(o: Opts) {
     footerContinue();
   }
 
+  function conversation(lines: (Line & { you?: boolean })[]) {
+    const speakers = [...new Set(lines.map((l) => l.who))];
+    const rolePlay = lines.some((l) => 'you' in l); // in a role-play your lines always sit on the same side
+    return h('div', { class: 'dialogue' }, ...lines.map((l, i) => {
+      const el = h('div', { class: `line${(rolePlay ? l.you : speakers.indexOf(l.who) === 1) ? ' line--b' : ''}` }, h('p', { class: 'spec' }, l.who), phraseEl(o.bank[l.phrase]));
+      el.style.animationDelay = `calc(var(--d-fast) * ${i})`;
+      return el;
+    }));
+  }
+
   function dialogue(step: Extract<Step, { type: 'dialogue' }>) {
-    const speakers = [...new Set(step.lines.map((l) => l.who))];
     stage.replaceChildren(
       h('p', { class: 'prompt' }, step.title ? `Conversation: ${step.title.toLowerCase()}` : 'Conversation'),
-      h('div', { class: 'dialogue' }, ...step.lines.map((l, i) => {
-        const el = h('div', { class: `line${speakers.indexOf(l.who) === 1 ? ' line--b' : ''}` }, h('p', { class: 'spec' }, l.who), phraseEl(o.bank[l.phrase]));
-        el.style.animationDelay = `calc(var(--d-fast) * ${i})`;
-        return el;
-      })));
+      conversation(step.lines));
     footerContinue();
   }
 
@@ -409,11 +438,23 @@ export function run(o: Opts) {
       ...(cp?.links ?? []).map((l) => h('p', { class: 'small' }, h('a', { href: l.href }, l.label))),
       added ? h('p', { class: 'muted small' }, `${added} new phrases will come back for review tomorrow.`) : null,
       h('p', { class: 'muted small' }, today >= target ? `Today's target done: ${today} answers.` : `${today} of ${target} answers today.`),
-      h('p', { class: 'muted small' }, `${st} day${st === 1 ? '' : 's'} in a row.`)));
+      h('p', { class: 'muted small' }, `${st} day${st === 1 ? '' : 's'} in a row.`),
+      installNudge()));
     footer.className = 'footer';
     const go = h('a', { class: 'btn btn--accent btn--wide', href: cp?.nextHref ?? o.nextHref }, cp?.nextLabel ?? o.nextLabel);
     footer.replaceChildren(h('div', { class: 'wrap stack' }, go, h('a', { class: 'btn btn--quiet btn--wide', href: '/' }, 'Back to lessons')));
     go.focus({ preventScroll: true });
+  }
+
+  // After a lesson, while it feels good: suggest installing, unless it is installed, can't be, or was put off lately.
+  function installNudge() {
+    const way = installWay();
+    if (o.mode !== 'lesson' || way === 'installed' || way === 'none' || snoozed()) return null;
+    if (way !== 'prompt') return h('p', { class: 'muted small' }, `Practise from your home screen: install Istikan. ${howTo[way]}`);
+    const b = h('button', { class: 'btn btn--quiet', type: 'button' }, 'Install Istikan');
+    const box = h('div', { class: 'stack' }, h('p', { class: 'muted small' }, 'Practise from your home screen, even offline.'), b);
+    b.addEventListener('click', async () => { if (await promptInstall()) box.replaceChildren(h('p', { class: 'muted small' }, 'Installed.')); });
+    return box;
   }
 
   function next() {
@@ -423,7 +464,7 @@ export function run(o: Opts) {
     done++;
     window.scrollTo({ top: 0 });
     stage.classList.remove('rise'); void stage.offsetWidth;
-    ({ teach, choose, listen: choose, match, build, type, pattern, dialogue } as Record<string, (s: never) => void>)[step.type](step as never);
+    ({ teach, choose, listen: choose, match, build, sentence, type, pattern, dialogue } as Record<string, (s: never) => void>)[step.type](step as never);
     stage.classList.add('rise');
   }
 

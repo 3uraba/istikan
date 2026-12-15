@@ -1,0 +1,102 @@
+{
+  "id": "sa-03-practice",
+  "title": "Longer practice: out and about",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-abgha",
+        "sa-gahwa",
+        "sa-shahi",
+        "sa-mai"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-bikam-hatha",
+        "sa-ghaali"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-law-samaht",
+        "sa-wein-il-hammam"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-dughri",
+        "sa-yameen"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Asking the way",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-wein-il-hammam"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-dughri",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "sa-yameen",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-gareeb"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ya3teek-il-3afya"
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "A cafe, start to finish",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-abgha-gahwa"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-ma-feeh-mushkila",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-il-hisaab"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shukran"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-3afwan",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

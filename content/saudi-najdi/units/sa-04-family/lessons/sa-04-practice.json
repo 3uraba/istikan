@@ -1,0 +1,94 @@
+{
+  "id": "sa-04-practice",
+  "title": "Longer practice: family and home",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ummi",
+        "sa-abooy",
+        "sa-akhooy",
+        "sa-ukhti"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-ummi",
+        "sa-abooy"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-akhooy",
+        "sa-ukhti"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-mutzawwij",
+        "sa-ibni"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Talking about family",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-3a2ilti"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-ummi",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "sa-abooy",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-akhooy"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ukhti"
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Meeting a colleague",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-tsharrafna"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-ish-sharaf-li",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-mutzawwij"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ibni"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-binti",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

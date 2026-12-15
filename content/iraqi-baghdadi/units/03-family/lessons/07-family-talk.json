@@ -1,0 +1,101 @@
+{
+  "id": "07-family-talk",
+  "title": "Longer practice: talking about family",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "3indak-ikhwa",
+        "shlon-il-ahal",
+        "weyn-tiskun",
+        "ahli-min-il-3iraq"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "3indi-akh-w-ukht",
+        "3indak-ikhwa"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "ani-sakin-b-landan",
+        "ahli-min-il-3iraq"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "zeyn-il-hamdilla",
+        "shlon-il-ahal"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "shukran-hwaya",
+        "sallimli-3ala-ahlak"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Catching up with a family friend",
+      "lines": [
+        {
+          "who": "Friend",
+          "phrase": "shlonak"
+        },
+        {
+          "who": "You",
+          "phrase": "zeyn-il-hamdilla",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "shlon-il-ahal",
+          "you": true
+        },
+        {
+          "who": "Friend",
+          "phrase": "kullhum-zeynin"
+        },
+        {
+          "who": "You",
+          "phrase": "allah-ykhallihum",
+          "you": true
+        },
+        {
+          "who": "Friend",
+          "phrase": "weyn-tiskun"
+        },
+        {
+          "who": "You",
+          "phrase": "ani-sakin-b-landan",
+          "you": true
+        },
+        {
+          "who": "Friend",
+          "phrase": "3indak-ikhwa"
+        },
+        {
+          "who": "You",
+          "phrase": "3indi-akh-w-ukht",
+          "you": true
+        },
+        {
+          "who": "Friend",
+          "phrase": "sallimli-3ala-ahlak"
+        },
+        {
+          "who": "You",
+          "phrase": "allah-ysallmak",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

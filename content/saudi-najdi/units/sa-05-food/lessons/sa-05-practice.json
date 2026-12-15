@@ -1,0 +1,98 @@
+{
+  "id": "sa-05-practice",
+  "title": "Longer practice: food and eating",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-jaw3aan",
+        "sa-3atshaan",
+        "sa-ana-jaw3aan",
+        "sa-ana-3atshaan"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-shabi3t",
+        "sa-shukran"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-law-samaht",
+        "sa-weesh-3indakum"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-lazeez",
+        "sa-shabi3t"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Dinner with a host",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-ahlan-wa-sahlan"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-allah-yhayyeek",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kabsa"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-bil-3afya",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-lazeez"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-shabi3t"
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "At a restaurant",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-law-samaht"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-weesh-3indakum"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-kabsa",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-abgha-kabsa"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-tamam",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

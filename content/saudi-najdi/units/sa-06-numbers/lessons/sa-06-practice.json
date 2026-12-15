@@ -1,0 +1,69 @@
+{
+  "id": "sa-06-practice",
+  "title": "Longer practice: numbers and money",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-wahid",
+        "sa-ithnain",
+        "sa-thalatha",
+        "sa-arba3a"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "In a shop",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-bikam-hatha"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-khamseen-riyaal",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ghaali"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-3ishreen-riyaal",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-tamam"
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Paying",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-il-hisaab"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-khamseen-riyaal",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ghaali"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-ma-feeh-mushkila",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

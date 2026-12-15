@@ -53,6 +53,12 @@ import { TARGETS } from '../../lib/progress';
         </div>
       </section>
     ))}
+    <section class="stack" id="install">
+      <h2 class="h-l">Install the app</h2>
+      <p class="small muted" data-inst-text>Installed, Istikan opens from your home screen like any app, works offline, and your browser is much less likely to clear your progress.</p>
+      <p class="small" data-inst-how hidden></p>
+      <button class="btn btn--wide" type="button" data-inst-btn hidden>Install Istikan</button>
+    </section>
     <section class="stack" id="backup">
       <h2 class="h-l">Your progress</h2>
       <p class="small muted" data-acct-guest>You're a guest: progress is saved only in this browser on this device, not to an account. Log in to keep it and use it on your other devices, or save a backup file.</p>
@@ -77,6 +83,18 @@ import { TARGETS } from '../../lib/progress';
   import { accountName, accountDisplay } from '../../lib/account';
   import { getDialect, setDialect } from '../../lib/dialect';
   import { getTheme, setTheme, type Theme } from '../../lib/theme';
+  import { installWay, howTo, promptInstall, onInstallChange } from '../../lib/install';
+  const drawInstall = () => {
+    const way = installWay();
+    const how = document.querySelector<HTMLElement>('[data-inst-how]')!;
+    document.querySelector<HTMLElement>('[data-inst-btn]')!.hidden = way !== 'prompt';
+    how.hidden = way === 'prompt';
+    how.textContent = way === 'installed' ? 'Installed on this device.' : way === 'ios' || way === 'mac' ? howTo[way]
+      : 'This browser has no install option. Chrome, Edge or Safari can install Istikan; open it there, or keep using it here.';
+  };
+  drawInstall();
+  onInstallChange(drawInstall);
+  document.querySelector('[data-inst-btn]')!.addEventListener('click', async () => { await promptInstall(); drawInstall(); });
   const theme = getTheme();
   document.querySelectorAll<HTMLInputElement>('input[name=theme]').forEach((r) => { r.checked = r.value === theme; r.addEventListener('change', () => setTheme(r.value as Theme)); });
   const courseIds = [...document.querySelectorAll<HTMLInputElement>('input[name=course]')].map((r) => r.value);

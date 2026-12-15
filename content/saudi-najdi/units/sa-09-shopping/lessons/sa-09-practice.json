@@ -1,0 +1,109 @@
+{
+  "id": "sa-09-practice",
+  "title": "Longer practice: shopping",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-atfarraj-bas",
+        "sa-3indak-ghairah",
+        "sa-abgha-hatha",
+        "sa-zain"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-3indak-ghairah",
+        "sa-zain"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-zain",
+        "sa-abgha-hatha"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-ghaali-marra",
+        "sa-nazzil-shwayy"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "At the market",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-bikam-hatha"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-miyya",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ghaali-marra"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kam-aakhir-si3r"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-khamseen-riyaal",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-agdar-adfa3-bish-shabaka"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-khalaas",
+          "you": true
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "In a shop",
+      "lines": [
+        {
+          "who": "B",
+          "phrase": "sa-ahlan-wa-sahlan"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-atfarraj-bas",
+          "you": true
+        },
+        {
+          "who": "B",
+          "phrase": "sa-ma-feeh-mushkila"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-3indak-ghairah",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "sa-zain",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "sa-abgha-hatha",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

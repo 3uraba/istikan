@@ -48,6 +48,17 @@ const first = course[0].lessons[0];
         </div>
       </div>
 
+      <section class="keep stack" data-get-app hidden>
+        <p class="spec">Get the app</p>
+        <p class="small">Install Istikan on this device. It opens from your home screen like any app, works offline, and your browser is much less likely to clear your progress.</p>
+        <p class="small" data-get-how hidden></p>
+        <div class="btns">
+          <button class="btn" type="button" data-get-install hidden>Install Istikan</button>
+          <button class="btn btn--quiet" type="button" data-get-done hidden>Done that</button>
+          <button class="btn btn--quiet" type="button" data-get-later>Not now</button>
+        </div>
+      </section>
+
       <div class="pod" data-pod>
         <p class="spec">Phrase of the day</p>
         <p class="ar pod__ar" lang="ar" data-pod-ar></p>
@@ -56,13 +67,11 @@ const first = course[0].lessons[0];
 
       <section class="keep stack" data-keep hidden>
         <p class="spec">Keep your progress</p>
-        <p class="small" data-install hidden>Safari can clear a website's saved progress after a week without a visit. Add Istikan to your home screen: tap Share, then Add to Home Screen.</p>
         <p class="small" data-guest hidden>You're using Istikan as a guest. Your progress is saved only in this browser, not to an account: clearing the browser or changing device loses it.</p>
         <p class="small" data-backup hidden></p>
         <div class="btns">
           <a class="btn btn--quiet" href="/account/" data-guest-btn hidden>Log in or create an account</a>
           <a class="btn btn--quiet" href="/settings/#backup" data-backup-btn hidden>Save a backup</a>
-          <button class="btn btn--quiet" type="button" data-install-hide hidden>Done that</button>
         </div>
       </section>
     </section>
@@ -133,7 +142,8 @@ const first = course[0].lessons[0];
 </style>
 
 <script>
-  import { load, update, isIOS, isStandalone } from '../lib/store';
+  import { load } from '../lib/store';
+  import { installWay, howTo, promptInstall, markInstalled, snooze, snoozed, onInstallChange } from '../lib/install';
   import { accountName } from '../lib/account';
   import { dueIds } from '../lib/srs';
   import { getDialect, setDialect } from '../lib/dialect';
@@ -244,22 +254,32 @@ const first = course[0].lessons[0];
 
   // ---- keep your progress ----
   const keep = $('[data-keep]');
-  const showInstall = isIOS() && !isStandalone() && !s.settings.hideInstall;
   const guest = !accountName();
   const stale = guest && Object.keys(s.cards).length > 0 && Date.now() - s.lastBackup > 7 * 86_400_000;
   if (guest) { $('[data-guest]').hidden = false; $('[data-guest-btn]').hidden = false; }
-  if (showInstall) { $('[data-install]').hidden = false; $('[data-install-hide]').hidden = false; }
   if (stale) {
     $('[data-backup]').hidden = false; $('[data-backup-btn]').hidden = false;
     $('[data-backup]').textContent = s.lastBackup ? `Last backup ${new Date(s.lastBackup).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}. Progress lives on this device only.` : 'No backup yet. Progress lives on this device only.';
   }
-  keep.hidden = !showInstall && !stale && !guest;
+  keep.hidden = !stale && !guest;
   // Progress from another device arrived after this page was drawn: draw it again with it.
   const drawn = JSON.stringify(s);
   addEventListener('istikan:synced', () => { if (JSON.stringify(load()) !== drawn) location.reload(); });
-  $('[data-install-hide]').addEventListener('click', () => {
-    update((x) => { x.settings.hideInstall = true; });
-    $('[data-install]').hidden = true; $('[data-install-hide]').hidden = true;
-    keep.hidden = !stale && !guest;
-  });
+
+  // ---- get the app ----
+  const getApp = $('[data-get-app]');
+  const drawInstall = () => {
+    const way = installWay();
+    getApp.hidden = way === 'installed' || way === 'none' || snoozed();
+    $('[data-get-install]').hidden = way !== 'prompt';
+    $('[data-get-done]').hidden = !(way === 'ios' || way === 'mac');
+    const how = $('[data-get-how]');
+    how.hidden = !(way === 'ios' || way === 'mac');
+    if (way === 'ios' || way === 'mac') how.textContent = howTo[way];
+  };
+  drawInstall();
+  onInstallChange(drawInstall);
+  $('[data-get-install]').addEventListener('click', async () => { await promptInstall(); drawInstall(); });
+  $('[data-get-done]').addEventListener('click', () => { markInstalled(); drawInstall(); });
+  $('[data-get-later]').addEventListener('click', () => { snooze(); drawInstall(); });
 </script>

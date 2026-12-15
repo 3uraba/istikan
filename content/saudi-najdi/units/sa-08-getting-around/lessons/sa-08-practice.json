@@ -1,0 +1,102 @@
+{
+  "id": "sa-08-practice",
+  "title": "Longer practice: getting around",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-il-mataar",
+        "sa-il-fundug",
+        "sa-il-mool",
+        "sa-il-masjid"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-law-samaht",
+        "sa-wein-il-fundug"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-dughri",
+        "sa-gareeb"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "sa-waggif-hina",
+        "sa-ya3teek-il-3afya"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "To the airport",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-salam"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-salam-reply",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-waddni-il-mataar"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-tamam",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-waggif-hina"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-ya3teek-il-3afya"
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "A long ride",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-waddni-il-mataar"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-tamam",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-kam-yaakhith-wagt"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-saa3a",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-3ala-yameenak"
+        },
+        {
+          "who": "A",
+          "phrase": "sa-waggif-hina"
+        }
+      ]
+    }
+  ]
+}

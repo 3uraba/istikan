@@ -42,7 +42,7 @@ for (const uid of dialect.units) {
       const ids = s.phrase ? [s.phrase] : s.phrases ?? s.lines?.map((x) => x.phrase) ?? [];
       ids.forEach((id) => ((usedIn[id] ??= new Set()).add(name)));
       if (s.type === 'pattern') patterns.push(`- ${s.text} (${s.phrases.map((id) => `[[${id}]]`).join(', ')})`);
-      if (s.type === 'dialogue') dialogues.push(`**${s.title ?? 'Conversation'}**\n${s.lines.map((x) => `- ${x.who}: [[${x.phrase}]] ${byId[x.phrase].arabizi}`).join('\n')}`);
+      if (s.type === 'dialogue' || s.type === 'reply') dialogues.push(`**${s.title ?? 'Conversation'}${s.type === 'reply' ? ' (role-play)' : ''}**\n${s.lines.map((x) => `- ${x.you ? 'You' : x.who}: [[${x.phrase}]] ${byId[x.phrase].arabizi}`).join('\n')}`);
     }
     put(`Lessons/${name}.md`, `${fm({ type: 'lesson', unit: unitName, minutes: l.minutes, file: `${D}/units/${uid}/lessons/${lid}.json` })}
 # ${l.title}

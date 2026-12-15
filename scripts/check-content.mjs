@@ -15,7 +15,7 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const words = (s) => s.replace(/[؟?،,.!]/g, '').trim().split(/\s+/);
 
 const PHRASE_KEYS = ['id', 'ar', 'arabizi', 'arabiziAlt', 'en', 'literal', 'addressee', 'speaker', 'register', 'forms', 'use', 'avoid', 'dialectNote', 'check', 'checkNote', 'audio', 'tags'];
-const STEP_TYPES = { teach: 15, choose: 15, match: 35, build: 30, type: 30, listen: 15, pattern: 20, dialogue: 0 };
+const STEP_TYPES = { teach: 15, choose: 15, match: 35, build: 30, type: 30, listen: 15, pattern: 20, dialogue: 0, sentence: 0, reply: 0 };
 const MAX_SECONDS = 10 * 60;
 
 // Progress is one record shared by every dialect, so ids must never repeat across them (nor across units).
@@ -119,6 +119,24 @@ for (const dialect of fs.readdirSync(ROOT)) {
           if (!Array.isArray(s.lines) || s.lines.length < 2) err(lfile, `${ctx}: dialogue needs at least 2 lines`);
           else s.lines.forEach((ln) => { if (!ln.who) err(lfile, `${ctx}: line without who`); usable(ln.phrase, ctx); seconds += 8; });
         }
+        if (s.type === 'sentence') {
+          if (!Array.isArray(s.phrases) || s.phrases.length < 2 || s.phrases.length > 4) err(lfile, `${ctx}: sentence needs 2 to 4 phrases`);
+          else s.phrases.forEach((id) => {
+            usable(id, ctx);
+            if (!has(id)) return;
+            const p = get(id);
+            seconds += 6 * words(p.ar).length;
+            if (words(p.ar).length !== words(p.arabizi).length) err(lfile, `${ctx}: "${id}" has ${words(p.ar).length} Arabic words but ${words(p.arabizi).length} Arabizi words; tiles need them to line up`);
+          });
+          (s.extra ?? []).forEach((t) => { if (!t.ar || !ARABIC.test(t.ar) || !t.arabizi) err(lfile, `${ctx}: extra tile needs ar and arabizi`); });
+        }
+        if (s.type === 'reply') {
+          if (!Array.isArray(s.lines) || s.lines.length < 3) err(lfile, `${ctx}: reply needs at least 3 lines`);
+          else {
+            if (s.lines.filter((ln) => ln.you).length < 2) err(lfile, `${ctx}: reply needs at least 2 lines marked you`);
+            s.lines.forEach((ln) => { if (!ln.who) err(lfile, `${ctx}: line without who`); usable(ln.phrase, ctx); seconds += ln.you ? STEP_TYPES.type : 8; });
+          }
+        }
         if (s.type === 'build' && has(s.phrase)) {
           const p = get(s.phrase);
           const a = words(p.ar), z = words(p.arabizi);
@@ -128,7 +146,7 @@ for (const dialect of fs.readdirSync(ROOT)) {
         }
       });
       for (const id of l.teaches ?? []) if (!seen.has(id) || ![...(l.steps ?? [])].some((s) => s.type === 'teach' && s.phrase === id)) err(lfile, `"${id}" is in teaches but has no teach step`);
-      const practised = new Set((l.steps ?? []).flatMap((s) => ['choose', 'build', 'type', 'match'].includes(s.type) ? (s.phrases ?? [s.phrase]) : []));
+      const practised = new Set((l.steps ?? []).flatMap((s) => ['choose', 'build', 'type', 'match', 'sentence'].includes(s.type) ? (s.phrases ?? [s.phrase]) : s.type === 'reply' ? s.lines.filter((ln) => ln.you).map((ln) => ln.phrase) : []));
       for (const id of l.teaches ?? []) if (!practised.has(id)) err(lfile, `"${id}" is taught but never practised (choose, match, build or type) in this lesson`);
       (l.steps ?? []).forEach((s, i) => { if (s.type === 'build' && has(s.phrase) && words(get(s.phrase).ar).length + (s.extra ?? []).length < 3) err(lfile, `step ${i + 1} (build): fewer than 3 tiles tests nothing; add an extra tile`); });
       if (seconds > MAX_SECONDS) err(lfile, `estimated ${Math.round(seconds / 60)} minutes, over the 10 minute limit`);

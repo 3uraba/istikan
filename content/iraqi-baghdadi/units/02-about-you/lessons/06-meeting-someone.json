@@ -1,0 +1,93 @@
+{
+  "id": "06-meeting-someone",
+  "title": "Longer practice: meeting someone",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "shismak",
+        "tsharrafna",
+        "min-wein-inta",
+        "tihchi-3arabi"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "salamu-alaykum",
+        "shismak"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "ani-mu-3iraqi",
+        "ani-min-landan"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "ee-shwayya",
+        "ani-da-at3allam"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "ma-afham",
+        "3eedha",
+        "shwayya-shwayya"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "At a family dinner",
+      "lines": [
+        {
+          "who": "Uncle",
+          "phrase": "salamu-alaykum"
+        },
+        {
+          "who": "You",
+          "phrase": "w-alaykum-salam",
+          "you": true
+        },
+        {
+          "who": "Uncle",
+          "phrase": "min-wein-inta"
+        },
+        {
+          "who": "You",
+          "phrase": "ani-min-landan",
+          "you": true
+        },
+        {
+          "who": "Uncle",
+          "phrase": "tihchi-3arabi"
+        },
+        {
+          "who": "You",
+          "phrase": "ee-shwayya",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "ani-da-at3allam",
+          "you": true
+        },
+        {
+          "who": "Uncle",
+          "phrase": "tsharrafna"
+        },
+        {
+          "who": "You",
+          "phrase": "ilsharaf-ili",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "sa-10-practice",
+  "title": "Longer practice: feelings and everyday words",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "sa-ta3baan",
+        "sa-mabsoot",
+        "sa-za3laan",
+        "sa-mashghool"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Catching up",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-hala"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-weesh-akhbarak",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-mabsoot"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-sidg",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-wallah"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-mashallah",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-yalla"
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Good news, bad news",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "sa-mabrook"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-allah-yibaarik-feek",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-mashallah"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-mareedh",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "sa-salaamtak"
+        },
+        {
+          "who": "You",
+          "phrase": "sa-allah-yisalmak",
+          "you": true
+        }
+      ]
+    }
+  ]
+}
