@@ -14,7 +14,7 @@ import { NAME_RE, MAX_PASSWORD, passwordProblem, hashPassword, checkPassword, DU
 
 interface Stmt { bind(...v: unknown[]): Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown>; all<T = Record<string, unknown>>(): Promise<{ results: T[] }> }
 interface D1 { prepare(sql: string): Stmt; batch(s: Stmt[]): Promise<unknown> }
-interface Env { DB: D1; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; IP_AUTH_LIMIT?: RateLimit; API_LIMIT?: RateLimit; ASSETS?: { fetch(r: Request): Promise<Response> }; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string; REVIEW_PASSCODE?: string }
+interface Env { DB: D1; RESEND_API_KEY?: string; CONTACT_TO?: string; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; IP_AUTH_LIMIT?: RateLimit; API_LIMIT?: RateLimit; ASSETS?: { fetch(r: Request): Promise<Response> }; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string; REVIEW_PASSCODE?: string }
 
 const MAX_BODY = 1_500_000;
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -26,6 +26,7 @@ const schema = (db: D1) => ready.get(db) ?? ready.set(db, db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS users (name TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL, created INTEGER NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS progress (name TEXT PRIMARY KEY, state TEXT NOT NULL, updated INTEGER NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS profiles (name TEXT PRIMARY KEY, display TEXT NOT NULL)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, created INTEGER NOT NULL, reply TEXT NOT NULL, message TEXT NOT NULL, emailed INTEGER NOT NULL)'),
   db.prepare('CREATE TABLE IF NOT EXISTS verifications (dialect TEXT NOT NULL, phrase TEXT NOT NULL, reviewer TEXT NOT NULL, verdict TEXT NOT NULL, note TEXT NOT NULL, shown TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (phrase, reviewer))'),
   db.prepare('CREATE TABLE IF NOT EXISTS reports (phrase TEXT NOT NULL, kind TEXT NOT NULL, answer TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (phrase, kind, answer))'),
   db.prepare('CREATE TABLE IF NOT EXISTS report_votes (phrase TEXT NOT NULL, kind TEXT NOT NULL, answer TEXT NOT NULL, voter TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (phrase, kind, answer, voter))'),
@@ -60,7 +61,7 @@ async function displayOf(db: D1, name: string): Promise<string> {
   return row?.display || name;
 }
 
-type Body = { website?: unknown; t?: unknown; name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown; passcode?: unknown; reviewer?: unknown; dialect?: unknown; answers?: unknown };
+type Body = { email?: unknown; message?: unknown; website?: unknown; t?: unknown; name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown; passcode?: unknown; reviewer?: unknown; dialect?: unknown; answers?: unknown };
 const creds = (b: Body) => ({ name: String(b.name ?? '').trim().toLowerCase().slice(0, 40), password: String(b.password ?? '') });
 
 async function signup(request: Request, env: Env, b: Body) {
@@ -105,6 +106,60 @@ const REPORTS_PER_REQUEST = 10;
 const REPORTS_PER_DAY = 30; // per account
 const REPORT_ID = /^[a-z0-9-]{1,60}$/;
 export const cleanAnswer = (v: unknown) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+
+// ---- Contact form ----
+// Messages are kept in D1 (deleted after 12 months) and emailed to the owner through Resend. The owner's address is
+// the CONTACT_TO secret, so it never appears in the repo or on the site. Without RESEND_API_KEY and CONTACT_TO the
+// message is still kept; read it with `npm run messages`. Sent from Resend's shared address, which may only send to
+// the Resend account's own email, so CONTACT_TO must be that address.
+const EMAIL_RE = /^[^\s@<>]{1,64}@[^\s@<>]{1,190}\.[a-z]{2,}$/i;
+const MESSAGES_PER_DAY = 50; // whole site; Resend's free plan allows 100 emails a day
+const contactTries = new Map<string, { n: number; since: number }>();
+export const _resetContact = () => contactTries.clear();
+export const cleanMessage = (v: unknown) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, 2000);
+
+async function contact(request: Request, env: Env, b: Body) {
+  // Same bot check as sign-up: a hidden field people never see, and a minimum time before sending.
+  if (String(b.website ?? '') !== '' || !(Number(b.t) >= 2500)) return json({ error: 'Sending failed. Wait a moment and try again.' }, 400);
+  const reply = String(b.email ?? '').trim().slice(0, 254);
+  const message = cleanMessage(b.message);
+  if (reply && !EMAIL_RE.test(reply)) return json({ error: 'That email address doesn\'t look right.' }, 400);
+  if (message.length < 10) return json({ error: 'Write a little more (at least 10 characters).' }, 400);
+  // At most 5 messages an hour from one address (per Worker instance), and 50 a day in total.
+  const ip = ipOf(request);
+  const t = contactTries.get(ip);
+  if (t && Date.now() - t.since > 60 * 60_000) contactTries.delete(ip);
+  const cur = contactTries.get(ip) ?? { n: 0, since: Date.now() };
+  if (cur.n >= 5) return json({ error: 'Too many messages from here. Try again later.' }, 429);
+  const dayAgo = Date.now() - 86_400_000;
+  const today = await env.DB.prepare('SELECT COUNT(*) AS c FROM messages WHERE created > ?').bind(dayAgo).first<{ c: number }>();
+  if ((today?.c ?? 0) >= MESSAGES_PER_DAY) return json({ error: 'The contact form is busy. Try again tomorrow.' }, 429);
+  cur.n++; contactTries.set(ip, cur);
+
+  let emailed = 0;
+  if (env.RESEND_API_KEY && env.CONTACT_TO) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          from: 'Istikan <onboarding@resend.dev>',
+          to: [env.CONTACT_TO],
+          ...(reply ? { reply_to: reply } : {}),
+          subject: 'Istikan: message from the contact form',
+          text: `${message}\n\n---\nReply to: ${reply || '(no email given)'}\nSent from the Istikan contact form.`,
+        }),
+      });
+      emailed = res.ok ? 1 : 0;
+      if (!res.ok) console.error('contact email failed', res.status);
+    } catch (e) { console.error('contact email failed', e); }
+  }
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO messages (created, reply, message, emailed) VALUES (?, ?, ?, ?)').bind(Date.now(), reply, message, emailed),
+    env.DB.prepare('DELETE FROM messages WHERE created < ?').bind(Date.now() - 365 * 86_400_000),
+  ]);
+  return json({ ok: true });
+}
 
 /** COUNT(*) reads every row, and D1's free plan counts rows read, so the total is checked at most every 10 minutes. */
 let reportTotal: { n: number; at: number } | null = null;
@@ -233,6 +288,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
   if (route === 'POST /api/signup') return signup(request, env, b);
   if (route === 'POST /api/login') return login(request, env, b);
+  if (route === 'POST /api/contact') return contact(request, env, b);
   if (route === 'POST /api/verify/unlock') return verify(request, env, b, 'unlock');
   if (route === 'POST /api/verify/submit') return verify(request, env, b, 'submit');
   if (route === 'POST /api/verify/results') return verify(request, env, b, 'results');

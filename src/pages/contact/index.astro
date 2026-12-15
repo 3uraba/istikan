@@ -1,0 +1,67 @@
+---
+// Contact form. Messages go to POST /api/contact, which keeps them for 12 months and emails them to the owner.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Contact" tab="settings">
+  <div class="stack-l">
+    <header class="stack">
+      <h1 class="h-xl">Contact</h1>
+      <p>Questions, a wrong phrase, a privacy request or anything else. Leave your email if you'd like a reply.</p>
+    </header>
+
+    <form class="stack" data-contact novalidate>
+      <label class="ct__label">Your email (optional, for a reply)
+        <input class="field" name="email" type="email" autocomplete="email" maxlength="254" />
+      </label>
+      <label class="ct__label">Message
+        <textarea class="field ct__msg" name="message" rows="6" maxlength="2000" required></textarea>
+      </label>
+      <!-- Bot trap: hidden from people, so only scripts fill it in. -->
+      <label hidden aria-hidden="true">Leave this empty
+        <input name="website" tabindex="-1" autocomplete="off" />
+      </label>
+      <p class="small ct__error" role="alert" data-error></p>
+      <button class="btn btn--wide" type="submit" data-send>Send</button>
+    </form>
+
+    <p class="stack" data-sent hidden>Thanks, your message has been sent.</p>
+    <p class="xs muted">What happens to your message is in the <a href="/privacy/">privacy policy</a>.</p>
+  </div>
+</Base>
+<style>
+  .ct__label { display: block; font-size: var(--t-s); font-weight: var(--w-strong); }
+  .ct__label .field { margin-top: var(--s-1); font-size: var(--t-input); font-weight: normal; }
+  .ct__msg { resize: vertical; font: inherit; font-size: var(--t-input); }
+  .ct__error:empty { display: none; }
+  .ct__error { color: var(--accent); }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  const err = document.querySelector<HTMLElement>('[data-error]')!;
+  const send = document.querySelector<HTMLButtonElement>('[data-send]')!;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const shownAt = Date.now();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const message = field('message').value.trim();
+    if (message.length < 10) { err.textContent = 'Write a little more (at least 10 characters).'; return; }
+    send.disabled = true;
+    send.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: field('email').value.trim(), message, website: field('website').value, t: Date.now() - shownAt }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error((data as { error?: string }).error ?? 'Sending failed. Try again.');
+      form.hidden = true;
+      document.querySelector<HTMLElement>('[data-sent]')!.hidden = false;
+    } catch (x) {
+      err.textContent = x instanceof TypeError ? 'No connection. Try again when you are online.' : (x as Error).message;
+      send.disabled = false;
+      send.textContent = 'Send';
+    }
+  });
+</script>

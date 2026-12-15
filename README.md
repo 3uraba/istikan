@@ -165,7 +165,8 @@ With Cloudflare Workers Builds connected to the repo, pushing to `main` deploys 
 | --- | --- | --- |
 | `SESSION_SECRET` | Worker secret | Signs login cookies. Needed for accounts |
 | `REVIEW_PASSCODE` | Worker secret | Opens the native-speaker questionnaire at `/verify/<dialect>/` |
-| `PUBLIC_CONTACT_EMAIL` | Build variable (or `.env`) | Contact address on the privacy page |
+| `RESEND_API_KEY` | Worker secret | Emails contact form messages through [Resend](https://resend.com) |
+| `CONTACT_TO` | Worker secret | Where contact messages go. Must be the email of the Resend account |
 | `MAX_ACCOUNTS` | Worker variable | Account limit, default 1000 |
 | `SIGNUPS_CLOSED` | Worker variable | `1` stops new accounts |
 

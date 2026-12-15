@@ -1,7 +1,7 @@
 // The accounts Worker against an in-memory SQLite database standing in for D1.
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { DatabaseSync } from 'node:sqlite';
-import worker, { _resetPassTries, _resetPhraseIds } from '../worker/index';
+import worker, { _resetPassTries, _resetPhraseIds, _resetContact } from '../worker/index';
 import { _resetTries, _resetSignups } from '../worker/auth';
 import type { State } from '../src/lib/store';
 
@@ -24,7 +24,7 @@ const state = (cards: Record<string, number>, settingsAt = 0): State => ({
 });
 
 let env: { DB: ReturnType<typeof fakeD1>; SESSION_SECRET: string; REVIEW_PASSCODE?: string };
-beforeEach(() => { env = { DB: fakeD1(), SESSION_SECRET: 'test-secret' }; _resetTries(); _resetPassTries(); _resetSignups(); _resetPhraseIds(); });
+beforeEach(() => { env = { DB: fakeD1(), SESSION_SECRET: 'test-secret' }; _resetTries(); _resetPassTries(); _resetSignups(); _resetPhraseIds(); _resetContact(); vi.unstubAllGlobals(); });
 
 const call = (path: string, body?: unknown, cookie = '', origin = ORIGIN) => worker.fetch(new Request(ORIGIN + path, {
   method: body === undefined ? 'GET' : 'POST',
@@ -163,6 +163,39 @@ describe('accounts worker', () => {
     const n = await env.DB.prepare('SELECT COUNT(*) AS c FROM users').first() as { c: number };
     expect(n.c).toBe(0);
     expect((await call('/api/signup', { t: 5000, website: '', name: 'person', password: 'tea glass river' })).status).toBe(200);
+  });
+
+  it('contact form: stores the message, emails it, and refuses bots and junk', async () => {
+    const sent: { url: string; body: Record<string, unknown> }[] = [];
+    vi.stubGlobal('fetch', async (url: string, init: { body: string }) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response('{}', { status: 200 }); });
+    (env as never as Record<string, string>).RESEND_API_KEY = 're_test';
+    (env as never as Record<string, string>).CONTACT_TO = 'owner@example.com';
+    const msg = { t: 5000, email: 'learner@example.com', message: 'The phrase for thank you looks wrong.' };
+    expect((await call('/api/contact', msg)).status).toBe(200);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].url).toBe('https://api.resend.com/emails');
+    expect(sent[0].body.to).toEqual(['owner@example.com']);
+    expect(sent[0].body.reply_to).toBe('learner@example.com');
+    const row = await env.DB.prepare('SELECT reply, message, emailed FROM messages').first();
+    expect(row).toEqual({ reply: 'learner@example.com', message: 'The phrase for thank you looks wrong.', emailed: 1 });
+    // bots and junk
+    expect((await call('/api/contact', { ...msg, website: 'x' })).status).toBe(400);
+    expect((await call('/api/contact', { ...msg, t: 200 })).status).toBe(400);
+    expect((await call('/api/contact', { ...msg, message: 'hi' })).status).toBe(400);
+    expect((await call('/api/contact', { ...msg, email: 'not an email' })).status).toBe(400);
+    expect((await call('/api/contact', msg, '', 'https://evil.test')).status).toBe(403);
+    // 5 an hour from one address
+    for (let i = 0; i < 4; i++) await call('/api/contact', msg);
+    expect((await call('/api/contact', msg)).status).toBe(429);
+    expect(sent).toHaveLength(5);
+    delete (env as never as Record<string, string>).RESEND_API_KEY;
+    delete (env as never as Record<string, string>).CONTACT_TO;
+  });
+
+  it('contact form keeps the message even when email is not set up', async () => {
+    expect((await call('/api/contact', { t: 5000, message: 'No email given, just a note.' })).status).toBe(200);
+    const row = await env.DB.prepare('SELECT reply, emailed FROM messages').first();
+    expect(row).toEqual({ reply: '', emailed: 0 });
   });
 
   it('lets a classroom sign up from one address, but not endlessly', async () => {

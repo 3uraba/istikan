@@ -12,7 +12,8 @@
     "preview": "wrangler dev --port 8787",
     "deploy": "wrangler deploy",
     "reports": "wrangler d1 execute istikan --remote --command \"SELECT phrase, kind, answer, n, date(last / 1000, 'unixepoch') AS last FROM reports ORDER BY last DESC\"",
-    "verifications": "wrangler d1 execute istikan --remote --command \"SELECT dialect, phrase, reviewer, verdict, note, date(updated / 1000, 'unixepoch') AS day FROM verifications ORDER BY dialect, verdict DESC, phrase\""
+    "verifications": "wrangler d1 execute istikan --remote --command \"SELECT dialect, phrase, reviewer, verdict, note, date(updated / 1000, 'unixepoch') AS day FROM verifications ORDER BY dialect, verdict DESC, phrase\"",
+    "messages": "wrangler d1 execute istikan --remote --command \"SELECT datetime(created / 1000, 'unixepoch') AS sent, reply, emailed, message FROM messages ORDER BY created DESC\""
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
