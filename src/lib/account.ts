@@ -31,9 +31,9 @@ async function post(path: string, body: unknown, keepalive = false) {
 }
 
 /** Logs in or creates an account. This device's progress goes with it and is merged with the account's. */
-export async function signIn(kind: 'login' | 'signup', name: string, password: string, display = ''): Promise<string | null> {
+export async function signIn(kind: 'login' | 'signup', name: string, password: string, display = '', bot: { website: string; t: number } = { website: '', t: 0 }): Promise<string | null> {
   try {
-    const r = await post(`/api/${kind}`, { name, password, display, state: load() });
+    const r = await post(`/api/${kind}`, { name, password, display, state: load(), ...(kind === 'signup' ? bot : {}) });
     if (!r.ok) return r.data.error ?? 'Something went wrong. Try again.';
     setAccount(r.data.name ?? name, r.data.display);
     keep(r.data.state);

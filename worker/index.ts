@@ -60,11 +60,14 @@ async function displayOf(db: D1, name: string): Promise<string> {
   return row?.display || name;
 }
 
-type Body = { name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown; passcode?: unknown; reviewer?: unknown; dialect?: unknown; answers?: unknown };
+type Body = { website?: unknown; t?: unknown; name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown; passcode?: unknown; reviewer?: unknown; dialect?: unknown; answers?: unknown };
 const creds = (b: Body) => ({ name: String(b.name ?? '').trim().toLowerCase().slice(0, 40), password: String(b.password ?? '') });
 
 async function signup(request: Request, env: Env, b: Body) {
   if (env.SIGNUPS_CLOSED === '1') return json({ error: 'Sign-up is closed for now.' }, 403);
+  // Bot check: the form has a hidden "website" field people never see, and sends how long the form was open.
+  // A filled hidden field, or a form sent in under 2.5 seconds, is a script, not a person.
+  if (String(b.website ?? '') !== '' || !(Number(b.t) >= 2500)) return json({ error: 'Sign-up failed. Wait a moment and try again.' }, 400);
   const { name, password } = creds(b);
   if (!NAME_RE.test(name)) return json({ error: 'Usernames are 2 to 20 lowercase letters, numbers, - or _, starting with a letter or number.' }, 400);
   const problem = passwordProblem(password, name);

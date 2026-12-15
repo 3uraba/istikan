@@ -53,6 +53,10 @@ import Base from '../../layouts/Base.astro';
         <label class="acct__label">Password
           <input class="field" name="password" type="password" autocomplete="current-password" maxlength="128" required />
         </label>
+        <!-- Bot trap: hidden from people, so only scripts fill it in. -->
+        <label hidden aria-hidden="true">Leave this empty
+          <input name="website" tabindex="-1" autocomplete="off" />
+        </label>
         <label class="acct__label" data-signup-only hidden>Password again
           <input class="field" name="password2" type="password" autocomplete="new-password" maxlength="128" />
         </label>
@@ -99,6 +103,7 @@ import Base from '../../layouts/Base.astro';
   const dform = $<HTMLFormElement>('[data-display-form]');
   const dinput = dform.elements.namedItem('display') as HTMLInputElement;
   let mode: 'login' | 'signup' = location.hash === '#signup' ? 'signup' : 'login';
+  const shownAt = Date.now();
 
   function draw() {
     const name = accountName();
@@ -124,7 +129,7 @@ import Base from '../../layouts/Base.astro';
     if (mode === 'signup' && password !== input('password2').value) { err.textContent = 'The two passwords are different.'; return; }
     submit.disabled = true;
     submit.textContent = mode === 'signup' ? 'Creating account…' : 'Logging in…';
-    const problem = await signIn(mode, name, password, mode === 'signup' ? input('display').value : '');
+    const problem = await signIn(mode, name, password, mode === 'signup' ? input('display').value : '', { website: input('website').value, t: Date.now() - shownAt });
     submit.disabled = false;
     if (problem) { draw(); err.textContent = problem; return; }
     location.href = '/';

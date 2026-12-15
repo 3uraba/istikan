@@ -35,7 +35,7 @@ const cookieOf = (r: Response) => (r.headers.get('set-cookie') ?? '').split(';')
 
 describe('accounts worker', () => {
   it('signs up, then logs in on a second device and both end up with all progress', async () => {
-    const pc = await call('/api/signup', { name: 'sami', password: 'tea glass river', state: state({ a: 3 }) });
+    const pc = await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river', state: state({ a: 3 }) });
     expect(pc.status).toBe(200);
     const pcCookie = cookieOf(pc);
     expect(pc.headers.get('set-cookie')).toMatch(/HttpOnly; Secure/);
@@ -52,11 +52,11 @@ describe('accounts worker', () => {
   });
 
   it('refuses a wrong password, a taken name and a weak password', async () => {
-    await call('/api/signup', { name: 'sami', password: 'tea glass river' });
+    await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river' });
     expect((await call('/api/login', { name: 'sami', password: 'wrong password!' })).status).toBe(401);
-    expect((await call('/api/signup', { name: 'sami', password: 'another long one' })).status).toBe(409);
-    expect((await call('/api/signup', { name: 'sam', password: 'short' })).status).toBe(400);
-    expect((await call('/api/signup', { name: 'sam', password: 'password123' })).status).toBe(400);
+    expect((await call('/api/signup', { t: 5000, name: 'sami', password: 'another long one' })).status).toBe(409);
+    expect((await call('/api/signup', { t: 5000, name: 'sam', password: 'short' })).status).toBe(400);
+    expect((await call('/api/signup', { t: 5000, name: 'sam', password: 'password123' })).status).toBe(400);
   });
 
   it('needs a valid cookie to sync', async () => {
@@ -74,14 +74,14 @@ describe('accounts worker', () => {
   });
 
   it('slows down repeated wrong passwords', async () => {
-    await call('/api/signup', { name: 'sami', password: 'tea glass river' });
+    await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river' });
     let last = 0;
     for (let i = 0; i < 11; i++) last = (await call('/api/login', { name: 'sami', password: 'nope nope nope' })).status;
     expect(last).toBe(429);
   }, 20_000);
 
   it('keeps a display name, defaults to the username, and lets it be changed', async () => {
-    const r = await call('/api/signup', { name: 'sami', password: 'tea glass river', display: '  Sami   <b>K</b> ' });
+    const r = await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river', display: '  Sami   <b>K</b> ' });
     expect((await r.json() as { display: string }).display).toBe('Sami b K /b');
     const cookie = cookieOf(r);
     expect((await (await call('/api/me', undefined, cookie)).json() as { display: string }).display).toBe('Sami b K /b');
@@ -95,7 +95,7 @@ describe('accounts worker', () => {
   });
 
   it('exports your data, and deletes the account only with the right password', async () => {
-    const r = await call('/api/signup', { name: 'sami', password: 'tea glass river', state: state({ a: 1 }) });
+    const r = await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river', state: state({ a: 1 }) });
     const cookie = cookieOf(r);
     const out = await (await call('/api/export', undefined, cookie)).json() as { username: string; progress: State };
     expect(out.username).toBe('sami');
@@ -105,13 +105,13 @@ describe('accounts worker', () => {
     expect((await call('/api/delete', { password: 'tea glass river' }, cookie)).status).toBe(200);
     expect((await call('/api/me', undefined, cookie)).status).toBe(401);
     expect((await call('/api/login', { name: 'sami', password: 'tea glass river' })).status).toBe(401);
-    expect((await call('/api/signup', { name: 'sami', password: 'tea glass river' })).status).toBe(200);
+    expect((await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river' })).status).toBe(200);
   });
 
   it('refuses non-JSON bodies, oversized states and too many requests', async () => {
     const bad = await worker.fetch(new Request(ORIGIN + '/api/login', { method: 'POST', headers: { 'content-type': 'text/plain', origin: ORIGIN }, body: '{}' }), env as never);
     expect(bad.status).toBe(415);
-    const r = await call('/api/signup', { name: 'sami', password: 'tea glass river' });
+    const r = await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river' });
     const big: State = state({}); for (let i = 0; i < 5100; i++) big.cards['c' + i] = { box: 1, due: 0, history: [] } as never;
     const synced = await call('/api/sync', { state: big }, cookieOf(r));
     expect(((await synced.json()) as { state: State | null }).state?.cards['c1']).toBeUndefined();
@@ -124,8 +124,8 @@ describe('accounts worker', () => {
   it('takes answer reports only from accounts, once per account per answer, within a daily allowance', async () => {
     const r = { phrase: 'greet-afya', kind: 'arabizi', answer: ' ya3teek  il 3afia ' };
     expect((await call('/api/report', { reports: [r] })).status).toBe(401);
-    const a = cookieOf(await call('/api/signup', { name: 'sami', password: 'tea glass river' }));
-    const b = cookieOf(await call('/api/signup', { name: 'noor', password: 'river tea glass' }));
+    const a = cookieOf(await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river' }));
+    const b = cookieOf(await call('/api/signup', { t: 5000, name: 'noor', password: 'river tea glass' }));
     expect((await call('/api/report', { reports: [r, r] }, a)).status).toBe(200);
     expect((await call('/api/report', { reports: [r] }, a)).status).toBe(200);
     let row = await env.DB.prepare('SELECT answer, n FROM reports').first() as { answer: string; n: number };
@@ -151,15 +151,24 @@ describe('accounts worker', () => {
   it('only accepts reports for phrases the site has', async () => {
     (env as never as { ASSETS: unknown }).ASSETS = { fetch: async () => Response.json(['greet-afya']) };
     _resetPhraseIds();
-    const a = cookieOf(await call('/api/signup', { name: 'sami', password: 'tea glass river' }));
+    const a = cookieOf(await call('/api/signup', { t: 5000, name: 'sami', password: 'tea glass river' }));
     expect((await call('/api/report', { reports: [{ phrase: 'made-up', kind: 'arabizi', answer: 'x' }] }, a)).status).toBe(400);
     expect((await call('/api/report', { reports: [{ phrase: 'greet-afya', kind: 'arabizi', answer: 'x' }] }, a)).status).toBe(200);
   });
 
+  it('refuses sign-ups from bots: hidden field filled, or sent too fast', async () => {
+    expect((await call('/api/signup', { t: 5000, website: 'http://spam.test', name: 'bot1', password: 'tea glass river' })).status).toBe(400);
+    expect((await call('/api/signup', { t: 300, name: 'bot2', password: 'tea glass river' })).status).toBe(400);
+    expect((await call('/api/signup', { name: 'bot3', password: 'tea glass river' })).status).toBe(400);
+    const n = await env.DB.prepare('SELECT COUNT(*) AS c FROM users').first() as { c: number };
+    expect(n.c).toBe(0);
+    expect((await call('/api/signup', { t: 5000, website: '', name: 'person', password: 'tea glass river' })).status).toBe(200);
+  });
+
   it('lets a classroom sign up from one address, but not endlessly', async () => {
-    for (let i = 0; i < 30; i++) expect((await call('/api/signup', { name: `pupil${i}`, password: 'tea glass river' })).status).toBe(200);
-    for (let i = 30; i < 40; i++) await call('/api/signup', { name: `pupil${i}`, password: 'tea glass river' });
-    expect((await call('/api/signup', { name: 'pupil99', password: 'tea glass river' })).status).toBe(429);
+    for (let i = 0; i < 30; i++) expect((await call('/api/signup', { t: 5000, name: `pupil${i}`, password: 'tea glass river' })).status).toBe(200);
+    for (let i = 30; i < 40; i++) await call('/api/signup', { t: 5000, name: `pupil${i}`, password: 'tea glass river' });
+    expect((await call('/api/signup', { t: 5000, name: 'pupil99', password: 'tea glass river' })).status).toBe(429);
   });
 });
 
