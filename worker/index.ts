@@ -274,12 +274,14 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
   if (request.method !== 'GET' && !sameOrigin(request)) return json({ error: 'Cross-site request refused.' }, 403);
-  // Party quiz (/party/): POST makes a room and returns its code, GET ?room=CODE is that room's WebSocket. No accounts, so it sits before the account checks.
+  // Party quiz (/party/): POST makes a room and returns its code, GET ?room=CODE is that room's WebSocket, POST ?room=CODE is the same without a socket. No accounts, so it sits before the account checks.
   if (route === 'GET /api/party' || route === 'POST /api/party') {
     if (!env.PARTY || !sameOrigin(request)) return json({ error: 'Not found.' }, 404);
-    if (env.IP_AUTH_LIMIT && !(await env.IP_AUTH_LIMIT.limit({ key: `party:${ipOf(request)}` })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429);
+    const playing = request.method === 'POST' && url.searchParams.has('room'); // a tap or an update by plain request: many more of these
+    const limit = playing ? env.API_LIMIT : env.IP_AUTH_LIMIT;
+    if (limit && !(await limit.limit({ key: `party:${ipOf(request)}` })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429);
     const room = (code: string) => env.PARTY!.get(env.PARTY!.idFromName(`room:${code}`));
-    if (request.method === 'GET') {
+    if (request.method === 'GET' || playing) {
       const code = (url.searchParams.get('room') ?? '').toUpperCase();
       return /^[A-Z]{4}$/.test(code) ? room(code).fetch(request) : json({ error: 'No room with that code.' }, 404);
     }

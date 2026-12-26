@@ -39,29 +39,57 @@ const seen = new Set<number>();
 
 /* ---------- connection ---------- */
 let ws: WebSocket | null = null, heard = 0, tries = 0, retry = 0;
-const send = (m: Record<string, unknown>) => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
+let works = false; // whether this socket has delivered anything
+let gotState = 0, rev = 0, joined = false, posting = false;
 const offlineNote = (on: boolean) => { $('.net').hidden = !on; };
+
+function take(m: Record<string, any>) {
+  if (role === 'none') return;
+  if (m.t === 'out') { error = m.why; if (m.gone || !m.why) setRoom(''); stop(); return; }
+  if (m.t !== 'state') return;
+  gotState = performance.now(); joined = true; offlineNote(false);
+  if (m.rev < rev) return; // an older reply overtaken by a newer one
+  rev = m.rev; receive(m as View);
+}
+
+/** Sends a tap. If it isn't confirmed within a second, sends it again as a plain request; the room counts it once. */
+function send(m: Record<string, unknown>) {
+  const at = performance.now(), msg = { ...m, mid: newKey().slice(0, 12) };
+  if (ws?.readyState !== 1) { void post(msg); return; }
+  ws.send(JSON.stringify(msg));
+  setTimeout(() => { if (gotState < at && role !== 'none') { drop(); void post(msg); } }, 1000);
+}
+/** Talks to the room without the socket: does a tap, or just fetches the latest state. */
+async function post(m?: Record<string, unknown>, again = 2): Promise<void> {
+  if (role === 'none' || (!m && posting)) return;
+  const where = room, c = new AbortController(), t = setTimeout(() => c.abort(), 5000);
+  posting = true;
+  try {
+    const r = await fetch(`/api/party?room=${room}`, { method: 'POST', signal: c.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, name, av, one: onePhone, join: !joined, tv: role === 'tv', m }) });
+    const d = await r.json();
+    if (where === room) take(d);
+  } catch { offlineNote(true); if (m && again) setTimeout(() => void post(m, again - 1), 800); } finally { clearTimeout(t); posting = false; }
+}
+/** Gives up on a socket that has gone quiet and opens another. */
+function drop() { const s = ws; works = false; reconnect(); s?.close(); }
 
 function connect() {
   clearTimeout(retry);
   if (role === 'none') return;
   const s = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/party?room=${room}`);
-  ws = s; heard = Date.now();
+  ws = s; heard = Date.now(); works = false;
   s.onopen = () => { heard = Date.now(); s.send(JSON.stringify(role === 'tv' ? { t: 'tv' } : { t: 'join', key, name, av, one: onePhone })); };
   s.onmessage = (e) => {
     if (s !== ws) return;
-    heard = Date.now(); tries = 0; offlineNote(false);
-    if (e.data === 'pong') return;
-    const m = JSON.parse(e.data);
-    if (m.t === 'out') { error = m.why; if (m.gone || !m.why) setRoom(''); stop(); return; }
-    if (m.t === 'state') receive(m as View);
+    heard = Date.now(); tries = 0; works = true;
+    if (e.data !== 'pong') take(JSON.parse(e.data));
   };
-  s.onclose = () => { if (s === ws) again(); };
+  s.onclose = () => { if (s === ws) reconnect(); };
 }
-function again() {
-  ws = null;
+function reconnect() {
+  ws = null; works = false;
   if (role === 'none') return;
-  if (tries++) offlineNote(true);
+  tries++;
   clearTimeout(retry);
   retry = window.setTimeout(connect, Math.min(5000, 300 * 2 ** tries));
 }
@@ -71,17 +99,23 @@ function stop() {
   const s = ws; ws = null; s?.close();
   draw();
 }
-// Phones drop sockets silently when locked: ping, and reconnect if nothing comes back.
+// Phones drop sockets silently (locked, another app, Wi-Fi to data): ping, and replace one that stops answering.
 setInterval(() => {
-  if (role === 'none' || !ws) return;
-  if (Date.now() - heard > 15_000) { const s = ws; again(); s.close(); } else if (ws.readyState === 1) ws.send('ping');
-}, 5000);
+  if (role === 'none' || !ws || document.hidden) return;
+  if (Date.now() - heard > 8000) drop(); else if (ws.readyState === 1) ws.send('ping');
+}, 3000);
+// Until a socket works, and whenever a moment should have ended but nothing arrived, fetch the state instead.
+setInterval(() => {
+  if (role === 'none' || document.hidden) return;
+  const now = performance.now(), overdue = !!state?.left && now > ends + 1000;
+  if ((!works || overdue) && now - gotState > 1200) void post();
+}, 1500);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden || role === 'none') return;
-  if (!ws || ws.readyState > 1) { tries = 0; connect(); } else if (ws.readyState === 1) { heard = Math.min(heard, Date.now() - 11_000); ws.send('ping'); }
+  tries = 0; drop(); void post(); // coming back: don't trust the old socket
 });
 
-function enter(as: 'player' | 'tv') { role = as; seen.clear(); error = ''; tries = 0; sessionStorage.setItem('party:role', `${as}:${room}`); connect(); draw(); }
+function enter(as: 'player' | 'tv') { role = as; seen.clear(); error = ''; tries = 0; rev = 0; joined = false; gotState = performance.now(); sessionStorage.setItem('party:role', `${as}:${room}`); connect(); draw(); }
 
 /* ---------- sound ---------- */
 let audio: AudioContext | null = null;
@@ -361,7 +395,7 @@ document.addEventListener('click', async (e) => {
   else if (a === 'buzz') buzz();
   else if (a === 'pad') pad(b);
   else if (a === 'reveal' || a === 'vote' || a === 'said') {
-    if (performance.now() - changed < 700 || !state?.q) return;
+    if (performance.now() - changed < 350 || !state?.q) return;
     sounds.pick(); send(a === 'vote' ? { t: a, n: state.q.n, id: v } : { t: a, n: state.q.n });
   } else send(b.dataset.v ? { t: a, v } : { t: a });
 });
