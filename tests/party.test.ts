@@ -77,6 +77,11 @@ describe('party quiz', () => {
     expect(g.players).toHaveLength(0); expect(nextTick(g)).toBeNull();
   });
 
+  it('starts clean when everyone has left mid-game', () => {
+    let g = begin(2); act(g, 'k1', { t: 'leave' }, 4000); act(g, 'k2', { t: 'leave' }, 4000);
+    g = tick(g, 4000); expect(g.phase).toBe('lobby'); expect(g.used).toHaveLength(5);
+  });
+
   it('carries on when the answerer leaves or a voter drops out', () => {
     let g = begin(3);
     act(g, 'k2', { t: 'buzz', n: 0 }, 4000); act(g, 'k2', { t: 'leave' }, 4100); expect(g.phase).toBe('result');

@@ -144,6 +144,7 @@ export function act(g: Game, key: string, m: Record<string, unknown>, now: numbe
 
 /** Does whatever is due by now. Returns the game, which is a new one if everybody left long enough ago. */
 export function tick(g: Game, now: number): Game {
+  if (!g.players.length && g.phase !== 'lobby') return fresh(g.used); // everyone left: don't leave the next person a half-played game
   if (!g.players.some((p) => p.on)) {
     if (!g.emptyAt) g.emptyAt = now;
     if (now >= g.emptyAt + TIMES.empty) return fresh(g.used);

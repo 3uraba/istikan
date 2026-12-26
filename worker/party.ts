@@ -47,6 +47,7 @@ export class PartyRoom {
       ws.serializeAttachment({ ...att, key, tv: false });
     } else if (att.key) {
       const { removed } = act(this.g, att.key, m, now);
+      this.g = tick(this.g, now);
       if (removed) for (const s of this.ctx.getWebSockets()) {
         const a: Att = s.deserializeAttachment() ?? {};
         if (a.key === removed.key) { s.serializeAttachment({ ...a, key: undefined }); this.send(s, { t: 'out', why: m.t === 'kick' ? 'The host removed you from this game.' : '' }); }
