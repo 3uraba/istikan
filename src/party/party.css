@@ -118,6 +118,9 @@ dialog::backdrop { background: rgb(26 20 35 / .65); } .stackb { display: grid; g
 .buzz { --deep: #b3290f; width: min(15.5rem, 66vw, 40dvh); aspect-ratio: 1; margin-bottom: 18px; border-radius: 50%; border: 4px solid var(--ink); background: var(--red); box-shadow: inset 0 0 0 10px #ff8468, 0 16px 0 -1px var(--deep), 0 16px 0 3px var(--ink); font: 400 3.4rem/1 var(--big); color: var(--paper); -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .06s, box-shadow .06s; }
 .buzz:active, .buzz.is-down { transform: translateY(13px); box-shadow: inset 0 0 0 10px #ff8468, 0 3px 0 -1px var(--deep), 0 3px 0 3px var(--ink); }
 .enter .buzz { animation: pop .3s var(--spring); }
+.peek { width: 100%; padding: .7rem 1rem; background: var(--ink); color: var(--paper); border-radius: var(--r); font: 400 1.9rem/1.1 var(--big); overflow-wrap: anywhere; } .peek small { display: block; font: 800 .9rem var(--text); margin-bottom: .25rem; }
+.cats { border: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: .45rem; } .cats legend { font-weight: 800; padding: 0; margin-bottom: .45rem; }
+.cats button { min-height: 44px; padding: 0 .8rem; border: var(--line) solid var(--ink); border-radius: 99px; background: #fff; font-size: .9rem; font-weight: 700; } .cats button[aria-pressed='true'] { background: var(--ink); color: var(--paper); } .cats button[aria-pressed='true']::before { content: '✓ '; }
 .wide, .votes { width: 100%; } .votes { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; } .votes .btn { min-height: 84px; } .yes { background: var(--green); } .no { background: var(--red); } .votes [aria-pressed='true'] { outline: 4px solid var(--paper); }
 .faces { display: flex; flex-wrap: wrap; justify-content: center; } .faces .av { width: 2.1rem; margin-left: -.35rem; }
 

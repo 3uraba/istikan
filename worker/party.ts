@@ -11,7 +11,8 @@ const MAX_SOCKETS = 40;
 export class PartyRoom {
   private g: Game = fresh();
   constructor(private ctx: any) {
-    ctx.blockConcurrencyWhile(async () => { this.g = (await ctx.storage.get('buzzer-game')) ?? fresh(); if (await ctx.storage.get('game')) await ctx.storage.delete('game'); });
+    // fresh() fills in fields added since the game was saved.
+    ctx.blockConcurrencyWhile(async () => { this.g = { ...fresh(), ...(await ctx.storage.get('buzzer-game')) }; if (await ctx.storage.get('game')) await ctx.storage.delete('game'); });
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
@@ -50,7 +51,7 @@ export class PartyRoom {
       this.g = tick(this.g, now);
       if (removed) for (const s of this.ctx.getWebSockets()) {
         const a: Att = s.deserializeAttachment() ?? {};
-        if (a.key === removed.key) { s.serializeAttachment({ ...a, key: undefined }); this.send(s, { t: 'out', why: m.t === 'kick' ? 'The host removed you from this game.' : '' }); }
+        if (a.key === removed.key) { s.serializeAttachment({ ...a, key: undefined }); this.send(s, { t: 'out', why: m.t === 'kick' ? 'The host removed you. You can join again.' : '' }); }
       }
     } else return;
     await this.sync(now);
