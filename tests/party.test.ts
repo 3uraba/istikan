@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { act, fresh, join, nextTick, offline, points, tick, view, TIMES, type Game } from '../worker/party-game';
+import { act, fresh, join, nextTick, offline, tick, view, TIMES, type Game } from '../worker/party-game';
 import { QUESTIONS } from '../worker/party-questions';
 
 const add = (g: Game, n: number, now = 0) => { for (let i = 1; i <= n; i++) join(g, `k${i}`, `P${i}`, i, now); };
 const sizes = (g: Game) => Array.from({ length: g.teams }, (_, t) => g.players.filter((p) => p.team === t).length).sort();
 
 describe('party quiz', () => {
-  it('has well-formed, unique questions', () => {
+  it('has well-formed, unique questions that work without options', () => {
     expect(QUESTIONS.length).toBe(120);
     expect(new Set(QUESTIONS.map((q) => q.text)).size).toBe(120);
-    for (const q of QUESTIONS) { expect(q.wrong, q.text).toHaveLength(3); expect(new Set([q.right, ...q.wrong]).size, q.text).toBe(4); }
+    for (const q of QUESTIONS) { expect(q.answer, q.text).toBeTruthy(); expect(q.answer).not.toContain('|'); expect(q.text).not.toMatch(/of these/i); }
   });
 
   it('takes 10 players, no more, and renames duplicates', () => {
@@ -23,34 +23,41 @@ describe('party quiz', () => {
     expect(h.players[1].name).toBe('sam 2');
   });
 
-  it('plays a full game, scores by speed, and hides the answer until the reveal', () => {
-    let g = fresh(); add(g, 2);
-    act(g, 'k2', { t: 'start' }, 0); expect(g.phase).toBe('lobby'); // only the host can start
-    act(g, 'k1', { t: 'rounds', v: 5 }, 0); act(g, 'k1', { t: 'start' }, 0);
-    let now = 0;
-    for (let n = 0; n < 5; n++) {
-      expect(view(g, 'k1', now).q).not.toHaveProperty('text');
-      now = nextTick(g)!; g = tick(g, now); expect(g.phase).toBe('question');
-      expect(view(g, 'k1', now).q).not.toHaveProperty('right');
-      const { right } = g.asked[n];
-      act(g, 'k1', { t: 'pick', n, i: right }, now + 1000);
-      expect(view(g, 'k2', now).players[0].done).toBe(true);
-      act(g, 'k1', { t: 'pick', n, i: (right + 1) % 4 }, now + 1100); // no changing your mind
-      act(g, 'k2', { t: 'pick', n, i: n ? right : (right + 1) % 4 }, now + 9000);
-      expect(g.phase).toBe('reveal'); // ends early once everyone has answered
-      now = nextTick(g)!; g = tick(g, now);
-      if (n < 4) { now = nextTick(g)!; g = tick(g, now); }
-    }
-    expect(g.phase).toBe('podium');
-    expect(g.players[0].score).toBeGreaterThan(g.players[1].score);
-    act(g, 'k1', { t: 'again' }, now); expect(g.phase).toBe('lobby');
+  const begin = (n: number) => { const g = fresh(); add(g, n); act(g, 'k1', { t: 'rounds', v: 5 }, 0); act(g, 'k1', { t: 'start' }, 0); return tick(g, TIMES.ready); };
+
+  it('lets only the first to buzz answer, and hides the answer until the host reveals', () => {
+    const g = begin(4);
+    act(g, 'k3', { t: 'buzz', n: 0 }, 5000); act(g, 'k2', { t: 'buzz', n: 0 }, 5000);
+    expect(g.phase).toBe('buzzed'); expect(g.buzz).toBe(3); expect(nextTick(g)).toBeNull(); // no rush while they talk
+    expect(view(g, 'k1', 5000).q).not.toHaveProperty('answer');
+    act(g, 'k3', { t: 'reveal', n: 0 }, 6000); expect(g.phase).toBe('buzzed'); // host only
+    act(g, 'k1', { t: 'reveal', n: 0 }, 6000); expect(view(g, 'k1', 6000).q!.answer).toBe(g.asked[0].answer);
+    act(g, 'k3', { t: 'vote', n: 0, ok: true }, 6100); expect(g.votes).toEqual({}); // no voting for yourself
+    act(g, 'k1', { t: 'vote', n: 0, ok: true }, 6200); expect(g.phase).toBe('judge');
+    act(g, 'k2', { t: 'vote', n: 0, ok: true }, 6300); expect(g.phase).toBe('result'); // 2 of 3 agree
+    expect(g.players.map((p) => p.score)).toEqual([0, 0, 100, 0]);
   });
 
-  it('gives more for speed, streaks and the last question', () => {
-    expect(points(0, 10_000, 1, false)).toBe(1000);
-    expect(points(10_000, 10_000, 1, false)).toBe(500);
-    expect(points(0, 10_000, 9, false)).toBe(1300);
-    expect(points(0, 10_000, 1, true)).toBe(2000);
+  it('gives nothing for a wrong answer, no votes, or no buzz', () => {
+    let g = begin(3);
+    act(g, 'k2', { t: 'buzz', n: 0 }, 4000); act(g, 'k1', { t: 'reveal', n: 0 }, 5000);
+    act(g, 'k1', { t: 'vote', n: 0, ok: false }, 5000); act(g, 'k3', { t: 'vote', n: 0, ok: false }, 5000);
+    expect(g.phase).toBe('result'); expect(g.players[1].score).toBe(0);
+    g = begin(3); act(g, 'k2', { t: 'buzz', n: 0 }, 4000); act(g, 'k1', { t: 'reveal', n: 0 }, 5000);
+    g = tick(g, nextTick(g)!); expect(g.phase).toBe('result'); expect(g.players[1].score).toBe(0);
+    g = begin(3); g = tick(g, nextTick(g)!); expect(g.phase).toBe('result'); expect(g.buzz).toBe(0);
+  });
+
+  it('plays to the podium with double points last, and one player can play alone', () => {
+    let g = begin(1), now = TIMES.ready;
+    for (let n = 0; n < 5; n++) {
+      act(g, 'k1', { t: 'buzz', n }, now); act(g, 'k1', { t: 'reveal', n }, now); act(g, 'k1', { t: 'vote', n, ok: true }, now);
+      expect(g.phase).toBe('result');
+      act(g, 'k1', { t: 'next' }, now);
+      if (n < 4) { act(g, 'k1', { t: 'next' }, now); now += TIMES.ready; g = tick(g, now); }
+    }
+    expect(g.phase).toBe('podium'); expect(g.players[0].score).toBe(600);
+    act(g, 'k1', { t: 'again' }, now); expect(g.phase).toBe('lobby');
   });
 
   it('balances teams, puts late joiners on the smallest, and lets the host move people', () => {
@@ -70,9 +77,11 @@ describe('party quiz', () => {
     expect(g.players).toHaveLength(0); expect(nextTick(g)).toBeNull();
   });
 
-  it('does not wait for someone who dropped out', () => {
-    let g = fresh(); add(g, 2); act(g, 'k1', { t: 'start' }, 0); g = tick(g, TIMES.ready);
-    act(g, 'k1', { t: 'pick', n: 0, i: 0 }, 5000); expect(g.phase).toBe('question');
-    offline(g, 'k2', 6000); g = tick(g, 6000); expect(g.phase).toBe('reveal');
+  it('carries on when the answerer leaves or a voter drops out', () => {
+    let g = begin(3);
+    act(g, 'k2', { t: 'buzz', n: 0 }, 4000); act(g, 'k2', { t: 'leave' }, 4100); expect(g.phase).toBe('result');
+    g = begin(3); act(g, 'k2', { t: 'buzz', n: 0 }, 4000); act(g, 'k1', { t: 'reveal', n: 0 }, 5000);
+    act(g, 'k1', { t: 'vote', n: 0, ok: true }, 5000); expect(g.phase).toBe('judge');
+    offline(g, 'k3', 5100); g = tick(g, 5100); expect(g.phase).toBe('result'); expect(g.players[1].score).toBe(100);
   });
 });

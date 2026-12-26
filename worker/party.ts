@@ -11,7 +11,7 @@ const MAX_SOCKETS = 40;
 export class PartyRoom {
   private g: Game = fresh();
   constructor(private ctx: any) {
-    ctx.blockConcurrencyWhile(async () => { this.g = (await ctx.storage.get('game')) ?? fresh(); });
+    ctx.blockConcurrencyWhile(async () => { this.g = (await ctx.storage.get('buzzer-game')) ?? fresh(); if (await ctx.storage.get('game')) await ctx.storage.delete('game'); });
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
@@ -90,7 +90,7 @@ export class PartyRoom {
       const a: Att = ws.deserializeAttachment() ?? {};
       if (a.tv || a.key) this.send(ws, view(this.g, a.key ?? null, now));
     }
-    await this.ctx.storage.put('game', this.g);
+    await this.ctx.storage.put('buzzer-game', this.g);
     const at = nextTick(this.g);
     if (at === null) await this.ctx.storage.deleteAlarm(); else await this.ctx.storage.setAlarm(Math.max(at, now + 1));
   }

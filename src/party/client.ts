@@ -10,8 +10,6 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const num = (n: number) => n.toLocaleString('en-GB');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const TEAMS = [{ n: 'Red Rockets', c: 'red' }, { n: 'Blue Bandits', c: 'blue' }, { n: 'Green Goblins', c: 'green' }, { n: 'Yellow Yetis', c: 'sun' }];
-const SHAPES = ['M50 8 62 38 94 40 69 60 78 92 50 74 22 92 31 60 6 40 38 38Z', 'M50 90C10 60 6 40 14 26S42 14 50 32C58 14 78 12 86 26S90 60 50 90Z', 'M60 4 18 56H46L36 96 82 40H54Z', 'M38 6H62V38H94V62H62V94H38V62H6V38H38Z'];
-const shape = (i: number) => `<svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHAPES[i]}"/></svg>`;
 
 const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -25,7 +23,7 @@ let av = Number(store.get('party:av') ?? Math.floor(Math.random() * AVATARS));
 let state: View | null = null;
 let ends = 0;
 let error = '';
-let myPick: { n: number; i: number } | null = null;
+let changed = 0; // when the current moment began, so a frantic extra tap can't press the button that replaces the buzzer
 const seen = new Set<number>();
 
 /* ---------- connection ---------- */
@@ -57,7 +55,7 @@ function again() {
   retry = window.setTimeout(connect, Math.min(5000, 300 * 2 ** tries));
 }
 function stop() {
-  role = 'none'; state = null; myPick = null; offlineNote(false);
+  role = 'none'; state = null; offlineNote(false);
   sessionStorage.removeItem('party:role');
   const s = ws; ws = null; s?.close();
   draw();
@@ -86,7 +84,7 @@ function tone(freq: number, at = 0, len = 0.12, type: OscillatorType = 'triangle
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
 }
 const tune = (notes: number[], step = 0.09, len = 0.16) => notes.forEach((f, i) => tone(f, i * step, len));
-const sounds = { join: () => tune([440, 660]), pick: () => tone(520, 0, 0.08, 'square', 0.08), ready: () => tune([330, 330, 495], 0.18), right: () => tune([523, 659, 784, 1047]), wrong: () => tune([220, 165], 0.14, 0.22), tick: () => tone(880, 0, 0.05, 'square', 0.05), win: () => tune([523, 523, 523, 698, 880, 784, 880, 1047], 0.14, 0.3) };
+const sounds = { join: () => tune([440, 660]), pick: () => tone(520, 0, 0.08, 'square', 0.08), buzz: () => { tone(196, 0, 0.45, 'sawtooth', 0.14); tone(247, 0, 0.45, 'square', 0.07); }, show: () => tune([392, 587], 0.12), ready: () => tune([330, 330, 495], 0.18), right: () => tune([523, 659, 784, 1047]), wrong: () => tune([220, 165], 0.14, 0.22), tick: () => tone(880, 0, 0.05, 'square', 0.05), win: () => tune([523, 523, 523, 698, 880, 784, 880, 1047], 0.14, 0.3) };
 
 /* ---------- drawing ---------- */
 const by = (a: { score: number }, b: { score: number }) => b.score - a.score;
@@ -127,7 +125,7 @@ function lobby(v: View) {
   const panel = role === 'tv'
     ? `<aside class="card invite"><h2>Scan to join</h2><div class="qr">${qr()}</div><p class="url">${esc(roomUrl.replace(/^https?:\/\//, ''))}</p></aside>`
     : boss
-      ? `<aside class="card panel">${seg('Teams', 'teams', v.teams, [[0, 'Off'], [2, '2'], [3, '3'], [4, '4']])}${seg('Questions', 'rounds', v.rounds, [[5, '5'], [10, '10'], [15, '15']])}${seg('Seconds each', 'seconds', v.seconds, [[10, '10'], [15, '15'], [20, '20']])}
+      ? `<aside class="card panel">${seg('Teams', 'teams', v.teams, [[0, 'Off'], [2, '2'], [3, '3'], [4, '4']])}${seg('Questions', 'rounds', v.rounds, [[5, '5'], [10, '10'], [15, '15']])}${seg('Seconds to buzz', 'seconds', v.seconds, [[10, '10'], [15, '15'], [20, '20']])}
         <p class="hint">${v.teams ? 'Teams are shared out evenly. Tap a player to move them.' : 'Tap a player to remove them.'}</p>${v.teams ? '<button class="btn" data-act="shuffle">Shuffle teams</button>' : ''}</aside>`
       : '';
   const foot = role === 'tv' ? `<p class="wait">${host ? `${esc(host.name)} starts the game` : 'The first player in is the host'}</p>`
@@ -137,24 +135,28 @@ function lobby(v: View) {
 
 const ready = (v: View) => `<section class="mid"><p class="tag">Question ${v.q!.n + 1} of ${v.q!.total}</p><h1 class="huge">${v.q!.cat}</h1>${v.q!.last ? '<p class="tag tag--red">Last one: double points</p>' : ''}</section>`;
 
+/** Question, buzzed, judge and result share one layout: tags, the card (which gains the answer), then what to do now. */
 function question(v: View) {
-  const q = v.q!, over = v.phase === 'reveal', me = v.players.find((p) => p.id === v.you?.id);
-  const pick = v.you?.pick ?? (myPick?.n === q.n ? myPick.i : null);
-  const here = v.players.filter((p) => p.on || p.done), done = v.players.filter((p) => p.done).length;
-  const opts = q.opts!.map((o, i) => {
-    const right = over && i === q.right;
-    const cls = `opt o${i}${pick === i ? ' is-pick' : ''}${right ? ' is-right' : ''}${(over && !right) || (!over && pick !== null && pick !== i) ? ' is-dim' : ''}`;
-    const tail = over ? `<em>${right ? 'Right' : ''}${q.counts![i] ? ` (${q.counts![i]})` : ''}</em>` : '';
-    return role === 'tv' ? `<div class="${cls}">${shape(i)}<span>${esc(o)}</span>${tail}</div>` : `<button class="${cls}" data-act="pick" data-v="${i}" ${over || pick !== null ? 'aria-disabled="true"' : ''}>${shape(i)}<span>${esc(o)}</span>${tail}</button>`;
-  }).join('');
-  let foot: string;
-  if (over && me) foot = `<div class="verdict"><b>${me.ok ? `+${num(me.gain)}` : pick === null ? 'Too slow' : 'Not this time'}</b>${me.ok ? `<span>${me.streak > 1 ? `${me.streak} in a row` : 'Correct'}</span>` : ''}</div>`;
-  else if (over) { const ok = v.players.filter((p) => p.ok).length; foot = `<div class="verdict"><b>${ok} got it</b></div>`; }
-  else foot = `<div class="verdict"><span>${pick !== null ? 'Locked in. ' : ''}${done} of ${here.length} answered</span><div class="faces">${v.players.filter((p) => p.done).map((p) => avatar(p.av)).join('')}</div></div>`;
-  return `<section class="ask"><div class="ask__top"><p class="tag">${q.n + 1} of ${q.total}</p><p class="tag">${q.last ? 'Double points' : q.cat}</p>${over ? '' : '<p class="clock" aria-hidden="true"></p>'}</div>
-    <div class="card qcard"><h1>${esc(q.text!)}</h1>${over ? '' : '<div class="bar"><i></i></div>'}</div><div class="opts">${opts}</div>${foot}${next(v)}</section>`;
+  const q = v.q!, me = v.you, boss = me?.id === v.host, who = v.players.find((p) => p.id === q.buzz);
+  const mine = !!who && who.id === me?.id;
+  let body = '';
+  if (v.phase === 'question') {
+    body = role === 'tv' ? '<p class="call">Buzz on your phone</p>'
+      : `<button class="buzz" data-act="buzz" aria-label="Buzz"><span>Buzz</span></button>${boss ? '<button class="link" data-act="reveal">Nobody knows, show the answer</button>' : ''}`;
+  } else if (v.phase === 'buzzed' && who) {
+    body = `<div class="hero">${avatar(who.av)}<p class="call">${mine ? 'You buzzed first' : `${esc(who.name)} buzzed first`}</p><p class="sub">${mine ? 'Say your answer out loud' : 'Listen to their answer'}</p></div>
+      ${boss ? '<button class="btn btn--red btn--big wide" data-act="reveal">Reveal the answer</button>' : `<p class="sub">${esc(v.players.find((p) => p.id === v.host)?.name ?? 'The host')} reveals the answer</p>`}`;
+  } else if (v.phase === 'judge' && who) {
+    const tally = `<p class="sub">${q.voted} of ${q.voters} voted</p>`;
+    body = `<div class="hero hero--s">${avatar(who.av)}<p class="call">${me?.judge ? (mine ? 'Did you get it right?' : `Did ${esc(who.name)} get it right?`) : mine ? 'The others are deciding' : `Did ${esc(who.name)} get it right?`}</p></div>
+      ${me?.judge ? `<div class="votes"><button class="btn btn--big yes" data-act="vote" data-v="1" aria-pressed="${me.vote === true}">Got it</button><button class="btn btn--big no" data-act="vote" data-v="0" aria-pressed="${me.vote === false}">Missed it</button></div>` : ''}${tally}`;
+  } else {
+    body = who ? `<div class="hero">${avatar(who.av)}<p class="call call--xl">${who.gain ? `+${num(who.gain)}` : 'No points'}</p><p class="sub">${mine ? (who.gain ? 'Nice one' : 'Not this time') : `${esc(who.name)} ${who.gain ? 'got it' : 'missed it'}`}</p></div>` : '<div class="hero"><p class="call">Nobody buzzed</p></div>';
+  }
+  return `<section class="ask"><div class="ask__top"><p class="tag">${q.n + 1} of ${q.total}</p><p class="tag">${q.last ? 'Double points' : q.cat}</p>${v.phase === 'question' ? '<p class="clock" aria-hidden="true"></p>' : ''}</div>
+    <div class="card qcard"><h1>${esc(q.text!)}</h1>${q.answer ? `<p class="answer"><small>Answer</small> ${esc(q.answer)}</p>` : ''}${v.phase === 'question' || v.phase === 'judge' ? '<div class="bar"><i></i></div>' : ''}</div><div class="now">${body}</div>${next(v)}</section>`;
 }
-const next = (v: View) => (v.you?.id === v.host && (v.phase === 'reveal' || v.phase === 'board') ? '<button class="btn" data-act="next">Next</button>' : '');
+const next = (v: View) => (v.you?.id === v.host && (v.phase === 'result' || v.phase === 'board') ? '<button class="btn" data-act="next">Next</button>' : '');
 
 const gain = (n: number) => (n ? `<em>+${num(n)}</em>` : '');
 function table(v: View, list: P[]) {
@@ -185,9 +187,9 @@ function draw() {
   if (role === 'none') html = joinScreen();
   else if (!state) { html = '<section class="mid"><p class="huge">Joining</p></section>'; id = 'wait'; }
   else {
-    const v = state, me = v.players.find((p) => p.id === v.you?.id);
+    const v = state;
     id = `${v.phase}${v.q?.n ?? ''}`; scene = v.phase === 'ready' ? 'question' : v.phase;
-    if (v.phase === 'reveal' && me) scene = me.ok ? 'right' : 'wrong';
+    if (v.phase === 'result') { const w = v.players.find((p) => p.id === v.q?.buzz); scene = !w ? 'question' : w.gain ? 'right' : 'wrong'; }
     html = v.phase === 'lobby' ? lobby(v) : v.phase === 'ready' ? ready(v) : v.phase === 'board' ? board(v) : v.phase === 'podium' ? podium(v) : question(v);
   }
   document.body.dataset.scene = scene;
@@ -208,9 +210,12 @@ function receive(v: View) {
   if (was && v.players.length > was.players.length && v.phase === 'lobby') sounds.join();
   if (!was || was.phase !== v.phase || was.q?.n !== v.q?.n) {
     if ($<HTMLDialogElement>('#share').open && v.phase !== 'lobby') $<HTMLDialogElement>('#share').close();
-    const me = v.players.find((p) => p.id === v.you?.id);
-    if (v.phase === 'ready') { myPick = null; if (was) sounds.ready(); }
-    if (v.phase === 'reveal') { (me && !me.ok ? sounds.wrong : sounds.right)(); $('#say').textContent = `The answer is ${v.q!.opts![v.q!.right!]}. ${me ? (me.ok ? `You got it, plus ${me.gain}.` : 'You missed it.') : ''}`; }
+    changed = performance.now();
+    const who = v.players.find((p) => p.id === v.q?.buzz), say = (t: string) => { $('#say').textContent = t; };
+    if (v.phase === 'ready' && was) sounds.ready();
+    if (v.phase === 'buzzed' && who) { sounds.buzz(); if (who.id === v.you?.id) navigator.vibrate?.(200); say(who.id === v.you?.id ? 'You buzzed first. Say your answer out loud.' : `${who.name} buzzed first.`); }
+    if (v.phase === 'judge') { sounds.show(); say(`The answer is ${v.q!.answer}.`); }
+    if (v.phase === 'result') { (who?.gain ? sounds.right : sounds.wrong)(); say(who ? `${who.name} ${who.gain ? `gets ${who.gain} points` : 'gets no points'}.` : `Nobody buzzed. The answer is ${v.q!.answer}.`); }
     if (v.phase === 'podium') { sounds.win(); confetti(); }
   }
   if (person !== null) drawPerson();
@@ -219,11 +224,11 @@ function receive(v: View) {
 
 let lastSec = -1;
 function clock() {
-  if (state?.phase !== 'question') return;
+  if (state?.phase !== 'question' && state?.phase !== 'judge') return;
   const left = Math.max(0, ends - performance.now()), sec = Math.ceil(left / 1000), c = $('.clock'), b = $('.bar i');
   if (c) { c.textContent = String(sec); c.classList.toggle('is-low', sec <= 5); }
-  if (b) b.style.transform = `scaleX(${left / (state.seconds * 1000)})`;
-  if (sec !== lastSec) { lastSec = sec; if (sec <= 5 && sec > 0) sounds.tick(); }
+  if (b) b.style.transform = `scaleX(${left / (state.phase === 'judge' ? 20_000 : state.seconds * 1000)})`;
+  if (sec !== lastSec) { lastSec = sec; if (state.phase === 'question' && sec <= 5 && sec > 0) sounds.tick(); }
 }
 setInterval(clock, 100);
 
@@ -284,12 +289,16 @@ document.addEventListener('click', async (e) => {
   else if (a === 'person') { person = v; drawPerson(); }
   else if (a === 'move') send({ t: 'move', id: person, v });
   else if (a === 'kick') send({ t: 'kick', id: person });
-  else if (a === 'pick') {
-    const q = state?.q;
-    if (state?.phase !== 'question' || !q || state.you?.pick != null || myPick?.n === q.n || ws?.readyState !== 1) return;
-    myPick = { n: q.n, i: v }; sounds.pick(); send({ t: 'pick', n: q.n, i: v }); draw();
+  else if (a === 'buzz') buzz();
+  else if (a === 'reveal' || a === 'vote') {
+    if (performance.now() - changed < 700 || !state?.q) return;
+    sounds.pick(); send(a === 'vote' ? { t: a, n: state.q.n, ok: v === 1 } : { t: a, n: state.q.n });
   } else send(b.dataset.v ? { t: a, v } : { t: a });
 });
+// Buzz on the press, not the release: a click only fires when the finger lifts. Space or Enter works on a keyboard.
+function buzz() { if (role === 'player' && state?.phase === 'question' && state.q) { $('.buzz')?.classList.add('is-down'); send({ t: 'buzz', n: state.q.n }); } }
+document.addEventListener('pointerdown', (e) => { if ((e.target as HTMLElement).closest('.buzz')) { wake(); buzz(); } });
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.repeat && state?.phase === 'question' && role === 'player' && !$('dialog[open]')) { e.preventDefault(); wake(); buzz(); } });
 $('#person').addEventListener('close', () => { person = null; });
 
 $('#share [data-qr]').innerHTML = qr();
