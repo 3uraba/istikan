@@ -14,6 +14,9 @@
   },
   // Accounts and progress. The Worker creates its tables on first use.
   "d1_databases": [{ "binding": "DB", "database_name": "istikan", "database_id": "04a41f4d-7480-4a09-b9a2-db28db436494" }],
+  // Party quiz (/party/): one room that holds the live game.
+  "durable_objects": { "bindings": [{ "name": "PARTY", "class_name": "PartyRoom" }] },
+  "migrations": [{ "tag": "party-1", "new_sqlite_classes": ["PartyRoom"] }],
   "ratelimits": [
     // Sign-in and delete-account attempts: 5 a minute per username.
     { "name": "LOGIN_LIMIT", "namespace_id": "4402", "simple": { "limit": 5, "period": 60 } },

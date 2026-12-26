@@ -1,0 +1,97 @@
+// The party quiz room: one Durable Object holds the one game and every device's WebSocket (/api/party).
+// Temporary feature. To remove it see "Party quiz" in CLAUDE.md.
+import { act, fresh, join, nextTick, offline, tick, view, type Game } from './party-game';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+declare const WebSocketPair: any;
+declare const WebSocketRequestResponsePair: any;
+interface Att { key?: string; tv?: boolean; n?: number; from?: number }
+const MAX_SOCKETS = 40;
+
+export class PartyRoom {
+  private g: Game = fresh();
+  constructor(private ctx: any) {
+    ctx.blockConcurrencyWhile(async () => { this.g = (await ctx.storage.get('game')) ?? fresh(); });
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+  }
+
+  async fetch(request: Request): Promise<Response> {
+    if (request.headers.get('upgrade')?.toLowerCase() !== 'websocket') return new Response('Expected a WebSocket.', { status: 426 });
+    if (this.ctx.getWebSockets().length >= MAX_SOCKETS) return new Response('Too many devices.', { status: 503 });
+    const { 0: client, 1: server } = new WebSocketPair();
+    this.ctx.acceptWebSocket(server);
+    server.serializeAttachment({});
+    return new Response(null, { status: 101, webSocket: client } as ResponseInit);
+  }
+
+  async webSocketMessage(ws: any, raw: string | ArrayBuffer) {
+    if (typeof raw !== 'string' || raw.length > 500) return;
+    const now = Date.now();
+    const att: Att = ws.deserializeAttachment() ?? {};
+    // At most 40 messages in 5 seconds from one device.
+    if (!att.from || now - att.from > 5000) { att.from = now; att.n = 0; }
+    att.n = (att.n ?? 0) + 1;
+    ws.serializeAttachment(att);
+    if (att.n > 40) return;
+    let m: Record<string, unknown>;
+    try { m = JSON.parse(raw); } catch { return; }
+    if (!m || typeof m !== 'object') return;
+
+    this.settle(now);
+    if (m.t === 'tv') ws.serializeAttachment({ ...att, key: undefined, tv: true });
+    else if (m.t === 'join') {
+      const key = String(m.key ?? '');
+      if (!/^[\w-]{16,64}$/.test(key)) return;
+      const r = join(this.g, key, m.name, m.av, now);
+      if (r.error) { this.send(ws, { t: 'out', why: r.error }); return; }
+      ws.serializeAttachment({ ...att, key, tv: false });
+    } else if (att.key) {
+      const { removed } = act(this.g, att.key, m, now);
+      if (removed) for (const s of this.ctx.getWebSockets()) {
+        const a: Att = s.deserializeAttachment() ?? {};
+        if (a.key === removed.key) { s.serializeAttachment({ ...a, key: undefined }); this.send(s, { t: 'out', why: m.t === 'kick' ? 'The host removed you from this game.' : '' }); }
+      }
+    } else return;
+    await this.sync(now);
+  }
+
+  async webSocketClose(ws: any, code: number) {
+    try { ws.close(code === 1006 || code === 1005 ? 1000 : code); } catch { /* already closed */ }
+    await this.gone(ws);
+  }
+  async webSocketError(ws: any) { await this.gone(ws); }
+
+  private async gone(ws: any) {
+    if (!(ws.deserializeAttachment() as Att | null)?.key) return;
+    const now = Date.now();
+    this.settle(now, ws);
+    await this.sync(now);
+  }
+
+  /** Marks players with no live socket as away, then does what is due. Checked against the real sockets every time,
+   *  because a restart (each deploy) drops sockets without a close event. */
+  private settle(now: number, closing?: any) {
+    const live = new Set(this.ctx.getWebSockets().filter((s: any) => s !== closing && s.readyState === 1).map((s: any) => s.deserializeAttachment()?.key));
+    for (const p of this.g.players) if (p.on && !live.has(p.key)) offline(this.g, p.key, now);
+    this.g = tick(this.g, now);
+  }
+
+  async alarm() {
+    const now = Date.now();
+    this.settle(now);
+    await this.sync(now);
+  }
+
+  private send(ws: any, data: unknown) { try { ws.send(JSON.stringify(data)); } catch { /* closing */ } }
+
+  /** Tells every device, saves the game, and sets the next alarm. */
+  private async sync(now: number) {
+    for (const ws of this.ctx.getWebSockets()) {
+      const a: Att = ws.deserializeAttachment() ?? {};
+      if (a.tv || a.key) this.send(ws, view(this.g, a.key ?? null, now));
+    }
+    await this.ctx.storage.put('game', this.g);
+    const at = nextTick(this.g);
+    if (at === null) await this.ctx.storage.deleteAlarm(); else await this.ctx.storage.setAlarm(Math.max(at, now + 1));
+  }
+}
