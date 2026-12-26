@@ -155,3 +155,9 @@ dialog::backdrop { background: rgb(26 20 35 / .65); } .stackb { display: grid; g
 .code { font: 400 2.6rem/1 var(--big); letter-spacing: .08em; } .code small { display: block; font: 800 .9rem var(--text); letter-spacing: 0; margin-bottom: .2rem; } .tv .code { font-size: 3.4rem; }
 .or { margin-top: .5rem; } .codein { display: flex; gap: .6rem; } .codein input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .2em; } .codein input::placeholder { color: #8d8794; }
 #share .qr { max-width: 14rem; } .lobby > .link, .win > .link { align-self: center; } [data-scene='podium'] .link { color: var(--paper); }
+.pads { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.pad { min-height: 72px; min-width: 0; display: flex; align-items: center; gap: .5rem; padding: .4rem .6rem; border: var(--line) solid var(--ink); border-radius: var(--r); background: var(--paper); box-shadow: var(--drop); font: 400 1.2rem/1.05 var(--big); text-align: left; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad .av { width: 2.8rem; } .pad span { min-width: 0; overflow-wrap: anywhere; } .pad.is-down, .pad:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+.pad.c-red { background: var(--red); } .pad.c-blue { background: #86b2ff; } .pad.c-green { background: var(--green); } .pad.c-sun { background: #ffe07d; }
+.ask:has(.pads) .qcard { flex: 1 1 7rem; min-height: 6.5rem; }
+#add { text-transform: none; letter-spacing: 0; }

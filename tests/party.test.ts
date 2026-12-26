@@ -88,6 +88,23 @@ describe('party quiz', () => {
     for (let r = 0; r < 2; r++) { act(g, 'k1', { t: 'start' }, 0); expect(g.asked).toHaveLength(15); expect(new Set(g.asked.map((q) => q.text)).size).toBe(15); expect(g.asked.every((q) => q.cat === CATS[2])).toBe(true); g.phase = 'lobby'; }
   });
 
+  it('runs a whole question on one phone', () => {
+    let g = fresh(); join(g, 'k1', 'Ann', 0, 0, true);
+    for (const name of ['Ben', 'Cat', '']) act(g, 'k1', { t: 'add', name, av: 1 }, 0);
+    expect(g.players.map((p) => p.name)).toEqual(['Ann', 'Ben', 'Cat']);
+    expect(join(g, 'k9', 'Zed', 0, 0, true).error).toMatch(/one phone/);
+    act(g, 'k1', { t: 'start' }, 0); g = tick(g, TIMES.ready);
+    act(g, 'k1', { t: 'buzz', n: 0, as: 2 }, 4000); act(g, 'k1', { t: 'said', n: 0 }, 4000);
+    act(g, 'k1', { t: 'buzz', n: 0, as: 3 }, 4500); act(g, 'k1', { t: 'said', n: 0 }, 4500);
+    expect(g.order).toEqual([2, 3]); expect(JSON.stringify(view(g, 'k1', 4500))).not.toContain('"answer"');
+    act(g, 'k1', { t: 'reveal', n: 0 }, 5000); expect(nextTick(g)).toBeNull();
+    act(g, 'k1', { t: 'vote', n: 0, id: 1 }, 5000); expect(g.phase).toBe('judge'); // Ann didn't answer
+    act(g, 'k1', { t: 'vote', n: 0, id: 3 }, 5000); expect(g.players.map((p) => p.score)).toEqual([0, 0, 100]);
+    for (const p of g.players) offline(g, p.key, 6000);
+    join(g, 'k1', 'Ann', 0, 7000); expect(g.players.every((p) => p.on)).toBe(true); // the phone was locked and came back
+    act(g, 'k1', { t: 'leave' }, 8000); expect(g.players).toHaveLength(0);
+  });
+
   it('starts clean when everyone has left mid-game', () => {
     let g = begin(2); g.open = true; act(g, 'k1', { t: 'leave' }, 4000); act(g, 'k2', { t: 'leave' }, 4000);
     g = tick(g, 4000); expect(g.phase).toBe('lobby'); expect(g.used).toHaveLength(5); expect(g.open).toBe(true);

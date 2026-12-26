@@ -16,6 +16,7 @@ export type Phase = 'lobby' | 'ready' | 'question' | 'buzzed' | 'steal' | 'judge
 export interface Player { id: number; key: string; name: string; av: number; team: number; score: number; gain: number; on: boolean; offAt: number }
 export interface Asked { cat: string; text: string; answer: string }
 export interface Game {
+  one: boolean; // one-phone mode: the host's phone holds every player (their keys are the host's key + '#' + a number)
   open: boolean; // a room exists from when someone creates it until it has been empty for a while
   phase: Phase; ends: number; began: number; host: number; nextId: number;
   rounds: number; seconds: number; teams: number; // teams: 0 = everyone for themselves, else 2 to 4
@@ -26,7 +27,7 @@ export interface Game {
   votes: Record<number, number>; // voter id -> the player they say got it, 0 = nobody
 }
 
-export const fresh = (used: number[] = []): Game => ({ open: false, phase: 'lobby', ends: 0, began: 0, host: 0, nextId: 1, rounds: 10, seconds: 15, teams: 0, players: [], asked: [], n: 0, used, emptyAt: 0, cats: [...CATS], order: [], buzz: 0, votes: {} });
+export const fresh = (used: number[] = []): Game => ({ open: false, one: false, phase: 'lobby', ends: 0, began: 0, host: 0, nextId: 1, rounds: 10, seconds: 15, teams: 0, players: [], asked: [], n: 0, used, emptyAt: 0, cats: [...CATS], order: [], buzz: 0, votes: {} });
 
 const shuffle = <T>(a: T[]) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 export const cleanName = (v: unknown) => [...String(v ?? '').normalize('NFC').replace(/[\p{C}\s]+/gu, ' ').trim()].slice(0, 12).join('').trim();
@@ -38,9 +39,14 @@ const smallestTeam = (g: Game) => {
   return sizes.indexOf(Math.min(...sizes));
 };
 
-export function join(g: Game, key: string, name: unknown, av: unknown, now: number): { player?: Player; error?: string } {
+/** The device a player is on. */
+export const deviceOf = (p: Player) => p.key.split('#')[0];
+
+export function join(g: Game, key: string, name: unknown, av: unknown, now: number, one = false): { player?: Player; error?: string } {
+  if (!g.players.length) g.one = one;
   const back = g.players.find((p) => p.key === key);
-  if (back) { back.on = true; back.offAt = 0; return { player: back }; }
+  if (back) { for (const p of g.players) if (deviceOf(p) === key) { p.on = true; p.offAt = 0; } return { player: back }; }
+  if (g.one && g.players.length && !g.players.some((p) => p.key === key.split('#')[0])) return { error: 'This room is playing on one phone, so nobody else can join it.' };
   // In the lobby, someone who has gone away gives up their place when it is needed.
   const away = g.phase === 'lobby' && g.players.length >= MAX_PLAYERS ? g.players.find((p) => !p.on) : undefined;
   if (away) drop(g, away.id);
@@ -110,7 +116,7 @@ function advance(g: Game, now: number) {
   if (g.phase === 'ready') { for (const p of g.players) p.gain = 0; g.buzz = 0; g.votes = {}; g.order = []; setPhase(g, 'question', now, g.seconds * 1000); }
   else if (g.phase === 'question') result(g, 0, now); // nobody buzzed
   else if (g.phase === 'buzzed') { g.buzz = 0; setPhase(g, 'steal', now, 0); }
-  else if (g.phase === 'steal') setPhase(g, 'judge', now, TIMES.judge);
+  else if (g.phase === 'steal') setPhase(g, 'judge', now, g.one ? 0 : TIMES.judge);
   else if (g.phase === 'judge') count(g, now, true);
   else if (g.phase === 'result') { if (g.n >= g.asked.length - 1) setPhase(g, 'podium', now, 0); else setPhase(g, 'board', now, TIMES.board); }
   else if (g.phase === 'board') { g.n++; setPhase(g, 'ready', now, TIMES.ready); }
@@ -128,8 +134,15 @@ function remove(g: Game, p: Player, now: number) {
 
 /** Applies one message from a player. Returns the removed player, if any. */
 export function act(g: Game, key: string, m: Record<string, unknown>, now: number): { removed?: Player } {
-  const me = g.players.find((p) => p.key === key);
-  if (!me) return {};
+  const owner = g.players.find((p) => p.key === key);
+  // On one phone, the message says whose pad was tapped.
+  const me = g.one && m.as !== undefined ? g.players.find((p) => p.id === m.as && deviceOf(p) === key) : owner;
+  if (!owner || !me) return {};
+  if (g.one && m.t === 'leave') { g.players = []; g.host = 0; return { removed: owner }; }
+  if (g.one && m.t === 'vote') { // one tap settles it, for anyone who answered
+    if (g.phase === 'judge' && m.n === g.n && (m.id === 0 || g.order.includes(Number(m.id)))) result(g, Number(m.id), now);
+    return {};
+  }
   if (m.t === 'buzz') {
     if (m.n === g.n && canBuzz(g, me) && (!g.ends || now <= g.ends)) { g.buzz = me.id; g.order.push(me.id); setPhase(g, 'buzzed', now, TIMES.say); }
     return {};
@@ -159,6 +172,7 @@ export function act(g: Game, key: string, m: Record<string, unknown>, now: numbe
     const next = CATS.filter((c, i) => g.cats.includes(c) !== (i === Number(m.v)));
     if (next.length) g.cats = next; // at least one stays on
   }
+  if (m.t === 'add' && g.one) join(g, `${key}#${g.nextId}`, m.name, m.av, now);
   if (m.t === 'shuffle' && g.teams) balance(g);
   if (m.t === 'move' && g.teams) {
     const p = g.players.find((x) => x.id === m.id);
@@ -175,7 +189,7 @@ export function tick(g: Game, now: number): Game {
     if (!g.emptyAt) g.emptyAt = now;
     if (now >= g.emptyAt + TIMES.empty) return fresh(); // closes the room
   } else g.emptyAt = 0;
-  if (g.phase === 'lobby') for (const p of g.players.filter((x) => !x.on && now >= x.offAt + TIMES.lobbyGone)) drop(g, p.id);
+  if (g.phase === 'lobby' && !g.one) for (const p of g.players.filter((x) => !x.on && now >= x.offAt + TIMES.lobbyGone)) drop(g, p.id);
   const host = g.players.find((p) => p.id === g.host);
   if ((!host || (!host.on && now >= host.offAt + TIMES.hostGone)) && g.players.some((p) => p.on)) passHost(g);
   if (g.ends && now >= g.ends) advance(g, now);
@@ -189,7 +203,7 @@ export function nextTick(g: Game): number | null {
   if (g.ends) t.push(g.ends);
   const anyone = g.players.some((p) => p.on);
   if (!anyone && g.emptyAt) t.push(g.emptyAt + TIMES.empty);
-  if (g.phase === 'lobby') for (const p of g.players) if (!p.on) t.push(p.offAt + TIMES.lobbyGone);
+  if (g.phase === 'lobby' && !g.one) for (const p of g.players) if (!p.on) t.push(p.offAt + TIMES.lobbyGone);
   const host = g.players.find((p) => p.id === g.host);
   if (anyone && host && !host.on) t.push(host.offAt + TIMES.hostGone);
   return t.length ? Math.min(...t) : null;
@@ -203,7 +217,7 @@ export function view(g: Game, key: string | null, now: number) {
   const open = g.phase === 'judge' || g.phase === 'result';
   const who = open ? judges(g) : [];
   return {
-    t: 'state', phase: g.phase, left: g.ends ? Math.max(0, g.ends - now) : 0, host: g.host, max: MAX_PLAYERS,
+    t: 'state', one: g.one, phase: g.phase, left: g.ends ? Math.max(0, g.ends - now) : 0, host: g.host, max: MAX_PLAYERS,
     rounds: g.rounds, seconds: g.seconds, teams: g.teams, cats: CATS.map((name) => ({ name, on: g.cats.includes(name) })),
     you: me ? { id: me.id, judge: g.phase === 'judge' && who.includes(me), vote: g.votes[me.id] ?? null, picks: g.phase === 'judge' ? g.order.filter((id) => mayPick(g, me, id)) : [], can: canBuzz(g, me) } : null,
     players: g.players.map((p) => ({ id: p.id, name: p.name, av: p.av, team: p.team, score: p.score, on: p.on, gain: p.gain })),

@@ -1,6 +1,6 @@
 // A party quiz room: one Durable Object per room code holds that game and its devices' WebSockets (/api/party?room=CODE).
 // Temporary feature. To remove it see "Party quiz" in CLAUDE.md.
-import { act, fresh, join, nextTick, offline, tick, view, type Game } from './party-game';
+import { act, deviceOf, fresh, join, nextTick, offline, tick, view, type Game } from './party-game';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const WebSocketPair: any;
@@ -52,7 +52,7 @@ export class PartyRoom {
     else if (m.t === 'join') {
       const key = String(m.key ?? '');
       if (!/^[\w-]{16,64}$/.test(key)) return;
-      const r = join(this.g, key, m.name, m.av, now);
+      const r = join(this.g, key, m.name, m.av, now, m.one === true);
       if (r.error) { this.send(ws, { t: 'out', why: r.error }); return; }
       ws.serializeAttachment({ ...att, key, tv: false });
     } else if (att.key) {
@@ -83,7 +83,7 @@ export class PartyRoom {
    *  because a restart (each deploy) drops sockets without a close event. */
   private settle(now: number, closing?: any) {
     const live = new Set(this.ctx.getWebSockets().filter((s: any) => s !== closing && s.readyState === 1).map((s: any) => s.deserializeAttachment()?.key));
-    for (const p of this.g.players) if (p.on && !live.has(p.key)) offline(this.g, p.key, now);
+    for (const p of this.g.players) if (p.on && !live.has(deviceOf(p))) offline(this.g, p.key, now);
     this.g = tick(this.g, now);
   }
 
