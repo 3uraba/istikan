@@ -61,6 +61,7 @@ export class PartyRoom {
       ws.serializeAttachment({ ...att, key, tv: false });
     } else if (att.key) {
       this.apply(att.key, m, now);
+      if (typeof m.mid === 'string') this.send(ws, { t: 'ack', mid: m.mid }); // this tap arrived
     } else return;
     await this.sync(now);
   }

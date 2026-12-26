@@ -43,7 +43,9 @@ let works = false; // whether this socket has delivered anything
 let gotState = 0, rev = 0, joined = false, posting = false;
 const offlineNote = (on: boolean) => { $('.net').hidden = !on; };
 
+const waiting = new Set<string>(); // taps the room hasn't confirmed yet
 function take(m: Record<string, any>) {
+  if (m.t === 'ack') { waiting.delete(m.mid); return; }
   if (role === 'none') return;
   if (m.t === 'out') { error = m.why; if (m.gone || !m.why) setRoom(''); stop(); return; }
   if (m.t !== 'state') return;
@@ -54,10 +56,11 @@ function take(m: Record<string, any>) {
 
 /** Sends a tap. If it isn't confirmed within a second, sends it again as a plain request; the room counts it once. */
 function send(m: Record<string, unknown>) {
-  const at = performance.now(), msg = { ...m, mid: newKey().slice(0, 12) };
-  if (ws?.readyState !== 1) { void post(msg); return; }
+  const mid = newKey().slice(0, 12), msg = { ...m, mid };
+  if (ws?.readyState !== 1 || !works) { void post(msg); return; }
+  waiting.add(mid);
   ws.send(JSON.stringify(msg));
-  setTimeout(() => { if (gotState < at && role !== 'none') { drop(); void post(msg); } }, 1000);
+  setTimeout(() => { if (waiting.delete(mid) && role !== 'none') { drop(); void post(msg); } }, 900);
 }
 /** Talks to the room without the socket: does a tap, or just fetches the latest state. */
 async function post(m?: Record<string, unknown>, again = 2): Promise<void> {
