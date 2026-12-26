@@ -84,6 +84,7 @@ export class PartyRoom {
   private settle(now: number, closing?: any) {
     const live = new Set(this.ctx.getWebSockets().filter((s: any) => s !== closing && s.readyState === 1).map((s: any) => s.deserializeAttachment()?.key));
     for (const p of this.g.players) if (p.on && !live.has(deviceOf(p))) offline(this.g, p.key, now);
+    this.g.ownerOn = live.has(this.g.owner);
     this.g = tick(this.g, now);
   }
 

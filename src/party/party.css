@@ -161,3 +161,4 @@ dialog::backdrop { background: rgb(26 20 35 / .65); } .stackb { display: grid; g
 .pad.c-red { background: var(--red); } .pad.c-blue { background: #86b2ff; } .pad.c-green { background: var(--green); } .pad.c-sun { background: #ffe07d; }
 .ask:has(.pads) .qcard { flex: 1 1 7rem; min-height: 6.5rem; }
 #add { text-transform: none; letter-spacing: 0; }
+.btn:disabled { opacity: .55; cursor: default; }

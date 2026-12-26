@@ -138,16 +138,16 @@ function lobby(v: View) {
   const crowd = v.teams
     ? `<div class="teams">${TEAMS.slice(0, v.teams).map((t, i) => `<section class="team c-${t.c}"><h2>${t.n}</h2><ul class="crowd">${v.players.filter((p) => p.team === i).map((p) => chip(v, p)).join('')}</ul></section>`).join('')}</div>`
     : `<ul class="crowd">${v.players.map((p) => chip(v, p)).join('')}</ul>`;
-  const add = v.one && boss && v.players.length < v.max ? `<form class="codein" data-add><input id="add" maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="Add a player" placeholder="Add a player" value="${esc(adding)}" /><button class="btn btn--sun">Add</button></form>` : '';
+  const add = v.one && boss && v.players.length < v.max ? `<form class="codein" data-add><input id="add" maxlength="12" autocomplete="off" enterkeyhint="done" aria-label="Add a player" placeholder="Add a player" value="${esc(adding)}" /><button class="btn btn--sun">Add</button></form>${v.players.length ? '' : '<p class="hint">You run the game from this phone. Add everyone who is playing, and yourself if you are too.</p>'}` : '';
   const panel = role === 'tv'
     ? v.one ? '<aside class="card invite"><h2>Playing on one phone</h2></aside>' : `<aside class="card invite"><h2>Scan to join</h2><div class="qr">${qr()}</div><p class="code"><small>Room code</small>${room}</p></aside>`
     : boss
-      ? `<aside class="card panel">${seg('Teams', 'teams', v.teams, [[0, 'Off'], [2, '2'], [3, '3'], [4, '4']])}${seg('Questions', 'rounds', v.rounds, [[5, '5'], [10, '10'], [15, '15']])}${seg('Seconds to buzz', 'seconds', v.seconds, [[10, '10'], [15, '15'], [20, '20']])}
+      ? `<aside class="card panel">${seg('Teams', 'teams', v.teams, [[0, 'Off'], [2, '2'], [3, '3'], [4, '4']])}${seg('Questions', 'rounds', v.rounds, [[5, '5'], [10, '10'], [15, '15']])}${v.one ? '' : seg('Seconds to buzz', 'seconds', v.seconds, [[10, '10'], [15, '15'], [20, '20']])}
         <fieldset class="cats"><legend>Categories</legend>${v.cats.map((c, i) => `<button data-act="cat" data-v="${i}" aria-pressed="${c.on}">${esc(c.name)}</button>`).join('')}</fieldset>
         <p class="hint">${v.teams ? 'Teams are shared out evenly. Tap a player to move them.' : 'Tap a player to remove them.'}</p>${v.teams ? '<button class="btn" data-act="shuffle">Shuffle teams</button>' : ''}</aside>`
       : '';
-  const foot = role === 'tv' ? `<p class="wait">${host ? `${esc(host.name)} starts the game` : 'The first player in is the host'}</p>`
-    : `<div class="dock">${boss ? `${v.one ? '' : '<button class="btn btn--sun" data-act="share">Invite with QR</button>'}<button class="btn btn--red btn--big" data-act="start">Start game</button>` : `<p class="wait">Waiting for ${esc(host?.name ?? 'the host')} to start</p><button class="btn btn--sun" data-act="share">Invite with QR</button>`}</div>`;
+  const foot = role === 'tv' ? `<p class="wait">${v.one ? 'Get ready' : host ? `${esc(host.name)} starts the game` : 'The first player in is the host'}</p>`
+    : `<div class="dock">${boss ? `${v.one ? '' : '<button class="btn btn--sun" data-act="share">Invite with QR</button>'}<button class="btn btn--red btn--big" data-act="start" ${v.players.length ? '' : 'disabled'}>Start game</button>` : `<p class="wait">Waiting for ${esc(host?.name ?? 'the host')} to start</p><button class="btn btn--sun" data-act="share">Invite with QR</button>`}</div>`;
   const out = role === 'player' ? '<button class="link" data-act="leave">Leave room</button>' : '';
   return `<section class="lobby"><div class="lobby__who"><h1 class="h1">Room ${room} <small>${v.players.length} of ${v.max}</small></h1>${crowd}${add}</div>${panel}${out}${foot}</section>`;
 }
@@ -157,7 +157,7 @@ const ready = (v: View) => `<section class="mid"><p class="tag">Question ${v.q!.
 /** Question, buzzed, judge and result share one layout: tags, the card (which gains the answer), then what to do now. */
 function question(v: View) {
   const q = v.q!, me = v.you, boss = me?.id === v.host, who = v.players.find((p) => p.id === q.buzz);
-  const pads = v.one && role === 'player'; // everyone shares this phone, so it shows a buzz pad each
+  const pads = v.one && role === 'player'; // one person runs it for everybody, so it asks them who was first
   const mine = !!who && who.id === me?.id && !pads;
   let body = '';
   const find = (id: number) => v.players.find((p) => p.id === id), nameOf = (id: number) => esc(find(id)?.name ?? '');
@@ -167,20 +167,20 @@ function question(v: View) {
   const padGrid = (ids: number[], act: string) => `<div class="pads">${ids.map((id) => `<button class="pad${v.teams ? ` c-${TEAMS[find(id)!.team].c}` : ''}" data-act="${act}" data-v="${id}">${avatar(find(id)!.av)}<span>${nameOf(id)}</span></button>`).join('')}</div>`;
   const waiting = v.players.filter((p) => !tried.includes(p.id)).map((p) => p.id);
   if (pads && v.phase === 'question') {
-    body = `<p class="sub">Tap your name to buzz</p>${padGrid(waiting, 'pad')}<button class="link" data-act="reveal">Nobody knows, show the answer</button>`;
+    body = `<p class="sub">Read it out, then tap whoever was first</p>${padGrid(waiting, 'pad')}<button class="link" data-act="reveal">Nobody knows, show the answer</button>`;
   } else if (pads && v.phase === 'steal') {
-    body = `<p class="call">${waiting.length ? 'Got a different answer?' : 'Everyone has answered'}</p>${waiting.length ? padGrid(waiting, 'pad') : faces}<button class="btn btn--red btn--big wide" data-act="reveal">Reveal the answer</button>`;
+    body = `<p class="call">${waiting.length ? 'Anyone with a different answer?' : 'Everyone has answered'}</p>${waiting.length ? padGrid(waiting, 'pad') : faces}<button class="btn btn--red btn--big wide" data-act="reveal">Reveal the answer</button>`;
   } else if (pads && v.phase === 'judge') {
     body = `<p class="call">Who got it right?</p>${padGrid(tried, 'vote')}<button class="btn btn--big wide" data-act="vote" data-v="0">Nobody</button>`;
   } else if (v.phase === 'question') {
-    body = role === 'tv' ? '<p class="call">Buzz on your phone</p>' : `${buzzer}${boss ? '<button class="link" data-act="reveal">Nobody knows, show the answer</button>' : ''}`;
+    body = role === 'tv' ? `<p class="call">${v.one ? 'Shout out if you know it' : 'Buzz on your phone'}</p>` : `${buzzer}${boss ? '<button class="link" data-act="reveal">Nobody knows, show the answer</button>' : ''}`;
   } else if (v.phase === 'buzzed' && who) {
-    body = `<div class="hero">${avatar(who.av)}<p class="call">${mine ? (tried.length > 1 ? 'Your go' : 'You buzzed first') : `${esc(who.name)} ${tried.length > 1 ? 'has another answer' : 'buzzed first'}`}</p><p class="sub">${mine || pads ? 'Say your answer out loud' : 'Listen to their answer'}</p></div>
+    body = `<div class="hero">${avatar(who.av)}<p class="call">${mine ? (tried.length > 1 ? 'Your go' : 'You buzzed first') : `${esc(who.name)} ${tried.length > 1 ? 'has another answer' : v.one ? 'was first' : 'buzzed first'}`}</p><p class="sub">${mine ? 'Say your answer out loud' : 'Listen to their answer'}</p></div>
       ${mine || boss ? `<button class="btn btn--sun btn--big wide" data-act="said">${mine ? "I've said it" : "They've said it"}</button>` : ''}`;
   } else if (v.phase === 'steal') {
     const left = v.players.some((p) => p.on && !tried.includes(p.id));
     body = `${faces}<p class="call">${!left ? 'Everyone has answered' : me && !me.can ? 'Your answer is in' : 'Got a different answer?'}</p>${me?.can ? buzzer : `<p class="sub">${left ? 'Anyone else can still buzz' : 'Time to find out'}</p>`}
-      ${boss ? '<button class="btn btn--big wide" data-act="reveal">Reveal the answer</button>' : `<p class="sub">${nameOf(v.host)} reveals the answer</p>`}`;
+      ${boss ? '<button class="btn btn--big wide" data-act="reveal">Reveal the answer</button>' : v.one ? '' : `<p class="sub">${nameOf(v.host)} reveals the answer</p>`}`;
   } else if (v.phase === 'judge') {
     const one = tried.length === 1 ? find(tried[0]) : undefined;
     const pick = (id: number, label: string, cls: string) => `<button class="btn btn--big ${cls}" data-act="vote" data-v="${id}" aria-pressed="${me?.vote === id}">${label}</button>`;
@@ -191,8 +191,8 @@ function question(v: View) {
     body = who ? `<div class="hero">${avatar(who.av)}<p class="call call--xl">+${num(who.gain)}</p><p class="sub">${mine ? 'Nice one' : `${esc(who.name)} got it`}</p></div>`
       : `<div class="hero">${faces}<p class="call">${tried.length ? 'No points' : 'Nobody buzzed'}</p>${tried.length ? '<p class="sub">Nobody got it</p>' : ''}</div>`;
   }
-  return `<section class="ask"><div class="ask__top"><p class="tag">${q.n + 1} of ${q.total}</p><p class="tag">${q.last ? 'Double points' : q.cat}</p>${v.phase === 'question' || v.phase === 'buzzed' ? '<p class="clock" aria-hidden="true"></p>' : ''}</div>
-    <div class="card qcard"><h1>${esc(q.text!)}</h1>${q.answer ? `<p class="answer"><small>Answer</small> ${esc(q.answer)}</p>` : ''}${v.phase !== 'result' && v.phase !== 'steal' && !(v.one && v.phase === 'judge') ? '<div class="bar"><i></i></div>' : ''}</div><div class="now">${body}</div>${next(v)}</section>`;
+  return `<section class="ask"><div class="ask__top"><p class="tag">${q.n + 1} of ${q.total}</p><p class="tag">${q.last ? 'Double points' : q.cat}</p>${(v.phase === 'question' && !v.one) || v.phase === 'buzzed' ? '<p class="clock" aria-hidden="true"></p>' : ''}</div>
+    <div class="card qcard"><h1>${esc(q.text!)}</h1>${q.answer ? `<p class="answer"><small>Answer</small> ${esc(q.answer)}</p>` : ''}${v.phase !== 'result' && v.phase !== 'steal' && !(v.one && v.phase !== 'buzzed') ? '<div class="bar"><i></i></div>' : ''}</div><div class="now">${body}</div>${next(v)}</section>`;
 }
 const next = (v: View) => (v.you?.id === v.host && (v.phase === 'result' || v.phase === 'board') ? '<button class="btn" data-act="next">Next</button>' : '');
 
@@ -270,7 +270,7 @@ function clock() {
   const left = Math.max(0, ends - performance.now()), sec = Math.ceil(left / 1000), c = $('.clock'), b = $('.bar i');
   if (c) { c.textContent = String(sec); c.classList.toggle('is-low', sec <= 5); }
   if (b) b.style.transform = `scaleX(${left / (state.phase === 'judge' ? 20_000 : state.phase === 'buzzed' ? 10_000 : state.seconds * 1000)})`;
-  if (sec !== lastSec) { lastSec = sec; if (state.phase !== 'judge' && sec <= 5 && sec > 0) sounds.tick(); }
+  if (sec !== lastSec) { lastSec = sec; if (state.phase !== 'judge' && state.left && sec <= 5 && sec > 0) sounds.tick(); }
 }
 setInterval(clock, 100);
 
@@ -315,11 +315,12 @@ document.addEventListener('submit', (e) => {
   if (!(e.target as HTMLElement).matches('[data-join]')) return;
   e.preventDefault(); wake();
   name = $<HTMLInputElement>('#name').value.trim();
+  const how = (e as SubmitEvent).submitter?.getAttribute('value');
+  if (how === 'one') { void create(true); return; } // whoever runs it adds the names next
   if (!name) { $('.err').textContent = 'Type a name first.'; $('#name').focus(); return; }
   store.set('party:name', name); store.set('party:av', String(av));
-  const how = (e as SubmitEvent).submitter?.getAttribute('value');
   if (room) { onePhone = false; enter('player'); return; }
-  if ((how === 'create' || how === 'one') && document.activeElement?.id !== 'code') { void create(how === 'one'); return; }
+  if (how === 'create' && document.activeElement?.id !== 'code') { void create(false); return; }
   if (needCode()) enter('player');
 });
 async function create(one: boolean) {
@@ -375,5 +376,5 @@ $('#share [data-act="send"]').hidden = !('share' in navigator);
 soundLabel();
 const back = sessionStorage.getItem('party:role');
 if (room && (query.has('tv') || back === `tv:${room}`)) enter('tv');
-else if (room && back === `player:${room}` && name) enter('player');
+else if (room && back === `player:${room}`) enter('player');
 else draw();
