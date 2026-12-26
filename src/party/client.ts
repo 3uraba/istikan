@@ -141,28 +141,31 @@ function question(v: View) {
   const q = v.q!, me = v.you, boss = me?.id === v.host, who = v.players.find((p) => p.id === q.buzz);
   const mine = !!who && who.id === me?.id;
   let body = '';
-  const nameOf = (id: number) => esc(v.players.find((p) => p.id === id)?.name ?? '');
-  const missed = q.outs?.length ? `<p class="tag tag--red">${q.outs.map(nameOf).filter(Boolean).join(', ')} got it wrong</p>` : '';
+  const find = (id: number) => v.players.find((p) => p.id === id), nameOf = (id: number) => esc(find(id)?.name ?? '');
+  const tried = q.order ?? [];
+  const faces = tried.length ? `<div class="faces">${tried.map((id) => avatar(find(id)?.av ?? 0)).join('')}</div>` : '';
+  const buzzer = '<button class="buzz" data-act="buzz" aria-label="Buzz"><span>Buzz</span></button>';
   if (v.phase === 'question') {
-    body = `${missed}${role === 'tv' ? `<p class="call">${missed ? 'Anyone else? Buzz on your phone' : 'Buzz on your phone'}</p>`
-      : me?.can ? '<button class="buzz" data-act="buzz" aria-label="Buzz"><span>Buzz</span></button>'
-        : `<p class="call">${me && q.outs?.includes(me.id) ? "You're out of this one" : "You've seen the answer"}</p><p class="sub">Someone else can buzz</p>`}${boss ? '<button class="link" data-act="reveal">Nobody knows, show the answer</button>' : ''}`;
+    body = role === 'tv' ? '<p class="call">Buzz on your phone</p>' : `${buzzer}${boss ? '<button class="link" data-act="reveal">Nobody knows, show the answer</button>' : ''}`;
   } else if (v.phase === 'buzzed' && who) {
-    const hero = (sub: string) => `<div class="hero">${avatar(who.av)}<p class="call">${mine ? 'You buzzed first' : `${esc(who.name)} buzzed first`}</p><p class="sub">${sub}</p></div>`;
-    body = me?.marks && mine ? `${hero('Say your answer out loud')}<button class="btn btn--red btn--big wide" data-act="mark" data-v="1">Reveal the answer</button>`
-      : me?.marks ? `<div class="hero hero--s">${avatar(who.av)}<p class="call">What did ${esc(who.name)} say?</p></div>
-        <p class="peek"><small>Only you can see this</small>${esc(q.peek ?? '')}</p>
-        <div class="votes"><button class="btn btn--big yes" data-act="mark" data-v="1">Right</button><button class="btn btn--big no" data-act="mark" data-v="0">Wrong</button></div>`
-        : hero(mine ? 'Say your answer out loud' : `${q.checker ? `${nameOf(q.checker)} is checking the answer` : 'Listen to their answer'}`);
-  } else if (v.phase === 'judge' && who) {
-    const tally = `<p class="sub">${q.voted} of ${q.voters} voted</p>`;
-    body = `<div class="hero hero--s">${avatar(who.av)}<p class="call">${me?.judge ? (mine ? 'Did you get it right?' : `Did ${esc(who.name)} get it right?`) : mine ? 'The others are deciding' : `Did ${esc(who.name)} get it right?`}</p></div>
-      ${me?.judge ? `<div class="votes"><button class="btn btn--big yes" data-act="vote" data-v="1" aria-pressed="${me.vote === true}">Got it</button><button class="btn btn--big no" data-act="vote" data-v="0" aria-pressed="${me.vote === false}">Missed it</button></div>` : ''}${tally}`;
+    body = `<div class="hero">${avatar(who.av)}<p class="call">${mine ? (tried.length > 1 ? 'Your go' : 'You buzzed first') : `${esc(who.name)} ${tried.length > 1 ? 'has another answer' : 'buzzed first'}`}</p><p class="sub">${mine ? 'Say your answer out loud' : 'Listen to their answer'}</p></div>
+      ${mine || boss ? `<button class="btn btn--sun btn--big wide" data-act="said">${mine ? "I've said it" : "They've said it"}</button>` : ''}`;
+  } else if (v.phase === 'steal') {
+    const left = v.players.some((p) => p.on && !tried.includes(p.id));
+    body = `${faces}<p class="call">${!left ? 'Everyone has answered' : me && !me.can ? 'Your answer is in' : 'Got a different answer?'}</p>${me?.can ? buzzer : `<p class="sub">${left ? 'Anyone else can still buzz' : 'Time to find out'}</p>`}
+      ${boss ? '<button class="btn btn--big wide" data-act="reveal">Reveal the answer</button>' : `<p class="sub">${nameOf(v.host)} reveals the answer</p>`}`;
+  } else if (v.phase === 'judge') {
+    const one = tried.length === 1 ? find(tried[0]) : undefined;
+    const pick = (id: number, label: string, cls: string) => `<button class="btn btn--big ${cls}" data-act="vote" data-v="${id}" aria-pressed="${me?.vote === id}">${label}</button>`;
+    body = `${one ? `<div class="hero hero--s">${avatar(one.av)}</div>` : faces}<p class="call">${one ? (one.id === me?.id && !me.judge ? 'The others are deciding' : `Did ${one.id === me?.id ? 'you' : esc(one.name)} get it right?`) : 'Who got it right?'}</p>
+      ${me?.judge ? (one ? `<div class="votes">${pick(one.id, 'Got it', 'yes')}${pick(0, 'Missed it', 'no')}</div>` : `<div class="votes votes--who">${me.picks.map((id) => pick(id, `${avatar(find(id)?.av ?? 0)}<span>${nameOf(id)}</span>`, 'who')).join('')}${pick(0, me.picks.length < tried.length ? 'None of them' : 'Nobody', 'no')}</div>`) : ''}
+      <p class="sub">${q.voted} of ${q.voters} voted</p>`;
   } else {
-    body = who ? `<div class="hero">${avatar(who.av)}<p class="call call--xl">${who.gain ? `+${num(who.gain)}` : 'No points'}</p><p class="sub">${mine ? (who.gain ? 'Nice one' : 'Not this time') : `${esc(who.name)} ${who.gain ? 'got it' : 'missed it'}`}</p></div>` : '<div class="hero"><p class="call">Nobody buzzed</p></div>';
+    body = who ? `<div class="hero">${avatar(who.av)}<p class="call call--xl">+${num(who.gain)}</p><p class="sub">${mine ? 'Nice one' : `${esc(who.name)} got it`}</p></div>`
+      : `<div class="hero">${faces}<p class="call">${tried.length ? 'No points' : 'Nobody buzzed'}</p>${tried.length ? '<p class="sub">Nobody got it</p>' : ''}</div>`;
   }
   return `<section class="ask"><div class="ask__top"><p class="tag">${q.n + 1} of ${q.total}</p><p class="tag">${q.last ? 'Double points' : q.cat}</p>${v.phase === 'question' || v.phase === 'buzzed' ? '<p class="clock" aria-hidden="true"></p>' : ''}</div>
-    <div class="card qcard"><h1>${esc(q.text!)}</h1>${q.answer ? `<p class="answer"><small>Answer</small> ${esc(q.answer)}</p>` : ''}${v.phase !== 'result' ? '<div class="bar"><i></i></div>' : ''}</div><div class="now">${body}</div>${next(v)}</section>`;
+    <div class="card qcard"><h1>${esc(q.text!)}</h1>${q.answer ? `<p class="answer"><small>Answer</small> ${esc(q.answer)}</p>` : ''}${v.phase !== 'result' && v.phase !== 'steal' ? '<div class="bar"><i></i></div>' : ''}</div><div class="now">${body}</div>${next(v)}</section>`;
 }
 const next = (v: View) => (v.you?.id === v.host && (v.phase === 'result' || v.phase === 'board') ? '<button class="btn" data-act="next">Next</button>' : '');
 
@@ -196,8 +199,8 @@ function draw() {
   else if (!state) { html = '<section class="mid"><p class="huge">Joining</p></section>'; id = 'wait'; }
   else {
     const v = state;
-    id = `${v.phase}${v.q?.n ?? ''}${v.q?.outs?.length ?? ''}`; scene = v.phase === 'ready' ? 'question' : v.phase;
-    if (v.phase === 'result') { const w = v.players.find((p) => p.id === v.q?.buzz); scene = !w ? 'question' : w.gain ? 'right' : 'wrong'; }
+    id = `${v.phase}${v.q?.n ?? ''}${v.q?.order?.length ?? ''}`; scene = v.phase === 'ready' ? 'question' : v.phase;
+    if (v.phase === 'result') scene = v.q?.buzz ? 'right' : v.q?.order?.length ? 'wrong' : 'question';
     html = v.phase === 'lobby' ? lobby(v) : v.phase === 'ready' ? ready(v) : v.phase === 'board' ? board(v) : v.phase === 'podium' ? podium(v) : question(v);
   }
   document.body.dataset.scene = scene;
@@ -222,9 +225,9 @@ function receive(v: View) {
     const who = v.players.find((p) => p.id === v.q?.buzz), say = (t: string) => { $('#say').textContent = t; };
     if (v.phase === 'ready' && was) sounds.ready();
     if (v.phase === 'buzzed' && who) { sounds.buzz(); if (who.id === v.you?.id) navigator.vibrate?.(200); say(who.id === v.you?.id ? 'You buzzed first. Say your answer out loud.' : `${who.name} buzzed first.`); }
-    if (v.phase === 'question' && was?.phase === 'buzzed') { sounds.wrong(); say(v.you?.can ? 'Wrong. The buzzers are open again.' : 'Wrong. Someone else can try.'); }
+    if (v.phase === 'steal') say(v.you?.can ? 'Got a different answer? You can buzz.' : 'Waiting for the reveal.');
     if (v.phase === 'judge') { sounds.show(); say(`The answer is ${v.q!.answer}.`); }
-    if (v.phase === 'result') { (who?.gain ? sounds.right : sounds.wrong)(); say(who ? `${who.name} ${who.gain ? `gets ${who.gain} points` : 'gets no points'}.` : `Nobody buzzed. The answer is ${v.q!.answer}.`); }
+    if (v.phase === 'result') { (who?.gain ? sounds.right : sounds.wrong)(); say(who ? `${who.name} gets ${who.gain} points.` : `Nobody got it. The answer is ${v.q!.answer}.`); }
     if (v.phase === 'podium') { sounds.win(); confetti(); }
   }
   if (person !== null) drawPerson();
@@ -299,15 +302,15 @@ document.addEventListener('click', async (e) => {
   else if (a === 'move') send({ t: 'move', id: person, v });
   else if (a === 'kick') send({ t: 'kick', id: person });
   else if (a === 'buzz') buzz();
-  else if (a === 'reveal' || a === 'vote' || a === 'mark') {
+  else if (a === 'reveal' || a === 'vote' || a === 'said') {
     if (performance.now() - changed < 700 || !state?.q) return;
-    sounds.pick(); send(a !== 'reveal' ? { t: a, n: state.q.n, ok: v === 1 } : { t: a, n: state.q.n });
+    sounds.pick(); send(a === 'vote' ? { t: a, n: state.q.n, id: v } : { t: a, n: state.q.n });
   } else send(b.dataset.v ? { t: a, v } : { t: a });
 });
 // Buzz on the press, not the release: a click only fires when the finger lifts. Space or Enter works on a keyboard.
-function buzz() { if (role === 'player' && state?.phase === 'question' && state.q) { $('.buzz')?.classList.add('is-down'); send({ t: 'buzz', n: state.q.n }); } }
+function buzz() { if (role === 'player' && state?.you?.can && state.q) { $('.buzz')?.classList.add('is-down'); send({ t: 'buzz', n: state.q.n }); } }
 document.addEventListener('pointerdown', (e) => { if ((e.target as HTMLElement).closest('.buzz')) { wake(); buzz(); } });
-document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.repeat && state?.phase === 'question' && role === 'player' && !$('dialog[open]')) { e.preventDefault(); wake(); buzz(); } });
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.repeat && state?.you?.can && role === 'player' && !$('dialog[open]')) { e.preventDefault(); wake(); buzz(); } });
 $('#person').addEventListener('close', () => { person = null; });
 
 $('#share [data-qr]').innerHTML = qr();

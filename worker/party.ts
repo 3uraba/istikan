@@ -12,7 +12,7 @@ export class PartyRoom {
   private g: Game = fresh();
   constructor(private ctx: any) {
     // fresh() fills in fields added since the game was saved.
-    ctx.blockConcurrencyWhile(async () => { this.g = { ...fresh(), ...(await ctx.storage.get('buzzer-game')) }; if (await ctx.storage.get('game')) await ctx.storage.delete('game'); });
+    ctx.blockConcurrencyWhile(async () => { this.g = { ...fresh(), ...(await ctx.storage.get('steal-game')) }; for (const old of ['game', 'buzzer-game']) if (await ctx.storage.get(old)) await ctx.storage.delete(old); });
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
@@ -92,7 +92,7 @@ export class PartyRoom {
       const a: Att = ws.deserializeAttachment() ?? {};
       if (a.tv || a.key) this.send(ws, view(this.g, a.key ?? null, now));
     }
-    await this.ctx.storage.put('buzzer-game', this.g);
+    await this.ctx.storage.put('steal-game', this.g);
     const at = nextTick(this.g);
     if (at === null) await this.ctx.storage.deleteAlarm(); else await this.ctx.storage.setAlarm(Math.max(at, now + 1));
   }

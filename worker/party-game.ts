@@ -1,8 +1,8 @@
 // Rules for the party quiz: a plain state object and functions that change it. No Cloudflare code here, so it is easy to test.
-// Flow: lobby -> (ready -> question -> buzzed -> judge -> result -> board) x rounds -> podium -> lobby.
-// question: first to buzz answers. buzzed: they say it out loud and one other player, the checker, privately sees the answer.
-// Checker says wrong: back to question for whoever is left, answer still hidden. Right: judge, where it is revealed and
-// everyone but the answerer votes. The checker has seen the answer, so they can't buzz again on that question.
+// Flow: lobby -> (ready -> question -> buzzed -> steal -> judge -> result -> board) x rounds -> podium -> lobby.
+// question: first to buzz answers. buzzed: they say it out loud. steal: anyone with a different answer can buzz too (back to
+// buzzed), until the host reveals. judge: everyone sees the answer at the same moment and votes on who got it.
+// Nobody, the host included, is ever sent the answer before the reveal.
 import { QUESTIONS } from './party-questions';
 
 export const MAX_PLAYERS = 10;
@@ -12,18 +12,20 @@ export const CATS = [...new Set(QUESTIONS.map((q) => q.cat))];
 export const ROUNDS = [5, 10, 15];
 export const SECONDS = [10, 15, 20];
 
-export type Phase = 'lobby' | 'ready' | 'question' | 'buzzed' | 'judge' | 'result' | 'board' | 'podium';
+export type Phase = 'lobby' | 'ready' | 'question' | 'buzzed' | 'steal' | 'judge' | 'result' | 'board' | 'podium';
 export interface Player { id: number; key: string; name: string; av: number; team: number; score: number; gain: number; on: boolean; offAt: number }
 export interface Asked { cat: string; text: string; answer: string }
 export interface Game {
   phase: Phase; ends: number; began: number; host: number; nextId: number;
   rounds: number; seconds: number; teams: number; // teams: 0 = everyone for themselves, else 2 to 4
   players: Player[]; asked: Asked[]; n: number; used: number[]; emptyAt: number;
-  cats: string[]; checker: number; outs: number[]; // checker: who has seen the answer (0 = nobody). outs: who got this one wrong
-  buzz: number; votes: Record<number, boolean>; // buzz: id of whoever pressed first, 0 = nobody. votes: by player id
+  cats: string[];
+  order: number[]; // who has answered this question, earliest first
+  buzz: number; // who is answering now; in result, who won it. 0 = nobody
+  votes: Record<number, number>; // voter id -> the player they say got it, 0 = nobody
 }
 
-export const fresh = (used: number[] = []): Game => ({ phase: 'lobby', ends: 0, began: 0, host: 0, nextId: 1, rounds: 10, seconds: 15, teams: 0, players: [], asked: [], n: 0, used, emptyAt: 0, cats: [...CATS], checker: 0, outs: [], buzz: 0, votes: {} });
+export const fresh = (used: number[] = []): Game => ({ phase: 'lobby', ends: 0, began: 0, host: 0, nextId: 1, rounds: 10, seconds: 15, teams: 0, players: [], asked: [], n: 0, used, emptyAt: 0, cats: [...CATS], order: [], buzz: 0, votes: {} });
 
 const shuffle = <T>(a: T[]) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 export const cleanName = (v: unknown) => [...String(v ?? '').normalize('NFC').replace(/[\p{C}\s]+/gu, ' ').trim()].slice(0, 12).join('').trim();
@@ -80,53 +82,47 @@ function start(g: Game, now: number) {
   setPhase(g, 'ready', now, TIMES.ready);
 }
 
-/** Who decides: everyone here except the person who answered. Someone playing alone decides for themselves. */
-export const judges = (g: Game) => { const others = g.players.filter((p) => p.on && p.id !== g.buzz); return others.length ? others : g.players.filter((p) => p.on); };
+/** Who may press the buzzer now: anyone who hasn't answered this question yet. */
+export const canBuzz = (g: Game, p: Player) => p.on && (g.phase === 'question' || g.phase === 'steal') && !g.order.includes(p.id);
 
-function result(g: Game, right: boolean, now: number) {
-  const p = g.players.find((x) => x.id === g.buzz);
-  if (p && right) { p.gain = POINTS * (g.n === g.asked.length - 1 ? 2 : 1); p.score += p.gain; }
+/** Who votes: everyone here, except someone who was the only one to answer. A person playing alone decides for themselves. */
+export const judges = (g: Game) => { const here = g.players.filter((p) => p.on); return here.length > 1 && g.order.length === 1 ? here.filter((p) => p.id !== g.order[0]) : here; };
+/** Who this player may vote for: anyone who answered, but not themselves unless they are alone. */
+const mayPick = (g: Game, me: Player, id: number) => id === 0 || (g.order.includes(id) && (id !== me.id || judges(g).length === 1));
+
+function result(g: Game, winner: number, now: number) {
+  const p = g.players.find((x) => x.id === winner);
+  g.buzz = p?.id ?? 0;
+  if (p) { p.gain = POINTS * (g.n === g.asked.length - 1 ? 2 : 1); p.score += p.gain; }
   setPhase(g, 'result', now, TIMES.result);
 }
 
-/** Who may still press the buzzer on this question. */
-export const canBuzz = (g: Game, p: Player) => p.on && !g.outs.includes(p.id) && p.id !== g.checker;
-
-/** Makes sure someone who is here, and isn't answering, can check the answer: the same person all question if possible,
- *  then someone already out, then the host, then anyone. 0 when the answerer is alone. */
-function pickChecker(g: Game) {
-  const here = g.players.filter((p) => p.on && p.id !== g.buzz);
-  if (!here.some((p) => p.id === g.checker)) g.checker = (here.find((p) => g.outs.includes(p.id)) ?? here.find((p) => p.id === g.host) ?? here[0])?.id ?? 0;
-}
-
-/** A wrong answer: reopen the buzzers for whoever is left, or end the question if nobody is. */
-function wrong(g: Game, now: number) {
-  if (g.buzz) g.outs.push(g.buzz);
-  if (g.players.some((p) => canBuzz(g, p))) { g.buzz = 0; setPhase(g, 'question', now, g.seconds * 1000); } else result(g, false, now);
-}
-
-/** Ends the vote once more than half agree or everyone has voted (a tie counts as right), or when time is up. */
+/** Ends the vote once more than half agree, everyone has voted, or time is up. Ties go to the earliest buzz, then to nobody. */
 function count(g: Game, now: number, timeUp = false) {
   const who = judges(g), votes = who.map((p) => g.votes[p.id]).filter((v) => v !== undefined);
-  const yes = votes.filter(Boolean).length, no = votes.length - yes;
-  if (timeUp || votes.length === who.length || yes > who.length / 2 || no > who.length / 2) result(g, yes > 0 && yes >= no, now);
+  const tally = [...g.order, 0].map((id) => ({ id, n: votes.filter((v) => v === id).length }));
+  const best = tally.reduce((a, b) => (b.n > a.n ? b : a));
+  if (timeUp || votes.length === who.length || best.n > who.length / 2) result(g, best.n ? best.id : 0, now);
 }
 
 function advance(g: Game, now: number) {
-  if (g.phase === 'ready') { for (const p of g.players) p.gain = 0; g.buzz = 0; g.votes = {}; g.outs = []; g.checker = 0; setPhase(g, 'question', now, g.seconds * 1000); }
-  else if (g.phase === 'question') result(g, false, now); // nobody buzzed
-  else if (g.phase === 'buzzed') setPhase(g, 'judge', now, TIMES.judge);
+  if (g.phase === 'ready') { for (const p of g.players) p.gain = 0; g.buzz = 0; g.votes = {}; g.order = []; setPhase(g, 'question', now, g.seconds * 1000); }
+  else if (g.phase === 'question') result(g, 0, now); // nobody buzzed
+  else if (g.phase === 'buzzed') { g.buzz = 0; setPhase(g, 'steal', now, 0); }
+  else if (g.phase === 'steal') setPhase(g, 'judge', now, TIMES.judge);
   else if (g.phase === 'judge') count(g, now, true);
   else if (g.phase === 'result') { if (g.n >= g.asked.length - 1) setPhase(g, 'podium', now, 0); else setPhase(g, 'board', now, TIMES.board); }
   else if (g.phase === 'board') { g.n++; setPhase(g, 'ready', now, TIMES.ready); }
 }
 
-/** Takes a player out for good. If they were the one answering, the question ends. */
+/** Takes a player out for good, along with their answer and any votes for it. */
 function remove(g: Game, p: Player, now: number) {
   drop(g, p.id);
-  if (p.id !== g.buzz) return;
-  g.buzz = 0;
-  if (g.phase === 'buzzed') wrong(g, now); else if (g.phase === 'judge') result(g, false, now);
+  g.order = g.order.filter((id) => id !== p.id);
+  for (const [voter, id] of Object.entries(g.votes)) if (id === p.id || Number(voter) === p.id) delete g.votes[Number(voter)];
+  if (g.phase === 'buzzed' && g.buzz === p.id) advance(g, now);
+  if (g.phase === 'steal' && !g.order.length) setPhase(g, 'question', now, g.seconds * 1000);
+  if (g.phase === 'judge' && !g.order.length) result(g, 0, now);
 }
 
 /** Applies one message from a player. Returns the removed player, if any. */
@@ -134,20 +130,20 @@ export function act(g: Game, key: string, m: Record<string, unknown>, now: numbe
   const me = g.players.find((p) => p.key === key);
   if (!me) return {};
   if (m.t === 'buzz') {
-    if (g.phase === 'question' && m.n === g.n && now <= g.ends && canBuzz(g, me)) { g.buzz = me.id; pickChecker(g); setPhase(g, 'buzzed', now, 0); }
+    if (m.n === g.n && canBuzz(g, me) && (!g.ends || now <= g.ends)) { g.buzz = me.id; g.order.push(me.id); setPhase(g, 'buzzed', now, TIMES.say); }
+    return {};
+  }
+  if (m.t === 'said') { // the answerer has finished before the countdown; the host can move on too
+    if (g.phase === 'buzzed' && m.n === g.n && (me.id === g.buzz || me.id === g.host)) advance(g, now);
     return {};
   }
   if (m.t === 'vote') {
-    if (g.phase === 'judge' && m.n === g.n && typeof m.ok === 'boolean' && judges(g).includes(me)) { g.votes[me.id] = m.ok; count(g, now); }
-    return {};
-  }
-  if (m.t === 'mark') {
-    if (g.phase === 'buzzed' && m.n === g.n && typeof m.ok === 'boolean' && me.id === (g.checker || g.buzz)) { if (m.ok) advance(g, now); else wrong(g, now); }
+    if (g.phase === 'judge' && m.n === g.n && typeof m.id === 'number' && judges(g).includes(me) && mayPick(g, me, m.id)) { g.votes[me.id] = m.id; count(g, now); }
     return {};
   }
   if (m.t === 'leave') { remove(g, me, now); return { removed: me }; }
   if (me.id !== g.host) return {};
-  if (m.t === 'reveal' && m.n === g.n && g.phase === 'question') advance(g, now); // nobody knows it
+  if (m.t === 'reveal' && m.n === g.n && (g.phase === 'steal' || g.phase === 'question')) advance(g, now);
   if (m.t === 'next' && (g.phase === 'result' || g.phase === 'board')) advance(g, now);
   if (m.t === 'again' && g.phase === 'podium') { setPhase(g, 'lobby', now, 0); for (const p of g.players) if (!p.on) p.offAt = now; }
   if (m.t === 'kick') {
@@ -181,9 +177,7 @@ export function tick(g: Game, now: number): Game {
   if (g.phase === 'lobby') for (const p of g.players.filter((x) => !x.on && now >= x.offAt + TIMES.lobbyGone)) drop(g, p.id);
   const host = g.players.find((p) => p.id === g.host);
   if ((!host || (!host.on && now >= host.offAt + TIMES.hostGone)) && g.players.some((p) => p.on)) passHost(g);
-  if (g.phase === 'buzzed') pickChecker(g); // the checker may have gone
   if (g.ends && now >= g.ends) advance(g, now);
-  else if (g.phase === 'question' && !g.players.some((p) => canBuzz(g, p)) && g.players.some((p) => p.on)) { g.buzz = 0; result(g, false, now); }
   else if (g.phase === 'judge' && Object.keys(g.votes).length) count(g, now); // a voter may have dropped out
   return g;
 }
@@ -200,22 +194,21 @@ export function nextTick(g: Game): number | null {
   return t.length ? Math.min(...t) : null;
 }
 
-/** What one device may see. The answer is only sent once it has been revealed, except to the checker. */
+/** What one device may see. The answer is sent to nobody, the host included, until it is revealed to all. */
 export function view(g: Game, key: string | null, now: number) {
   const q = g.asked[g.n];
   const me = key ? g.players.find((p) => p.key === key) : undefined;
-  const live = g.phase === 'question' || g.phase === 'buzzed' || g.phase === 'judge' || g.phase === 'result';
+  const live = g.phase === 'question' || g.phase === 'buzzed' || g.phase === 'steal' || g.phase === 'judge' || g.phase === 'result';
   const open = g.phase === 'judge' || g.phase === 'result';
   const who = open ? judges(g) : [];
   return {
-    t: 'state', phase: g.phase, left: Math.max(0, (g.phase === 'buzzed' ? g.began + TIMES.say : g.ends) - now), host: g.host, max: MAX_PLAYERS,
+    t: 'state', phase: g.phase, left: g.ends ? Math.max(0, g.ends - now) : 0, host: g.host, max: MAX_PLAYERS,
     rounds: g.rounds, seconds: g.seconds, teams: g.teams, cats: CATS.map((name) => ({ name, on: g.cats.includes(name) })),
-    you: me ? { id: me.id, judge: g.phase === 'judge' && who.includes(me), vote: g.votes[me.id] ?? null, marks: g.phase === 'buzzed' && me.id === (g.checker || g.buzz), can: canBuzz(g, me) } : null,
+    you: me ? { id: me.id, judge: g.phase === 'judge' && who.includes(me), vote: g.votes[me.id] ?? null, picks: g.phase === 'judge' ? g.order.filter((id) => mayPick(g, me, id)) : [], can: canBuzz(g, me) } : null,
     players: g.players.map((p) => ({ id: p.id, name: p.name, av: p.av, team: p.team, score: p.score, on: p.on, gain: p.gain })),
     q: g.phase !== 'lobby' && q ? {
       n: g.n, total: g.asked.length, cat: q.cat, last: g.n === g.asked.length - 1,
-      ...(live ? { text: q.text, buzz: g.buzz, checker: g.checker, outs: g.outs } : {}),
-      ...(g.phase === 'buzzed' && me && me.id === g.checker ? { peek: q.answer } : {}),
+      ...(live ? { text: q.text, buzz: g.buzz, order: g.order } : {}),
       ...(open ? { answer: q.answer, voted: who.filter((p) => g.votes[p.id] !== undefined).length, voters: who.length } : {}),
     } : null,
   };
