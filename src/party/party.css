@@ -152,3 +152,6 @@ dialog::backdrop { background: rgb(26 20 35 / .65); } .stackb { display: grid; g
 .votes--who .btn { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .4rem .7rem; font-size: 1.1rem; } .votes--who .av { width: 2.4rem; } .votes--who span { min-width: 0; overflow-wrap: anywhere; } .votes--who .who { background: var(--paper); } .votes--who [aria-pressed='true'] { outline: 5px solid var(--ink); }
 [data-scene='steal'] .buzz { width: min(12rem, 52vw, 30dvh); font-size: 2.7rem; }
 .now .faces .av { width: 3rem; }
+.code { font: 400 2.6rem/1 var(--big); letter-spacing: .08em; } .code small { display: block; font: 800 .9rem var(--text); letter-spacing: 0; margin-bottom: .2rem; } .tv .code { font-size: 3.4rem; }
+.or { margin-top: .5rem; } .codein { display: flex; gap: .6rem; } .codein input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .2em; } .codein input::placeholder { color: #8d8794; }
+#share .qr { max-width: 14rem; } .lobby > .link, .win > .link { align-self: center; } [data-scene='podium'] .link { color: var(--paper); }

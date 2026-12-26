@@ -1,4 +1,4 @@
-// The party quiz room: one Durable Object holds the one game and every device's WebSocket (/api/party).
+// A party quiz room: one Durable Object per room code holds that game and its devices' WebSockets (/api/party?room=CODE).
 // Temporary feature. To remove it see "Party quiz" in CLAUDE.md.
 import { act, fresh, join, nextTick, offline, tick, view, type Game } from './party-game';
 
@@ -12,11 +12,19 @@ export class PartyRoom {
   private g: Game = fresh();
   constructor(private ctx: any) {
     // fresh() fills in fields added since the game was saved.
-    ctx.blockConcurrencyWhile(async () => { this.g = { ...fresh(), ...(await ctx.storage.get('steal-game')) }; for (const old of ['game', 'buzzer-game']) if (await ctx.storage.get(old)) await ctx.storage.delete(old); });
+    ctx.blockConcurrencyWhile(async () => { this.g = { ...fresh(), ...(await ctx.storage.get('room')) }; });
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
   async fetch(request: Request): Promise<Response> {
+    if (request.method === 'POST') { // from the Worker only: open this room if its code is free
+      if (this.g.open) return new Response('Taken.', { status: 409 });
+      this.g = { ...fresh(), open: true };
+      const now = Date.now();
+      this.settle(now);
+      await this.sync(now);
+      return new Response('Open.');
+    }
     if (request.headers.get('upgrade')?.toLowerCase() !== 'websocket') return new Response('Expected a WebSocket.', { status: 426 });
     if (this.ctx.getWebSockets().length >= MAX_SOCKETS) return new Response('Too many devices.', { status: 503 });
     const { 0: client, 1: server } = new WebSocketPair();
@@ -39,6 +47,7 @@ export class PartyRoom {
     if (!m || typeof m !== 'object') return;
 
     this.settle(now);
+    if (!this.g.open && (m.t === 'tv' || m.t === 'join')) { this.send(ws, { t: 'out', why: 'No room with that code. It may have closed.', gone: true }); return; }
     if (m.t === 'tv') ws.serializeAttachment({ ...att, key: undefined, tv: true });
     else if (m.t === 'join') {
       const key = String(m.key ?? '');
@@ -88,11 +97,17 @@ export class PartyRoom {
 
   /** Tells every device, saves the game, and sets the next alarm. */
   private async sync(now: number) {
+    if (!this.g.open) { // closed: forget everything
+      for (const ws of this.ctx.getWebSockets()) this.send(ws, { t: 'out', why: 'This room has closed.', gone: true });
+      await this.ctx.storage.deleteAlarm();
+      await this.ctx.storage.deleteAll();
+      return;
+    }
     for (const ws of this.ctx.getWebSockets()) {
       const a: Att = ws.deserializeAttachment() ?? {};
       if (a.tv || a.key) this.send(ws, view(this.g, a.key ?? null, now));
     }
-    await this.ctx.storage.put('steal-game', this.g);
+    await this.ctx.storage.put('room', this.g);
     const at = nextTick(this.g);
     if (at === null) await this.ctx.storage.deleteAlarm(); else await this.ctx.storage.setAlarm(Math.max(at, now + 1));
   }

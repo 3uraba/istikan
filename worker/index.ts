@@ -274,11 +274,21 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
   if (request.method !== 'GET' && !sameOrigin(request)) return json({ error: 'Cross-site request refused.' }, 403);
-  // Party quiz (/party/): one shared room, no accounts, so it sits before the account checks.
-  if (route === 'GET /api/party') {
+  // Party quiz (/party/): POST makes a room and returns its code, GET ?room=CODE is that room's WebSocket. No accounts, so it sits before the account checks.
+  if (route === 'GET /api/party' || route === 'POST /api/party') {
     if (!env.PARTY || !sameOrigin(request)) return json({ error: 'Not found.' }, 404);
     if (env.IP_AUTH_LIMIT && !(await env.IP_AUTH_LIMIT.limit({ key: `party:${ipOf(request)}` })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429);
-    return env.PARTY.get(env.PARTY.idFromName('party')).fetch(request);
+    const room = (code: string) => env.PARTY!.get(env.PARTY!.idFromName(`room:${code}`));
+    if (request.method === 'GET') {
+      const code = (url.searchParams.get('room') ?? '').toUpperCase();
+      return /^[A-Z]{4}$/.test(code) ? room(code).fetch(request) : json({ error: 'No room with that code.' }, 404);
+    }
+    const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ'; // no vowels, so codes don't spell words
+    for (let i = 0; i < 6; i++) {
+      const code = Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => LETTERS[n % LETTERS.length]).join('');
+      if ((await room(code).fetch(new Request(`${url.origin}/create`, { method: 'POST' }))).ok) return json({ code });
+    }
+    return json({ error: 'Could not make a room. Try again.' }, 503);
   }
   if (!env.SESSION_SECRET || !env.DB) { console.error('accounts not configured: SESSION_SECRET or DB missing'); return json({ error: 'Accounts are not set up yet.' }, 503); }
   // General request limit: 600 a minute per address, loose because a classroom can share one address.

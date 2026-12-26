@@ -16,6 +16,7 @@ export type Phase = 'lobby' | 'ready' | 'question' | 'buzzed' | 'steal' | 'judge
 export interface Player { id: number; key: string; name: string; av: number; team: number; score: number; gain: number; on: boolean; offAt: number }
 export interface Asked { cat: string; text: string; answer: string }
 export interface Game {
+  open: boolean; // a room exists from when someone creates it until it has been empty for a while
   phase: Phase; ends: number; began: number; host: number; nextId: number;
   rounds: number; seconds: number; teams: number; // teams: 0 = everyone for themselves, else 2 to 4
   players: Player[]; asked: Asked[]; n: number; used: number[]; emptyAt: number;
@@ -25,7 +26,7 @@ export interface Game {
   votes: Record<number, number>; // voter id -> the player they say got it, 0 = nobody
 }
 
-export const fresh = (used: number[] = []): Game => ({ phase: 'lobby', ends: 0, began: 0, host: 0, nextId: 1, rounds: 10, seconds: 15, teams: 0, players: [], asked: [], n: 0, used, emptyAt: 0, cats: [...CATS], order: [], buzz: 0, votes: {} });
+export const fresh = (used: number[] = []): Game => ({ open: false, phase: 'lobby', ends: 0, began: 0, host: 0, nextId: 1, rounds: 10, seconds: 15, teams: 0, players: [], asked: [], n: 0, used, emptyAt: 0, cats: [...CATS], order: [], buzz: 0, votes: {} });
 
 const shuffle = <T>(a: T[]) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 export const cleanName = (v: unknown) => [...String(v ?? '').normalize('NFC').replace(/[\p{C}\s]+/gu, ' ').trim()].slice(0, 12).join('').trim();
@@ -167,12 +168,12 @@ export function act(g: Game, key: string, m: Record<string, unknown>, now: numbe
   return {};
 }
 
-/** Does whatever is due by now. Returns the game, which is a new one if everybody left long enough ago. */
+/** Does whatever is due by now. Returns the game, which is a new, closed one if everybody left long enough ago. */
 export function tick(g: Game, now: number): Game {
-  if (!g.players.length && g.phase !== 'lobby') return fresh(g.used); // everyone left: don't leave the next person a half-played game
+  if (!g.players.length && g.phase !== 'lobby') g = { ...fresh(g.used), open: g.open }; // everyone left: don't leave the next person a half-played game
   if (!g.players.some((p) => p.on)) {
     if (!g.emptyAt) g.emptyAt = now;
-    if (now >= g.emptyAt + TIMES.empty) return fresh(g.used);
+    if (now >= g.emptyAt + TIMES.empty) return fresh(); // closes the room
   } else g.emptyAt = 0;
   if (g.phase === 'lobby') for (const p of g.players.filter((x) => !x.on && now >= x.offAt + TIMES.lobbyGone)) drop(g, p.id);
   const host = g.players.find((p) => p.id === g.host);

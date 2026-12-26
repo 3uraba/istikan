@@ -15,7 +15,15 @@ const store = { get: (k: string) => { try { return localStorage.getItem(k); } ca
 const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
 const key = store.get('party:key') ?? newKey();
 store.set('party:key', key);
-const roomUrl = `${location.origin}/party/`;
+const query = new URLSearchParams(location.search);
+const asCode = (s: string | null) => (s ?? '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+let room = asCode(query.get('room'));
+if (room.length !== 4) room = '';
+let typed = ''; // a code being typed on the join screen
+const roomUrl = () => `${location.origin}/party/?room=${room}`;
+const plainUrl = () => roomUrl().replace(/^https?:\/\//, '');
+/** Keeps the room in the address, so a reload or a copied link lands in the same place. */
+function setRoom(code: string) { room = code; history.replaceState(null, '', code ? `?room=${code}` : location.pathname); }
 
 let role: 'none' | 'player' | 'tv' = 'none';
 let name = store.get('party:name') ?? '';
@@ -23,6 +31,7 @@ let av = Number(store.get('party:av') ?? Math.floor(Math.random() * AVATARS));
 let state: View | null = null;
 let ends = 0;
 let error = '';
+let busy = false;
 let changed = 0; // when the current moment began, so a frantic extra tap can't press the button that replaces the buzzer
 const seen = new Set<number>();
 
@@ -34,7 +43,7 @@ const offlineNote = (on: boolean) => { $('.net').hidden = !on; };
 function connect() {
   clearTimeout(retry);
   if (role === 'none') return;
-  const s = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/party`);
+  const s = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/party?room=${room}`);
   ws = s; heard = Date.now();
   s.onopen = () => { heard = Date.now(); s.send(JSON.stringify(role === 'tv' ? { t: 'tv' } : { t: 'join', key, name, av })); };
   s.onmessage = (e) => {
@@ -42,7 +51,7 @@ function connect() {
     heard = Date.now(); tries = 0; offlineNote(false);
     if (e.data === 'pong') return;
     const m = JSON.parse(e.data);
-    if (m.t === 'out') { error = m.why; stop(); return; }
+    if (m.t === 'out') { error = m.why; if (m.gone || !m.why) setRoom(''); stop(); return; }
     if (m.t === 'state') receive(m as View);
   };
   s.onclose = () => { if (s === ws) again(); };
@@ -70,7 +79,7 @@ document.addEventListener('visibilitychange', () => {
   if (!ws || ws.readyState > 1) { tries = 0; connect(); } else if (ws.readyState === 1) { heard = Math.min(heard, Date.now() - 11_000); ws.send('ping'); }
 });
 
-function enter(as: 'player' | 'tv') { role = as; error = ''; tries = 0; sessionStorage.setItem('party:role', as); connect(); draw(); }
+function enter(as: 'player' | 'tv') { role = as; seen.clear(); error = ''; tries = 0; sessionStorage.setItem('party:role', `${as}:${room}`); connect(); draw(); }
 
 /* ---------- sound ---------- */
 let audio: AudioContext | null = null;
@@ -103,8 +112,12 @@ const joinScreen = () => `<section class="join">
     <label class="lab" for="name">Your name</label>
     <input id="name" name="name" maxlength="12" autocomplete="nickname" enterkeyhint="go" value="${esc(name)}" />
     <p class="err" role="alert">${esc(error)}</p>
-    <button class="btn btn--red btn--big">Join the game</button>
+    ${room ? `<button class="btn btn--red btn--big" name="go" value="join">Join room ${room}</button>`
+      : `<button class="btn btn--red btn--big" name="go" value="create" ${busy ? 'disabled' : ''}>${busy ? 'Making your room' : 'Create a room'}</button>
+    <label class="lab or" for="code">Or join with a code</label>
+    <div class="codein"><input id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="ABCD" value="${typed}" /><button class="btn btn--sun" name="go" value="join">Join</button></div>`}
   </form>
+  ${room ? '<button class="link" data-act="other">Create or join a different room</button>' : ''}
   <button class="link" data-act="tv">Use this device as the big screen</button>
 </section>`;
 
@@ -115,7 +128,7 @@ function chip(v: View, p: P) {
   return boss ? `<li><button class="${cls}" data-act="person" data-v="${p.id}" aria-label="Options for ${esc(p.name)}">${inner}</button></li>` : `<li><div class="${cls}">${inner}</div></li>`;
 }
 const seg = (label: string, act: string, now: number, opts: [number, string][]) => `<fieldset class="seg"><legend>${label}</legend><div>${opts.map(([v, t]) => `<button data-act="${act}" data-v="${v}" aria-pressed="${v === now}">${t}</button>`).join('')}</div></fieldset>`;
-const qr = () => renderSVG(roomUrl, { border: 2, whiteColor: '#fff8e7', blackColor: '#1a1423' });
+const qr = () => renderSVG(roomUrl(), { border: 2, whiteColor: '#fff8e7', blackColor: '#1a1423' });
 
 function lobby(v: View) {
   const boss = v.you?.id === v.host, host = v.players.find((p) => p.id === v.host);
@@ -123,7 +136,7 @@ function lobby(v: View) {
     ? `<div class="teams">${TEAMS.slice(0, v.teams).map((t, i) => `<section class="team c-${t.c}"><h2>${t.n}</h2><ul class="crowd">${v.players.filter((p) => p.team === i).map((p) => chip(v, p)).join('')}</ul></section>`).join('')}</div>`
     : `<ul class="crowd">${v.players.map((p) => chip(v, p)).join('')}</ul>`;
   const panel = role === 'tv'
-    ? `<aside class="card invite"><h2>Scan to join</h2><div class="qr">${qr()}</div><p class="url">${esc(roomUrl.replace(/^https?:\/\//, ''))}</p></aside>`
+    ? `<aside class="card invite"><h2>Scan to join</h2><div class="qr">${qr()}</div><p class="code"><small>Room code</small>${room}</p></aside>`
     : boss
       ? `<aside class="card panel">${seg('Teams', 'teams', v.teams, [[0, 'Off'], [2, '2'], [3, '3'], [4, '4']])}${seg('Questions', 'rounds', v.rounds, [[5, '5'], [10, '10'], [15, '15']])}${seg('Seconds to buzz', 'seconds', v.seconds, [[10, '10'], [15, '15'], [20, '20']])}
         <fieldset class="cats"><legend>Categories</legend>${v.cats.map((c, i) => `<button data-act="cat" data-v="${i}" aria-pressed="${c.on}">${esc(c.name)}</button>`).join('')}</fieldset>
@@ -131,7 +144,8 @@ function lobby(v: View) {
       : '';
   const foot = role === 'tv' ? `<p class="wait">${host ? `${esc(host.name)} starts the game` : 'The first player in is the host'}</p>`
     : `<div class="dock">${boss ? '<button class="btn btn--sun" data-act="share">Invite with QR</button><button class="btn btn--red btn--big" data-act="start">Start game</button>' : `<p class="wait">Waiting for ${esc(host?.name ?? 'the host')} to start</p><button class="btn btn--sun" data-act="share">Invite with QR</button>`}</div>`;
-  return `<section class="lobby"><div class="lobby__who"><h1 class="h1">${v.players.length ? "Who's in" : 'Nobody yet'} <small>${v.players.length} of ${v.max}</small></h1>${crowd}</div>${panel}${foot}</section>`;
+  const out = role === 'player' ? '<button class="link" data-act="leave">Leave room</button>' : '';
+  return `<section class="lobby"><div class="lobby__who"><h1 class="h1">Room ${room} <small>${v.players.length} of ${v.max}</small></h1>${crowd}</div>${panel}${out}${foot}</section>`;
 }
 
 const ready = (v: View) => `<section class="mid"><p class="tag">Question ${v.q!.n + 1} of ${v.q!.total}</p><h1 class="huge">${v.q!.cat}</h1>${v.q!.last ? '<p class="tag tag--red">Last one: double points</p>' : ''}</section>`;
@@ -189,7 +203,7 @@ function podium(v: View) {
   const me = people.find((p) => p.id === v.you?.id), boss = v.you?.id === v.host;
   const mine = me ? teams ? `Your team came ${nth(placeOf(teams, teams.find((t) => t.i === me.team)!.score))}` : `You came ${nth(placeOf(people, me.score))}` : 'What a game';
   return `<section class="win"><h1 class="h1">${mine}</h1><div class="podium">${step(1)}${step(0)}${step(2)}</div>${teams || people.length > 3 ? `<div class="rest">${table({ ...v, players: people.map((p) => ({ ...p, gain: 0 })) } as View, people.map((p) => ({ ...p, gain: 0 })))}</div>` : ''}
-    ${boss ? '<button class="btn btn--sun btn--big" data-act="again">Play again</button>' : role === 'player' ? '<p class="wait">The host can start another game</p>' : ''}</section>`;
+    ${boss ? '<button class="btn btn--sun btn--big" data-act="again">Play again</button>' : role === 'player' ? '<p class="wait">The host can start another game</p>' : ''}${role === 'player' ? '<button class="link" data-act="leave">Leave room</button>' : ''}</section>`;
 }
 
 let lastHtml = '', lastScene = '';
@@ -205,6 +219,7 @@ function draw() {
   }
   document.body.dataset.scene = scene;
   document.documentElement.classList.toggle('tv', role === 'tv');
+  $('.top [data-act="share"]').hidden = !room;
   if (html === lastHtml) return;
   const stage = $('#stage'), f = document.activeElement as HTMLElement | null;
   const focus = f && stage.contains(f) && f.dataset.act ? `[data-act="${f.dataset.act}"]${f.dataset.v ? `[data-v="${f.dataset.v}"]` : ''}` : '';
@@ -282,8 +297,27 @@ document.addEventListener('submit', (e) => {
   name = $<HTMLInputElement>('#name').value.trim();
   if (!name) { $('.err').textContent = 'Type a name first.'; $('#name').focus(); return; }
   store.set('party:name', name); store.set('party:av', String(av));
-  enter('player');
+  const how = (e as SubmitEvent).submitter?.getAttribute('value');
+  if (room) { enter('player'); return; }
+  if (how === 'create' && document.activeElement?.id !== 'code') { void create(); return; }
+  if (needCode()) enter('player');
 });
+async function create() {
+  if (busy) return;
+  busy = true; error = ''; draw();
+  try {
+    const r = await fetch('/api/party', { method: 'POST' }), d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    busy = false; setRoom(d.code); enter('player');
+  } catch (x) { busy = false; error = x instanceof Error && !(x instanceof TypeError) && x.message ? x.message : 'Could not reach the server. Try again.'; draw(); }
+}
+/** Takes the room from the code box, or asks for it. */
+function needCode() {
+  const code = asCode($<HTMLInputElement>('#code').value);
+  if (code.length !== 4) { $('.err').textContent = 'Type the 4 letter room code.'; $('#code').focus(); return false; }
+  typed = ''; setRoom(code); return true;
+}
+document.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.id === 'code') { t.value = asCode(t.value); typed = t.value; } else if (t.id === 'name') name = t.value; });
 document.addEventListener('click', async (e) => {
   const t = e.target as HTMLElement;
   if (t instanceof HTMLDialogElement) { t.close(); return; }
@@ -292,12 +326,13 @@ document.addEventListener('click', async (e) => {
   wake();
   const a = b.dataset.act!, v = Number(b.dataset.v);
   if (a === 'reroll') { av = Math.floor(Math.random() * AVATARS); b.querySelector('svg')!.outerHTML = avatar(av); sounds.pick(); }
-  else if (a === 'tv') enter('tv');
+  else if (a === 'tv') { if (room || needCode()) enter('tv'); }
+  else if (a === 'other') { setRoom(''); error = ''; draw(); }
   else if (a === 'sound') { loud = !loud; store.set('party:sound', loud ? 'on' : 'off'); soundLabel(); sounds.pick(); }
-  else if (a === 'share') $<HTMLDialogElement>('#share').showModal();
+  else if (a === 'share') { $('#share [data-qr]').innerHTML = qr(); $('#share [data-code]').textContent = room; $('#share [data-url]').textContent = plainUrl(); $<HTMLDialogElement>('#share').showModal(); }
   else if (a === 'close') b.closest('dialog')!.close();
-  else if (a === 'copy') { try { await navigator.clipboard.writeText(roomUrl); b.textContent = 'Copied'; } catch { b.textContent = 'Copy the address above'; } setTimeout(() => { b.textContent = 'Copy link'; }, 1800); }
-  else if (a === 'send') navigator.share({ title: 'Know It All', text: 'Join my quiz', url: roomUrl }).catch(() => {});
+  else if (a === 'copy') { try { await navigator.clipboard.writeText(roomUrl()); b.textContent = 'Copied'; } catch { b.textContent = 'Copy the address above'; } setTimeout(() => { b.textContent = 'Copy link'; }, 1800); }
+  else if (a === 'send') navigator.share({ title: 'Know It All', text: `Join my quiz, room ${room}`, url: roomUrl() }).catch(() => {});
   else if (a === 'person') { person = v; drawPerson(); }
   else if (a === 'move') send({ t: 'move', id: person, v });
   else if (a === 'kick') send({ t: 'kick', id: person });
@@ -313,11 +348,9 @@ document.addEventListener('pointerdown', (e) => { if ((e.target as HTMLElement).
 document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.repeat && state?.you?.can && role === 'player' && !$('dialog[open]')) { e.preventDefault(); wake(); buzz(); } });
 $('#person').addEventListener('close', () => { person = null; });
 
-$('#share [data-qr]').innerHTML = qr();
-$('#share [data-url]').textContent = roomUrl.replace(/^https?:\/\//, '');
 $('#share [data-act="send"]').hidden = !('share' in navigator);
 soundLabel();
 const back = sessionStorage.getItem('party:role');
-if (new URLSearchParams(location.search).has('tv') || back === 'tv') enter('tv');
-else if (back === 'player' && name) enter('player');
+if (room && (query.has('tv') || back === `tv:${room}`)) enter('tv');
+else if (room && back === `player:${room}` && name) enter('player');
 else draw();
