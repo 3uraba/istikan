@@ -417,15 +417,15 @@
   "register": "neutral",
   "forms": {
    "f": {
-    "ar": "الله يِبارِك فيچ",
-    "arabizi": "allah yibaarik feech"
+    "ar": "الله يِبارِك فيك",
+    "arabizi": "allah yibaarik feek"
    }
   },
   "use": "The reply to mabrook.",
   "avoid": "",
   "dialectNote": "",
   "check": true,
-  "checkNote": "Feminine: feech (فيچ) or feek? And yibaarik or ybaarik?",
+  "checkNote": "yibaarik or ybaarik?",
   "audio": null,
   "tags": [
    "reactions",
@@ -449,14 +449,14 @@
   "forms": {
    "f": {
     "ar": "سَلامْتِك",
-    "arabizi": "salaamtich"
+    "arabizi": "salaamtik"
    }
   },
   "use": "Said to someone who is ill or hurt. The reply is allah yisalmak.",
   "avoid": "",
   "dialectNote": "",
-  "check": true,
-  "checkNote": "Feminine: salaamtich or salaamtik?",
+  "check": false,
+  "checkNote": "",
   "audio": null,
   "tags": [
    "reactions"

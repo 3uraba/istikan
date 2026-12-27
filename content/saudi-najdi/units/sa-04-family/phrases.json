@@ -310,14 +310,14 @@
     "forms": {
       "f": {
         "ar": "عِنْدِك إِخْوان",
-        "arabizi": "3indich ikhwan"
+        "arabizi": "3indik ikhwan"
       }
     },
     "use": "Asking a man about his siblings.",
     "avoid": "",
     "dialectNote": "",
     "check": true,
-    "checkNote": "ikhwan can mean brothers only. Is there a more natural word for siblings in Riyadh? Also check the feminine -ich ending.",
+    "checkNote": "ikhwan can mean brothers only. Is there a more natural word for siblings in Riyadh?",
     "audio": null,
     "tags": [
       "family",

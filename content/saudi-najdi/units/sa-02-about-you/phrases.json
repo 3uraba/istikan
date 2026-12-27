@@ -92,8 +92,8 @@
     "use": "The polite reply to tsharrafna.",
     "avoid": "",
     "dialectNote": "",
-    "check": true,
-    "checkNote": "A standard Gulf reply; check it is what a Riyadh speaker would say, and the spelling.",
+    "check": false,
+    "checkNote": "",
     "audio": null,
     "tags": [
       "name",
@@ -111,20 +111,15 @@
     ],
     "en": "Welcome (God give you life)",
     "literal": "",
-    "addressee": "m",
+    "addressee": null,
     "speaker": null,
     "register": "neutral",
-    "forms": {
-      "f": {
-        "ar": "الله يْحَيّيِك",
-        "arabizi": "allah yhayyeech"
-      }
-    },
+    "forms": {},
     "use": "A very Saudi way of answering a hello or welcoming someone.",
     "avoid": "",
-    "dialectNote": "",
-    "check": true,
-    "checkNote": "Spelling and feminine ending (-ik or -ich).",
+    "dialectNote": "Riyadh says this the same way to a man or a woman. Gulf speakers may say yhayyeech to a woman.",
+    "check": false,
+    "checkNote": "",
     "audio": null,
     "tags": [
       "reply",
@@ -222,9 +217,9 @@
     "forms": {},
     "use": "A model sentence: swap in your own country.",
     "avoid": "",
-    "dialectNote": "",
-    "check": true,
-    "checkNote": "Spelling of Britain in Arabic: some write بريطانيا, others بريطانية.",
+    "dialectNote": "To say you are British instead: ana britaani (أنا بريطاني), or britaaniyya (بريطانية) for a woman.",
+    "check": false,
+    "checkNote": "",
     "audio": null,
     "tags": [
       "place"
@@ -328,9 +323,9 @@
     },
     "use": "Asking someone to repeat.",
     "avoid": "",
-    "dialectNote": "",
-    "check": true,
-    "checkNote": "Is 3eed the natural way to ask for a repeat in Riyadh? Some may say eesh or kamil.",
+    "dialectNote": "You may also hear eesh, kamil, ma sma3t (I did not hear) or sam.",
+    "check": false,
+    "checkNote": "",
     "audio": null,
     "tags": [
       "language"

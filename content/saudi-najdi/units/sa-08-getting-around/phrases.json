@@ -278,14 +278,14 @@
   "forms": {
    "f": {
     "ar": "عَلى يَمينِك",
-    "arabizi": "3ala yameenich"
+    "arabizi": "3ala yameenik"
    }
   },
   "use": "Giving or following directions.",
   "avoid": "",
   "dialectNote": "",
-  "check": true,
-  "checkNote": "Feminine: yameenich or yameenik?",
+  "check": false,
+  "checkNote": "",
   "audio": null,
   "tags": [
    "directions"

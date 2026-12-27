@@ -42,14 +42,14 @@
   "forms": {
    "f": {
     "ar": "عِنْدِك غَيْرَه",
-    "arabizi": "3indich ghairah"
+    "arabizi": "3indik ghairah"
    }
   },
   "use": "Asking for a different one.",
   "avoid": "",
   "dialectNote": "",
   "check": true,
-  "checkNote": "Feminine 3indich or 3indik? And is ghairah (غيره) the natural word here?",
+  "checkNote": "Is ghairah (غيره) the natural word here?",
   "audio": null,
   "tags": [
    "shopping",

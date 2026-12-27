@@ -539,14 +539,14 @@
   "forms": {
    "f": {
     "ar": "أَشوفِك بُكْرَة",
-    "arabizi": "ashoofich bukra"
+    "arabizi": "ashoofik bukra"
    }
   },
   "use": "Saying goodbye when you will meet again tomorrow.",
   "avoid": "",
   "dialectNote": "",
-  "check": true,
-  "checkNote": "Feminine: ashoofich or ashoofik?",
+  "check": false,
+  "checkNote": "",
   "audio": null,
   "tags": [
    "time",

@@ -239,3 +239,7 @@ Decisions: days are taught as *yom il-...* (يوم الجمعة) because bare *i
 
 Marked for a native speaker: yesterday (*il-baarih* or *ams*), *weesh il-yoom*, Tuesday and Wednesday forms, *il-usbuu3 ij-jaay*, *thalaath* for o'clock, *mita*, feminine -ich/-ik in *ashoofich*, *yameenich*, *3indich*, *feech*, *salaamtich*, *waddni/waddeeni*, *waggif hina*, *kam yaakhith wagt*, *dagaayig*, *il-fundug*, *atfarraj bas*, *ma 3ajabni*, *magaas*, *azrag*, *nazzil shwayy*, *bish-shabaka*, *sidg*.
 
+
+## Saudi native speaker check, page 1 (27 Dec 2026)
+
+Seven phrases checked. Riyadh says the feminine you as -ik (shlonik, yisalmik); -ich is Gulf, for example Kuwait. Applied to every Saudi feminine form, including phrases not on that page. yhayyeek is the same for a man or a woman. ahlain, ish-sharaf li, ana min britaanya and 3eed confirmed.

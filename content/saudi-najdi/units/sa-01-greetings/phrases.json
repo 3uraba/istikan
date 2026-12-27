@@ -277,8 +277,8 @@
     "use": "A short, warm \"hello and welcome\", often the reply when someone greets you.",
     "avoid": "",
     "dialectNote": "",
-    "check": true,
-    "checkNote": "Common in Gulf and Najdi speech. Check it is natural to say first as well as in reply, and the spelling.",
+    "check": false,
+    "checkNote": "",
     "audio": null,
     "tags": [
       "greeting"
@@ -299,14 +299,14 @@
     "forms": {
       "f": {
         "ar": "شْلونِك",
-        "arabizi": "shlonich"
+        "arabizi": "shlonik"
       }
     },
     "use": "The everyday question after a greeting.",
     "avoid": "",
-    "dialectNote": "Iraqi uses shlonak too. To a woman Najdi often says -ich (shlonich); some speakers say -ik.",
-    "check": true,
-    "checkNote": "Feminine ending: -ich or -ik? Which does a Riyadh speaker use?",
+    "dialectNote": "Iraqi uses shlonak too. To a woman Riyadh says shlonik; shlonich is Gulf, for example Kuwait.",
+    "check": false,
+    "checkNote": "",
     "audio": null,
     "tags": [
       "greeting",
@@ -330,7 +330,7 @@
     "forms": {
       "f": {
         "ar": "وِيش أَخْبارِك",
-        "arabizi": "weesh akhbarich"
+        "arabizi": "weesh akhbarik"
       }
     },
     "use": "Casual follow-up to a greeting, like \"what's up\".",
@@ -435,14 +435,14 @@
     "forms": {
       "f": {
         "ar": "الله يِسَلِّمِك",
-        "arabizi": "allah yisalmich"
+        "arabizi": "allah yisalmik"
       }
     },
     "use": "A warm reply to thanks, a compliment or a kind question.",
     "avoid": "",
-    "dialectNote": "",
-    "check": true,
-    "checkNote": "Vowels in yisalmak, and feminine -ich or -ik.",
+    "dialectNote": "To a woman Riyadh says yisalmik; yisalmich is Gulf.",
+    "check": false,
+    "checkNote": "",
     "audio": null,
     "tags": [
       "reply",
