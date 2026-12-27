@@ -1,0 +1,133 @@
+{
+  "id": "39-warm-words",
+  "title": "Warm words",
+  "minutes": 7,
+  "teaches": [
+    "mabrook",
+    "allah-ybarik-beek",
+    "3ala-rasi",
+    "min-3yooni",
+    "hala-beek"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "mabrook"
+    },
+    {
+      "type": "teach",
+      "phrase": "allah-ybarik-beek"
+    },
+    {
+      "type": "choose",
+      "phrase": "allah-ybarik-beek",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "3ala-rasi"
+    },
+    {
+      "type": "teach",
+      "phrase": "min-3yooni"
+    },
+    {
+      "type": "teach",
+      "phrase": "hala-beek"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "mabrook",
+        "allah-ybarik-beek",
+        "3ala-rasi",
+        "min-3yooni",
+        "hala-beek"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Good news",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "mabrook"
+        },
+        {
+          "who": "B",
+          "phrase": "allah-ybarik-beek"
+        },
+        {
+          "who": "A",
+          "phrase": "istikan-chay"
+        },
+        {
+          "who": "B",
+          "phrase": "3ala-rasi"
+        },
+        {
+          "who": "A",
+          "phrase": "shukran-hwaya"
+        },
+        {
+          "who": "B",
+          "phrase": "hala-beek"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "min-3yooni",
+      "show": "arabizi",
+      "why": "Literally from my eyes."
+    },
+    {
+      "type": "build",
+      "phrase": "allah-ybarik-beek",
+      "extra": [
+        {
+          "ar": "هَلا",
+          "arabizi": "hala"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "3ala-rasi",
+      "extra": [
+        {
+          "ar": "مِن",
+          "arabizi": "min"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "mabrook",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "3ala-rasi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "hala-beek",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "mabrook",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "3ala-rasi"
+    }
+  ]
+}

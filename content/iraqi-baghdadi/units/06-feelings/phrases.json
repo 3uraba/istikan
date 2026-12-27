@@ -1,0 +1,561 @@
+[
+  {
+    "id": "ani-ta3ban",
+    "ar": "آني تَعْبان",
+    "arabizi": "ani ta3ban",
+    "arabiziAlt": [
+      "aani ta3ban",
+      "ani ta3baan",
+      "ani taaban"
+    ],
+    "en": "I'm tired",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني تَعْبانَة",
+        "arabizi": "ani ta3bana"
+      }
+    },
+    "use": "After work, a journey or a long lunch.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "ani-far7an",
+    "ar": "آني فَرْحان",
+    "arabizi": "ani far7an",
+    "arabiziAlt": [
+      "ani farhan",
+      "aani far7an",
+      "ani far7aan"
+    ],
+    "en": "I'm happy",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني فَرْحانَة",
+        "arabizi": "ani far7ana"
+      }
+    },
+    "use": "Good news or a good mood.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "ani-za3lan",
+    "ar": "آني زَعْلان",
+    "arabizi": "ani za3lan",
+    "arabiziAlt": [
+      "aani za3lan",
+      "ani za3laan",
+      "ani zaalan"
+    ],
+    "en": "I'm upset",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني زَعْلانَة",
+        "arabizi": "ani za3lana"
+      }
+    },
+    "use": "Sad, or offended by something someone did.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "ani-mashghool",
+    "ar": "آني مَشْغول",
+    "arabizi": "ani mashghool",
+    "arabiziAlt": [
+      "aani mashghool",
+      "ani mashghul",
+      "ani mash8ool"
+    ],
+    "en": "I'm busy",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني مَشْغولَة",
+        "arabizi": "ani mashghoola"
+      }
+    },
+    "use": "When you cannot talk or come out.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "ani-mareedh",
+    "ar": "آني مَريض",
+    "arabizi": "ani mareedh",
+    "arabiziAlt": [
+      "ani mareeth",
+      "ani marid",
+      "ani maridh"
+    ],
+    "en": "I'm ill",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني مَريضَة",
+        "arabizi": "ani mareedha"
+      }
+    },
+    "use": "When you are unwell.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "feeling",
+      "health"
+    ]
+  },
+  {
+    "id": "shbeek",
+    "ar": "شْبيك؟",
+    "arabizi": "shbeek?",
+    "arabiziAlt": [
+      "shbik",
+      "eshbeek",
+      "shibeek"
+    ],
+    "en": "What's wrong? (to a man)",
+    "literal": "what (is) in you",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "شْبيچ؟",
+        "arabizi": "shbeech?"
+      }
+    },
+    "use": "When someone looks unhappy. Kind or impatient, depending on your voice.",
+    "avoid": "",
+    "dialectNote": "Very Iraqi: sh- (what) joined to beek (in you).",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "feeling",
+      "question"
+    ]
+  },
+  {
+    "id": "ani-dhayij",
+    "ar": "آني ضايِج",
+    "arabizi": "ani dhayij",
+    "arabiziAlt": [
+      "ani thayij",
+      "ani dayij",
+      "ani dhayej"
+    ],
+    "en": "I'm fed up",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني ضايْجَة",
+        "arabizi": "ani dhayja"
+      }
+    },
+    "use": "Bored, low or annoyed, all in one word.",
+    "avoid": "",
+    "dialectNote": "Very Iraqi. The usual question is shbeek dhayij?",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "feeling"
+    ]
+  },
+  {
+    "id": "leesh",
+    "ar": "ليش؟",
+    "arabizi": "leesh?",
+    "arabiziAlt": [
+      "lesh",
+      "laysh",
+      "leish"
+    ],
+    "en": "Why?",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "On its own or at the front of a question.",
+    "avoid": "",
+    "dialectNote": "Shared with Gulf and Levantine; MSA says limadha.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "question"
+    ]
+  },
+  {
+    "id": "salamtak",
+    "ar": "سَلامْتَك",
+    "arabizi": "salamtak",
+    "arabiziAlt": [
+      "salamtek",
+      "slamtak",
+      "salaamtak"
+    ],
+    "en": "Get well soon (to a man)",
+    "literal": "your safety",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "سَلامْتِچ",
+        "arabizi": "salamtich"
+      }
+    },
+    "use": "When someone says they are ill or hurt.",
+    "avoid": "",
+    "dialectNote": "The reply is allah ysallmak.",
+    "check": true,
+    "checkNote": "A phrasebook has slamat-ha for her. Confirm salamtak or slamtak to a man, and salamtich to a woman.",
+    "audio": null,
+    "tags": [
+      "health",
+      "blessing"
+    ]
+  },
+  {
+    "id": "ma-ykhalif",
+    "ar": "ما يْخالِف",
+    "arabizi": "ma ykhalif",
+    "arabiziAlt": [
+      "ma yikhalif",
+      "maykhalif",
+      "ma y5alif",
+      "ma ykhaalif"
+    ],
+    "en": "Never mind, that's fine",
+    "literal": "it does not conflict",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Accepting an apology or a change of plan.",
+    "avoid": "",
+    "dialectNote": "Very Iraqi. Close to maku mushkila.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reply"
+    ]
+  },
+  {
+    "id": "hassa",
+    "ar": "هَسَّه",
+    "arabizi": "hassa",
+    "arabiziAlt": [
+      "hissa",
+      "hessa",
+      "hassah"
+    ],
+    "en": "Now",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Right now.",
+    "avoid": "",
+    "dialectNote": "Iraqi; Saudi says al-7een. You will hear hassa and hissa.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "time"
+    ]
+  },
+  {
+    "id": "yalla",
+    "ar": "يَلّا",
+    "arabizi": "yalla",
+    "arabiziAlt": [
+      "yala",
+      "yallah",
+      "yella"
+    ],
+    "en": "Come on",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "Hurrying someone along, or ending a call.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reaction"
+    ]
+  },
+  {
+    "id": "inshallah",
+    "ar": "إنْ شاء الله",
+    "arabizi": "inshallah",
+    "arabiziAlt": [
+      "inshalla",
+      "insha allah",
+      "nshallah"
+    ],
+    "en": "God willing, hopefully",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "About anything in the future. It can be a yes or a gentle maybe.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "blessing"
+    ]
+  },
+  {
+    "id": "mashallah",
+    "ar": "ما شاء الله",
+    "arabizi": "mashallah",
+    "arabiziAlt": [
+      "mashalla",
+      "masha allah"
+    ],
+    "en": "How lovely (God has willed it)",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Admiring something, above all children, without tempting fate.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "blessing",
+      "praise"
+    ]
+  },
+  {
+    "id": "khosh-fikra",
+    "ar": "خوش فِكْرَة",
+    "arabizi": "khosh fikra",
+    "arabiziAlt": [
+      "khoosh fikra",
+      "5osh fikra",
+      "khosh fekra"
+    ],
+    "en": "Good idea",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Agreeing to a plan.",
+    "avoid": "",
+    "dialectNote": "khosh (good) comes from Persian and goes before the noun: khosh walad, a good lad.",
+    "check": true,
+    "checkNote": "khosh before a noun is attested (khosh walad). Confirm khosh fikra itself.",
+    "audio": null,
+    "tags": [
+      "reaction",
+      "praise"
+    ]
+  },
+  {
+    "id": "mabrook",
+    "ar": "مَبْروك",
+    "arabizi": "mabrook",
+    "arabiziAlt": [
+      "mabruk",
+      "mabrouk"
+    ],
+    "en": "Congratulations",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "A new job, baby, home or haircut.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reaction",
+      "blessing"
+    ]
+  },
+  {
+    "id": "allah-ybarik-beek",
+    "ar": "الله يْبارِك بيك",
+    "arabizi": "allah ybarik beek",
+    "arabiziAlt": [
+      "allah ybarik bik",
+      "alla ybarik beek",
+      "allah yibarik beek"
+    ],
+    "en": "Thank you (reply to mabrook, to a man)",
+    "literal": "God bless you",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "الله يْبارِك بيچ",
+        "arabizi": "allah ybarik beech"
+      }
+    },
+    "use": "The set answer to mabrook.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Built from the common reply with Iraqi beek for feek. Confirm it.",
+    "audio": null,
+    "tags": [
+      "reply",
+      "blessing"
+    ]
+  },
+  {
+    "id": "3ala-rasi",
+    "ar": "عَلى راسي",
+    "arabizi": "3ala rasi",
+    "arabiziAlt": [
+      "ala rasi",
+      "3ala raasi",
+      "3la rasi"
+    ],
+    "en": "With pleasure",
+    "literal": "on my head",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Agreeing to a favour.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reply",
+      "politeness"
+    ]
+  },
+  {
+    "id": "min-3yooni",
+    "ar": "مِن عْيوني",
+    "arabizi": "min 3yooni",
+    "arabiziAlt": [
+      "min 3iyooni",
+      "min uyuni",
+      "min 3uyuni",
+      "min 3yuni"
+    ],
+    "en": "Gladly, anything for you",
+    "literal": "from my eyes",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Agreeing warmly to a favour.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "reply",
+      "politeness"
+    ]
+  },
+  {
+    "id": "hala-beek",
+    "ar": "هَلا بيك",
+    "arabizi": "hala beek",
+    "arabiziAlt": [
+      "hala bik",
+      "halla beek"
+    ],
+    "en": "Welcome (to a man)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "هَلا بيچ",
+        "arabizi": "hala beech"
+      }
+    },
+    "use": "A warm answer to hello or thank you.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "greeting",
+      "reply"
+    ]
+  }
+]

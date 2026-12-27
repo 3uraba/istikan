@@ -1,0 +1,90 @@
+{
+  "id": "35-baghdad-taxi",
+  "title": "Longer practice",
+  "minutes": 9,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "sentence",
+      "phrases": [
+        "wein-is-soog",
+        "bi3eed-min-hna"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "roo7-gubal",
+        "daywir-yimna",
+        "ogaf-hna"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "In a taxi",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "tfaddal",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "areed-aroo7-lil-ma6ar",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "maku-mushkila",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "shgadd-yakhudh",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "nuss-sa3a",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "yalla-nroo7",
+          "you": true
+        }
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Telling the driver",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "wein-is-soog",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "roo7-gubal",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "daywir-yisra",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "hnak",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "ogaf-hna",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

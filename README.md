@@ -35,7 +35,7 @@ It works offline once opened and needs no account. On a phone, use "Add to Home 
 ### Short lessons
 Each lesson teaches a few phrases, then has you recognise them (choose the meaning, match pairs) and finally produce them (build from tiles, type the answer). Every unit ends with a review and a checkpoint, which you can also use to test out early.
 
-The Iraqi course has 3 units and the Saudi course has 10.
+The Iraqi course has 6 units and the Saudi course has 10.
 
 </td>
 </tr>

@@ -1,0 +1,122 @@
+{
+  "id": "31-taxi",
+  "title": "Taking a taxi",
+  "minutes": 6,
+  "teaches": [
+    "taksi",
+    "areed-aroo7-lil-ma6ar",
+    "beesh",
+    "yalla-nroo7"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "taksi"
+    },
+    {
+      "type": "teach",
+      "phrase": "areed-aroo7-lil-ma6ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "areed-aroo7-lil-ma6ar",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "beesh"
+    },
+    {
+      "type": "teach",
+      "phrase": "yalla-nroo7"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "taksi",
+        "areed-aroo7-lil-ma6ar",
+        "beesh",
+        "yalla-nroo7"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Getting a taxi",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "taksi"
+        },
+        {
+          "who": "A",
+          "phrase": "areed-aroo7-lil-ma6ar"
+        },
+        {
+          "who": "B",
+          "phrase": "tfaddal"
+        },
+        {
+          "who": "B",
+          "phrase": "min-wein-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "ani-min-landan"
+        },
+        {
+          "who": "B",
+          "phrase": "yalla-nroo7"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "beesh",
+      "show": "arabizi",
+      "why": "beesh asks a price."
+    },
+    {
+      "type": "build",
+      "phrase": "areed-aroo7-lil-ma6ar",
+      "extra": [
+        {
+          "ar": "السّوگ",
+          "arabizi": "is-soog"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "yalla-nroo7",
+      "extra": [
+        {
+          "ar": "أَروح",
+          "arabizi": "aroo7"
+        }
+      ],
+      "why": "aroo7 is I go; nroo7 is we go."
+    },
+    {
+      "type": "type",
+      "phrase": "beesh",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "taksi",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "yalla-nroo7",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "areed-aroo7-lil-ma6ar"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "38-little-words",
+  "title": "Little words",
+  "minutes": 6,
+  "teaches": [
+    "hassa",
+    "yalla",
+    "inshallah",
+    "mashallah",
+    "khosh-fikra"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "hassa"
+    },
+    {
+      "type": "teach",
+      "phrase": "yalla"
+    },
+    {
+      "type": "choose",
+      "phrase": "hassa",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "inshallah"
+    },
+    {
+      "type": "teach",
+      "phrase": "mashallah"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "hassa",
+        "yalla",
+        "inshallah",
+        "mashallah"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "mashallah",
+      "show": "arabizi",
+      "why": "mashallah admires; inshallah hopes."
+    },
+    {
+      "type": "teach",
+      "phrase": "khosh-fikra"
+    },
+    {
+      "type": "dialogue",
+      "title": "Making a plan",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "ani-joo3an"
+        },
+        {
+          "who": "B",
+          "phrase": "yalla-nroo7"
+        },
+        {
+          "who": "A",
+          "phrase": "hassa"
+        },
+        {
+          "who": "B",
+          "phrase": "ee"
+        },
+        {
+          "who": "A",
+          "phrase": "khosh-fikra"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "khosh-fikra",
+      "extra": [
+        {
+          "ar": "كُلِّش",
+          "arabizi": "kullish"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "khosh-fikra",
+      "show": "en"
+    },
+    {
+      "type": "type",
+      "phrase": "hassa",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "yalla",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "inshallah",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "khosh-fikra",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "hassa"
+    }
+  ]
+}

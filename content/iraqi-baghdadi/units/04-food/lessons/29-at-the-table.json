@@ -1,0 +1,102 @@
+{
+  "id": "29-at-the-table",
+  "title": "Longer practice",
+  "minutes": 9,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "sentence",
+      "phrases": [
+        "ani-joo3an",
+        "areed",
+        "timman"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "kullish-tayyib",
+        "3ashat-eedak"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Ordering in a cafe",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "tfaddal",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "shinu-3idkum",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "chay",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "areed",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "chay-bidun-shakar",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "tfaddal",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "shukran",
+          "you": true
+        }
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "ma-areed",
+        "shiba3it"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "Your friend cooked",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "bil-3afya",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "kullish-tayyib",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "tfaddal",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "shiba3it",
+          "you": true
+        },
+        {
+          "who": "You",
+          "phrase": "3ashat-eedak",
+          "you": true
+        }
+      ]
+    }
+  ]
+}

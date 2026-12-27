@@ -215,6 +215,22 @@ Sources were thin. Wiktionary has none of the family words in an Iraqi section, 
 - [Wiktionary: عم, informal address to an older person](https://en.wiktionary.org/wiki/%D8%B9%D9%85)
 - [Wiktionary: بيبي, Gulf baby (hence the check on bibi)](https://en.wiktionary.org/wiki/%D8%A8%D9%8A%D8%A8%D9%8A)
 
+## Iraqi units 4 to 6 (sources and decisions, 27 Dec 2026)
+
+Units: Food and tea (21 phrases), Getting around (19), Feelings and warm words (20). 60 phrases, 18 lessons, 14 marked `check`. Written with an AI tool and not yet seen by a native speaker. Unflagged means the word, or each part of the phrase, was found in one of the sources below; it does not mean confirmed. Feminine forms follow the regular pattern and were mostly not found in a source.
+
+Decisions: *timman* for rice (Alkalesi also lists *ruzz*); *hassa* for now (Alkalesi writes *hissa*, taken as an accepted spelling); *gubal* for straight (*3adil* in the note); *il-findiq* (Alkalesi) over *il-funduq*; *b-* and *l-* joined to the noun as in earlier units.
+
+Marked for a native speaker: *chay bidun shakar*, *dijaj*, *shinu 3idkum*, *shiba3it*, *bil-3afya*, *daywir yimna/yisra* (US military phrasebook only), *qareeb*, *bi3eed min hna*, *shgadd yakhudh*, *nuss sa3a*, *salamtak/salamtich*, *khosh fikra*, *allah ybarik beek*.
+
+- [Alkalesi, The Essential Language Guide for Contemporary Iraq (Baghdadi)](https://archive.org/stream/IraqiPhrasebook/Iraqi%20Phrasebook_djvu.txt): juu9aan, 9atshaan, ta9baan, za9laan, mashghuul, mabruuk, chaay, mayy, suug, findiq, mataar, mustashfa, yimna, yisra, qariib, bi9iid, oogaf
+- [Iraqi Dialect Familiarization Book](https://pdfcoffee.com/iraqi-dialect-familiarization-bookpdf-pdf-free.html): rooH gubal, daiwer yimna, daiwer yisra, hna, hnak, shbeek, ma yKhalif
+- [Iraqi phrasebook, Qvyshift](https://www.qvyshift.com/phrasebook/iraqi-arabic/): areed, ma areed, simach, laHam, shakar, timmen, inreed inrooH lil
+- [Hachi: hospitality phrases](https://www.tryhachi.com/blog/iraqi-hospitality-ala-rasi-phrases) and [emotions](https://www.tryhachi.com/blog/iraqi-arabic-emotions-farhan-zalan): 3ala rasi, min 3yooni, hala beek, tfaddal, 3ashat eedak, farhan, mareedh
+- [Easy Arabic Now: Iraqi food phrases](https://easyarabicnow.com/iraqi-food-arabic-10-phrases-to-use-at-the-table/): kullish tayyib, il-7isab, شبعت
+- [Shat Arabi: Iraqi words](https://shatarabi.com/blog/iraqi-words/): hassa, khosh walad, dhayij/dhayja, shbeek
+- [Parallel Arabic: Iraqi phrases](https://www.parallel-arabic.com/iraqi/phrases): beesh, mashghool, mabrook
+
 ## Saudi units 7 to 10 (decisions, 9 Dec 2026)
 
 Units: Time and days (22 phrases), Getting around (16), Shopping (17), Feelings and everyday words (17). 71 phrases, 17 lessons, 24 marked `check`. Written without a native speaker, from general knowledge of Najdi and Gulf speech, not researched against sources this time, so anything less than sure is flagged and goes to the native speaker through `/verify/saudi-najdi/`.

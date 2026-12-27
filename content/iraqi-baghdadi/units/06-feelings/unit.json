@@ -1,0 +1,20 @@
+{
+  "id": "06-feelings",
+  "order": 6,
+  "title": "Feelings and warm words",
+  "summary": "Say how you feel, ask what is wrong, and use the small kind words Iraqis say all day.",
+  "canDo": [
+    "Say you are tired, happy, upset, busy or ill",
+    "Ask what is wrong and wish someone well",
+    "Use hassa, yalla, inshallah and mashallah in the right place",
+    "Congratulate someone and agree to a favour warmly"
+  ],
+  "lessons": [
+    "36-how-you-feel",
+    "37-whats-wrong",
+    "38-little-words",
+    "39-warm-words",
+    "40-feelings-review",
+    "41-heart-to-heart"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "40-feelings-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "ani-ta3ban",
+        "leesh",
+        "hassa",
+        "mabrook",
+        "inshallah"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-dhayij",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "salamtak",
+      "show": "arabizi"
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-mashghool",
+      "show": "en"
+    },
+    {
+      "type": "build",
+      "phrase": "allah-ybarik-beek",
+      "extra": [
+        {
+          "ar": "راسي",
+          "arabizi": "rasi"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ma-ykhalif",
+      "extra": [
+        {
+          "ar": "ماكو",
+          "arabizi": "maku"
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shbeek",
+        "3ala-rasi",
+        "ma-ykhalif",
+        "khosh-fikra"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Cheering someone up",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shbeek"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-za3lan"
+        },
+        {
+          "who": "A",
+          "phrase": "ma-ykhalif"
+        },
+        {
+          "who": "A",
+          "phrase": "yalla-nroo7"
+        },
+        {
+          "who": "B",
+          "phrase": "khosh-fikra"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "min-3yooni",
+      "show": "ar"
+    },
+    {
+      "type": "type",
+      "phrase": "shbeek",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-za3lan",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "hassa",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ma-ykhalif",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "yalla",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

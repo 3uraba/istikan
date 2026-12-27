@@ -1,0 +1,142 @@
+{
+  "id": "25-tea",
+  "title": "A glass of tea",
+  "minutes": 7,
+  "teaches": [
+    "chay",
+    "mayy",
+    "shakar",
+    "istikan-chay",
+    "chay-bidun-shakar",
+    "tfaddal"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "chay"
+    },
+    {
+      "type": "teach",
+      "phrase": "mayy"
+    },
+    {
+      "type": "choose",
+      "phrase": "mayy",
+      "show": "arabizi"
+    },
+    {
+      "type": "teach",
+      "phrase": "shakar"
+    },
+    {
+      "type": "teach",
+      "phrase": "istikan-chay"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "chay",
+        "mayy",
+        "shakar",
+        "istikan-chay"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "chay-bidun-shakar"
+    },
+    {
+      "type": "teach",
+      "phrase": "tfaddal"
+    },
+    {
+      "type": "choose",
+      "phrase": "tfaddal",
+      "show": "ar"
+    },
+    {
+      "type": "dialogue",
+      "title": "In a tea house",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "tfaddal"
+        },
+        {
+          "who": "B",
+          "phrase": "areed"
+        },
+        {
+          "who": "B",
+          "phrase": "istikan-chay"
+        },
+        {
+          "who": "B",
+          "phrase": "chay-bidun-shakar"
+        },
+        {
+          "who": "A",
+          "phrase": "tfaddal"
+        },
+        {
+          "who": "B",
+          "phrase": "shukran"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "istikan-chay",
+      "extra": [
+        {
+          "ar": "ماي",
+          "arabizi": "mayy"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "chay-bidun-shakar",
+      "extra": [
+        {
+          "ar": "مَعَ",
+          "arabizi": "ma3a"
+        }
+      ],
+      "why": "bidun is without; ma3a is with."
+    },
+    {
+      "type": "choose",
+      "phrase": "shakar",
+      "show": "en"
+    },
+    {
+      "type": "type",
+      "phrase": "chay",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "mayy",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "tfaddal",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "chay",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "istikan-chay"
+    }
+  ]
+}

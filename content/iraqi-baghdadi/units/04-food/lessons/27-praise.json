@@ -1,0 +1,125 @@
+{
+  "id": "27-praise",
+  "title": "Praising the cook",
+  "minutes": 7,
+  "teaches": [
+    "kullish-tayyib",
+    "3ashat-eedak",
+    "shiba3it",
+    "bil-3afya",
+    "il-hisab"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "kullish-tayyib"
+    },
+    {
+      "type": "teach",
+      "phrase": "3ashat-eedak"
+    },
+    {
+      "type": "choose",
+      "phrase": "3ashat-eedak",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "shiba3it"
+    },
+    {
+      "type": "teach",
+      "phrase": "bil-3afya"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "kullish-tayyib",
+        "3ashat-eedak",
+        "shiba3it",
+        "bil-3afya"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "il-hisab"
+    },
+    {
+      "type": "choose",
+      "phrase": "il-hisab",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "After dinner",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "bil-3afya"
+        },
+        {
+          "who": "B",
+          "phrase": "kullish-tayyib"
+        },
+        {
+          "who": "B",
+          "phrase": "3ashat-eedak"
+        },
+        {
+          "who": "A",
+          "phrase": "tfaddal"
+        },
+        {
+          "who": "B",
+          "phrase": "shiba3it"
+        },
+        {
+          "who": "B",
+          "phrase": "zeyn-il-hamdilla"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "kullish-tayyib",
+      "extra": [
+        {
+          "ar": "زين",
+          "arabizi": "zeyn"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "3ashat-eedak",
+      "extra": [
+        {
+          "ar": "أَهْلَك",
+          "arabizi": "ahlak"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "kullish-tayyib",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "3ashat-eedak",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "il-hisab",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "3ashat-eedak"
+    }
+  ]
+}

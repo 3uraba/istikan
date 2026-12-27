@@ -1,0 +1,124 @@
+{
+  "id": "24-hungry",
+  "title": "Hungry and thirsty",
+  "minutes": 5,
+  "teaches": [
+    "ani-joo3an",
+    "ani-3atshan",
+    "areed",
+    "ma-areed"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "ani-joo3an"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-3atshan"
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-joo3an",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "areed"
+    },
+    {
+      "type": "teach",
+      "phrase": "ma-areed"
+    },
+    {
+      "type": "pattern",
+      "text": "ma goes in front of a verb to make it negative.",
+      "phrases": [
+        "areed",
+        "ma-areed",
+        "ma-afham"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "ani-joo3an",
+        "ani-3atshan",
+        "areed",
+        "ma-areed"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "At a friend's house",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shlonak"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-joo3an"
+        },
+        {
+          "who": "B",
+          "phrase": "w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "ani-3atshan"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ma-areed",
+      "show": "arabizi",
+      "why": "ma makes it negative."
+    },
+    {
+      "type": "build",
+      "phrase": "ani-joo3an",
+      "extra": [
+        {
+          "ar": "أنا",
+          "arabizi": "ana"
+        }
+      ],
+      "why": "Iraqi says ani, not ana."
+    },
+    {
+      "type": "build",
+      "phrase": "ma-areed",
+      "extra": [
+        {
+          "ar": "مو",
+          "arabizi": "mu"
+        }
+      ],
+      "why": "Verbs take ma; mu goes with descriptions, as in mu 3iraqi."
+    },
+    {
+      "type": "type",
+      "phrase": "areed",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-3atshan",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "areed",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "ani-joo3an"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "37-whats-wrong",
+  "title": "What's wrong?",
+  "minutes": 7,
+  "teaches": [
+    "shbeek",
+    "ani-dhayij",
+    "leesh",
+    "salamtak",
+    "ma-ykhalif"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "shbeek"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-dhayij"
+    },
+    {
+      "type": "choose",
+      "phrase": "shbeek",
+      "show": "ar",
+      "why": "sh- is what, beek is in you."
+    },
+    {
+      "type": "teach",
+      "phrase": "leesh"
+    },
+    {
+      "type": "teach",
+      "phrase": "salamtak"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "shbeek",
+        "ani-dhayij",
+        "leesh",
+        "salamtak"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "ma-ykhalif"
+    },
+    {
+      "type": "choose",
+      "phrase": "ma-ykhalif",
+      "show": "arabizi"
+    },
+    {
+      "type": "dialogue",
+      "title": "Looking low",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shbeek"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-dhayij"
+        },
+        {
+          "who": "A",
+          "phrase": "leesh"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-mareedh"
+        },
+        {
+          "who": "A",
+          "phrase": "salamtak"
+        },
+        {
+          "who": "B",
+          "phrase": "allah-ysallmak"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ma-ykhalif",
+      "extra": [
+        {
+          "ar": "مو",
+          "arabizi": "mu"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ani-dhayij",
+      "extra": [
+        {
+          "ar": "زَعْلان",
+          "arabizi": "za3lan"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "salamtak",
+      "show": "en"
+    },
+    {
+      "type": "type",
+      "phrase": "shbeek",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "leesh",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ma-ykhalif",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "leesh",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "shbeek"
+    }
+  ]
+}

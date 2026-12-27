@@ -1,0 +1,127 @@
+{
+  "id": "33-how-far",
+  "title": "How far is it",
+  "minutes": 7,
+  "teaches": [
+    "qareeb",
+    "bi3eed",
+    "bi3eed-min-hna",
+    "shgadd-yakhudh",
+    "nuss-sa3a"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "qareeb"
+    },
+    {
+      "type": "teach",
+      "phrase": "bi3eed"
+    },
+    {
+      "type": "choose",
+      "phrase": "bi3eed",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "bi3eed-min-hna"
+    },
+    {
+      "type": "teach",
+      "phrase": "shgadd-yakhudh"
+    },
+    {
+      "type": "teach",
+      "phrase": "nuss-sa3a"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "qareeb",
+        "bi3eed-min-hna",
+        "shgadd-yakhudh",
+        "nuss-sa3a"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Walk or drive",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "wein-is-soog"
+        },
+        {
+          "who": "B",
+          "phrase": "hnak"
+        },
+        {
+          "who": "A",
+          "phrase": "bi3eed-min-hna"
+        },
+        {
+          "who": "B",
+          "phrase": "la"
+        },
+        {
+          "who": "B",
+          "phrase": "qareeb"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "shgadd-yakhudh",
+      "show": "ar"
+    },
+    {
+      "type": "build",
+      "phrase": "bi3eed-min-hna",
+      "extra": [
+        {
+          "ar": "قَريب",
+          "arabizi": "qareeb"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "nuss-sa3a",
+      "extra": [
+        {
+          "ar": "شْوَيَّة",
+          "arabizi": "shwayya"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "qareeb",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "bi3eed",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "nuss-sa3a",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "bi3eed",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "bi3eed-min-hna"
+    }
+  ]
+}

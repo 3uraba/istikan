@@ -1,0 +1,123 @@
+{
+  "id": "34-around-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "is-soog",
+        "taksi",
+        "hnak",
+        "qareeb",
+        "beesh"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "il-mustashfa",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "roo7-gubal",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "nuss-sa3a",
+      "show": "arabizi"
+    },
+    {
+      "type": "build",
+      "phrase": "areed-aroo7-lil-ma6ar",
+      "extra": [
+        {
+          "ar": "يِسْرَة",
+          "arabizi": "yisra"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ogaf-hna",
+      "extra": [
+        {
+          "ar": "گُبَل",
+          "arabizi": "gubal"
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "daywir-yimna",
+        "daywir-yisra",
+        "bi3eed",
+        "il-findiq"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Across town",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "areed-aroo7-lil-ma6ar"
+        },
+        {
+          "who": "B",
+          "phrase": "maku-mushkila"
+        },
+        {
+          "who": "A",
+          "phrase": "shgadd-yakhudh"
+        },
+        {
+          "who": "B",
+          "phrase": "nuss-sa3a"
+        },
+        {
+          "who": "A",
+          "phrase": "yalla-nroo7"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "bi3eed-min-hna",
+      "show": "ar"
+    },
+    {
+      "type": "type",
+      "phrase": "wein-is-soog",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "beesh",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ogaf-hna",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "il-ma6ar",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "hnak",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

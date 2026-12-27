@@ -1,0 +1,20 @@
+{
+  "id": "04-food",
+  "order": 4,
+  "title": "Food and tea",
+  "summary": "Say you are hungry, order tea and food, and thank whoever cooked it.",
+  "canDo": [
+    "Say you are hungry, thirsty or full",
+    "Order tea the way you like it, and ask what a place has",
+    "Name rice, bread, fish, meat and chicken",
+    "Praise the food, thank the cook and ask for the bill"
+  ],
+  "lessons": [
+    "24-hungry",
+    "25-tea",
+    "26-foods",
+    "27-praise",
+    "28-food-review",
+    "29-at-the-table"
+  ]
+}

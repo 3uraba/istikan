@@ -1,0 +1,131 @@
+{
+  "id": "28-food-review",
+  "title": "Unit review",
+  "minutes": 8,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "match",
+      "phrases": [
+        "timman",
+        "chay",
+        "khubuz",
+        "dijaj",
+        "shakar"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-3atshan",
+      "show": "ar"
+    },
+    {
+      "type": "choose",
+      "phrase": "mayy",
+      "show": "en"
+    },
+    {
+      "type": "choose",
+      "phrase": "tfaddal",
+      "show": "arabizi"
+    },
+    {
+      "type": "build",
+      "phrase": "chay-bidun-shakar",
+      "extra": [
+        {
+          "ar": "تِمَّن",
+          "arabizi": "timman"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ma-areed",
+      "extra": [
+        {
+          "ar": "شِنو",
+          "arabizi": "shinu"
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "areed",
+        "shiba3it",
+        "il-hisab",
+        "simach"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Dinner at a friend's",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "hala-wallah"
+        },
+        {
+          "who": "B",
+          "phrase": "shlonak"
+        },
+        {
+          "who": "A",
+          "phrase": "zeyn-il-hamdilla"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-joo3an"
+        },
+        {
+          "who": "A",
+          "phrase": "tfaddal"
+        },
+        {
+          "who": "B",
+          "phrase": "3ashat-eedak"
+        },
+        {
+          "who": "A",
+          "phrase": "bil-3afya"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "bil-3afya",
+      "show": "ar"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-joo3an",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "laham",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "kullish-tayyib",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "3ashat-eedak",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "timman",
+      "from": "en",
+      "answerIn": "ar"
+    }
+  ]
+}

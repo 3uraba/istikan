@@ -1,0 +1,20 @@
+{
+  "id": "05-getting-around",
+  "order": 5,
+  "title": "Getting around",
+  "summary": "Find places in town, take a taxi, direct the driver, and ask how far it is.",
+  "canDo": [
+    "Name places in town and ask where they are",
+    "Tell a taxi driver where you are going and ask the price",
+    "Say straight, left, right and stop here",
+    "Ask how far somewhere is and how long it takes"
+  ],
+  "lessons": [
+    "30-places",
+    "31-taxi",
+    "32-directions",
+    "33-how-far",
+    "34-around-review",
+    "35-baghdad-taxi"
+  ]
+}

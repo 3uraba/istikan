@@ -1,0 +1,136 @@
+{
+  "id": "32-directions",
+  "title": "Left, right, stop",
+  "minutes": 7,
+  "teaches": [
+    "roo7-gubal",
+    "daywir-yimna",
+    "daywir-yisra",
+    "ogaf-hna",
+    "hnak"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "roo7-gubal"
+    },
+    {
+      "type": "teach",
+      "phrase": "daywir-yimna"
+    },
+    {
+      "type": "teach",
+      "phrase": "daywir-yisra"
+    },
+    {
+      "type": "pattern",
+      "text": "yimna is right and yisra is left; gubal is straight on.",
+      "phrases": [
+        "roo7-gubal",
+        "daywir-yimna",
+        "daywir-yisra"
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "daywir-yisra",
+      "show": "arabizi",
+      "why": "yisra is left; yimna is right."
+    },
+    {
+      "type": "teach",
+      "phrase": "ogaf-hna"
+    },
+    {
+      "type": "teach",
+      "phrase": "hnak"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "roo7-gubal",
+        "daywir-yimna",
+        "daywir-yisra",
+        "ogaf-hna"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "Nearly there",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "wein-is-soog"
+        },
+        {
+          "who": "B",
+          "phrase": "roo7-gubal"
+        },
+        {
+          "who": "B",
+          "phrase": "daywir-yimna"
+        },
+        {
+          "who": "A",
+          "phrase": "hnak"
+        },
+        {
+          "who": "B",
+          "phrase": "ee"
+        },
+        {
+          "who": "B",
+          "phrase": "ogaf-hna"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "roo7-gubal",
+      "extra": [
+        {
+          "ar": "يِمْنَة",
+          "arabizi": "yimna"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ogaf-hna",
+      "extra": [
+        {
+          "ar": "هْناك",
+          "arabizi": "hnak"
+        }
+      ],
+      "why": "hna is here; hnak is there."
+    },
+    {
+      "type": "choose",
+      "phrase": "hnak",
+      "show": "en"
+    },
+    {
+      "type": "type",
+      "phrase": "ogaf-hna",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "daywir-yimna",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "daywir-yisra",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "ogaf-hna"
+    }
+  ]
+}

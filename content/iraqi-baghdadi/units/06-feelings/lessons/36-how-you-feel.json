@@ -1,0 +1,127 @@
+{
+  "id": "36-how-you-feel",
+  "title": "How you feel",
+  "minutes": 7,
+  "teaches": [
+    "ani-ta3ban",
+    "ani-far7an",
+    "ani-za3lan",
+    "ani-mashghool",
+    "ani-mareedh"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "ani-ta3ban"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-far7an"
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-far7an",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-za3lan"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-mashghool"
+    },
+    {
+      "type": "teach",
+      "phrase": "ani-mareedh"
+    },
+    {
+      "type": "pattern",
+      "text": "A woman adds -a: ta3bana, far7ana, mashghoola.",
+      "phrases": [
+        "ani-ta3ban",
+        "ani-far7an",
+        "ani-mashghool"
+      ]
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "ani-ta3ban",
+        "ani-far7an",
+        "ani-za3lan",
+        "ani-mashghool",
+        "ani-mareedh"
+      ]
+    },
+    {
+      "type": "dialogue",
+      "title": "On the phone",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shlonak"
+        },
+        {
+          "who": "B",
+          "phrase": "ani-ta3ban"
+        },
+        {
+          "who": "B",
+          "phrase": "w-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "ani-mashghool"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "ani-za3lan",
+      "show": "arabizi"
+    },
+    {
+      "type": "build",
+      "phrase": "ani-ta3ban",
+      "extra": [
+        {
+          "ar": "مو",
+          "arabizi": "mu"
+        }
+      ]
+    },
+    {
+      "type": "build",
+      "phrase": "ani-mareedh",
+      "extra": [
+        {
+          "ar": "تَعْبان",
+          "arabizi": "ta3ban"
+        }
+      ]
+    },
+    {
+      "type": "type",
+      "phrase": "ani-ta3ban",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-far7an",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "ani-mashghool",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "listen",
+      "phrase": "ani-ta3ban"
+    }
+  ]
+}

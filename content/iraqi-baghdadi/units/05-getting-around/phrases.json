@@ -1,0 +1,491 @@
+[
+  {
+    "id": "is-soog",
+    "ar": "السّوگ",
+    "arabizi": "is-soog",
+    "arabiziAlt": [
+      "il-soog",
+      "is-suug",
+      "issoog",
+      "is-soug"
+    ],
+    "en": "The market",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The bazaar or the shops.",
+    "avoid": "",
+    "dialectNote": "The q of MSA suq is said g, written گ. il- becomes is- before s.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place"
+    ]
+  },
+  {
+    "id": "il-findiq",
+    "ar": "الفِنْدِق",
+    "arabizi": "il-findiq",
+    "arabiziAlt": [
+      "il-funduq",
+      "il-findig",
+      "il-fundug"
+    ],
+    "en": "The hotel",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Where you are staying.",
+    "avoid": "",
+    "dialectNote": "Many people also say il-otel.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place"
+    ]
+  },
+  {
+    "id": "il-ma6ar",
+    "ar": "المَطار",
+    "arabizi": "il-ma6ar",
+    "arabiziAlt": [
+      "il-matar",
+      "il-mataar",
+      "il-ma6aar"
+    ],
+    "en": "The airport",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "For taxis and lifts.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place",
+      "travel"
+    ]
+  },
+  {
+    "id": "il-mustashfa",
+    "ar": "المُسْتَشْفى",
+    "arabizi": "il-mustashfa",
+    "arabiziAlt": [
+      "il-mustashfaa",
+      "il-mistashfa"
+    ],
+    "en": "The hospital",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Worth knowing before you need it.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place"
+    ]
+  },
+  {
+    "id": "wein-is-soog",
+    "ar": "وين السّوگ؟",
+    "arabizi": "wein is-soog?",
+    "arabiziAlt": [
+      "wein il-soog",
+      "weyn is-soog",
+      "wen is-suug"
+    ],
+    "en": "Where is the market?",
+    "literal": "where (is) the market",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Swap in any place: wein il-findiq?",
+    "avoid": "",
+    "dialectNote": "wein is where, as in min wein inta.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "place",
+      "question"
+    ]
+  },
+  {
+    "id": "taksi",
+    "ar": "تَكْسي",
+    "arabizi": "taksi",
+    "arabiziAlt": [
+      "taxi",
+      "teksi",
+      "taksee"
+    ],
+    "en": "Taxi",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The usual way across Baghdad.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "areed-aroo7-lil-ma6ar",
+    "ar": "أَريد أَروح لِلْمَطار",
+    "arabizi": "areed aroo7 lil-ma6ar",
+    "arabiziAlt": [
+      "areed arooh lil-matar",
+      "areed aroo7 lil-mataar",
+      "arid arooh lil-ma6ar"
+    ],
+    "en": "I want to go to the airport",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Telling a driver where you are going. Swap the place: lis-soog, lil-findiq.",
+    "avoid": "",
+    "dialectNote": "Iraqi puts two verbs side by side: areed aroo7, I want I go.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "travel",
+      "request"
+    ]
+  },
+  {
+    "id": "beesh",
+    "ar": "بيش؟",
+    "arabizi": "beesh?",
+    "arabiziAlt": [
+      "bish",
+      "beish",
+      "b-eesh"
+    ],
+    "en": "How much?",
+    "literal": "for what",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking a price. Point and say it, or agree a fare before you get in.",
+    "avoid": "",
+    "dialectNote": "Iraqi; Saudi says bikam.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "question",
+      "money"
+    ]
+  },
+  {
+    "id": "yalla-nroo7",
+    "ar": "يَلّا نْروح",
+    "arabizi": "yalla nroo7",
+    "arabiziAlt": [
+      "yalla nrooh",
+      "yala nroo7",
+      "yalla inroo7"
+    ],
+    "en": "Come on, let's go",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "informal",
+    "forms": {},
+    "use": "Getting everyone moving.",
+    "avoid": "",
+    "dialectNote": "n- in front of a verb means we.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "travel"
+    ]
+  },
+  {
+    "id": "roo7-gubal",
+    "ar": "روح گُبَل",
+    "arabizi": "roo7 gubal",
+    "arabiziAlt": [
+      "rooh gubal",
+      "ruh gubal",
+      "roo7 gubul"
+    ],
+    "en": "Go straight (to a man)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Directing a driver.",
+    "avoid": "",
+    "dialectNote": "gubal is very Iraqi. 3adil also means straight.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "direction",
+      "travel"
+    ]
+  },
+  {
+    "id": "daywir-yimna",
+    "ar": "دَيوِر يِمْنَة",
+    "arabizi": "daywir yimna",
+    "arabiziAlt": [
+      "daiwer yimna",
+      "daywer yimna",
+      "dawwir yimna"
+    ],
+    "en": "Turn right (to a man)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Directing a driver. yimna alone is fine too.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "From a US military phrasebook. Confirm people really say daywir for turn, or something else such as luf or inti yimna.",
+    "audio": null,
+    "tags": [
+      "direction",
+      "travel"
+    ]
+  },
+  {
+    "id": "daywir-yisra",
+    "ar": "دَيوِر يِسْرَة",
+    "arabizi": "daywir yisra",
+    "arabiziAlt": [
+      "daiwer yisra",
+      "daywer yisra",
+      "dawwir yisra"
+    ],
+    "en": "Turn left (to a man)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Directing a driver. yisra alone is fine too.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "As daywir yimna.",
+    "audio": null,
+    "tags": [
+      "direction",
+      "travel"
+    ]
+  },
+  {
+    "id": "ogaf-hna",
+    "ar": "أوگَف هْنا",
+    "arabizi": "ogaf hna",
+    "arabiziAlt": [
+      "oogaf hna",
+      "ugaf hna",
+      "ogaf hnaa",
+      "awgaf hna"
+    ],
+    "en": "Stop here (to a man)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "When you have arrived.",
+    "avoid": "",
+    "dialectNote": "From waqaf, with the q said as g.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "direction",
+      "travel"
+    ]
+  },
+  {
+    "id": "hnak",
+    "ar": "هْناك",
+    "arabizi": "hnak",
+    "arabiziAlt": [
+      "hnaak",
+      "hinak",
+      "hunak"
+    ],
+    "en": "There",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Pointing out a place. Its partner is hna, here.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "direction"
+    ]
+  },
+  {
+    "id": "qareeb",
+    "ar": "قَريب",
+    "arabizi": "qareeb",
+    "arabiziAlt": [
+      "qarib",
+      "gareeb",
+      "greeb"
+    ],
+    "en": "Near",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Answering how far it is.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "The phrasebook has qariib. Confirm it is said with q in Baghdad, not gireeb.",
+    "audio": null,
+    "tags": [
+      "distance"
+    ]
+  },
+  {
+    "id": "bi3eed",
+    "ar": "بِعيد",
+    "arabizi": "bi3eed",
+    "arabiziAlt": [
+      "b3eed",
+      "ba3eed",
+      "bi3id"
+    ],
+    "en": "Far",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Answering how far it is.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "distance"
+    ]
+  },
+  {
+    "id": "bi3eed-min-hna",
+    "ar": "بِعيد مِن هْنا؟",
+    "arabizi": "bi3eed min hna?",
+    "arabiziAlt": [
+      "b3eed min hna",
+      "ba3eed min hna",
+      "bi3eed minna"
+    ],
+    "en": "Is it far from here?",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Before you decide to walk.",
+    "avoid": "",
+    "dialectNote": "A yes-or-no question is the statement said with a rising voice.",
+    "check": true,
+    "checkNote": "Confirm min hna, or whether minna or minana is more natural.",
+    "audio": null,
+    "tags": [
+      "distance",
+      "question"
+    ]
+  },
+  {
+    "id": "shgadd-yakhudh",
+    "ar": "شْگَد ياخُذ؟",
+    "arabizi": "shgadd yakhudh?",
+    "arabiziAlt": [
+      "shgad yakhuth",
+      "shgadd ya5udh",
+      "shgad yakhudh",
+      "shgadd yakhith"
+    ],
+    "en": "How long does it take?",
+    "literal": "how much does it take",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "About a journey.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Built from shgadd (how much) and yakhudh (it takes). Confirm this is how you would ask about a journey.",
+    "audio": null,
+    "tags": [
+      "distance",
+      "question",
+      "time"
+    ]
+  },
+  {
+    "id": "nuss-sa3a",
+    "ar": "نُصّ ساعَة",
+    "arabizi": "nuss sa3a",
+    "arabiziAlt": [
+      "nus sa3a",
+      "nuss saa3a",
+      "nis sa3a"
+    ],
+    "en": "Half an hour",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "A common answer, whatever the traffic is doing.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm nuss rather than nisf or another vowel.",
+    "audio": null,
+    "tags": [
+      "time",
+      "distance"
+    ]
+  }
+]

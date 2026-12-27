@@ -1,0 +1,124 @@
+{
+  "id": "30-places",
+  "title": "Around town",
+  "minutes": 6,
+  "teaches": [
+    "is-soog",
+    "il-findiq",
+    "il-ma6ar",
+    "il-mustashfa",
+    "wein-is-soog"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "is-soog"
+    },
+    {
+      "type": "teach",
+      "phrase": "il-findiq"
+    },
+    {
+      "type": "choose",
+      "phrase": "is-soog",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "il-ma6ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "il-mustashfa"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "is-soog",
+        "il-findiq",
+        "il-ma6ar",
+        "il-mustashfa"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "wein-is-soog"
+    },
+    {
+      "type": "choose",
+      "phrase": "wein-is-soog",
+      "show": "arabizi",
+      "why": "wein is where."
+    },
+    {
+      "type": "dialogue",
+      "title": "Asking the way",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "law-sima7it"
+        },
+        {
+          "who": "A",
+          "phrase": "wein-is-soog"
+        },
+        {
+          "who": "B",
+          "phrase": "min-wein-inta"
+        },
+        {
+          "who": "A",
+          "phrase": "ani-min-landan"
+        },
+        {
+          "who": "B",
+          "phrase": "hala-wallah"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "il-ma6ar",
+      "show": "en"
+    },
+    {
+      "type": "build",
+      "phrase": "wein-is-soog",
+      "extra": [
+        {
+          "ar": "شِنو",
+          "arabizi": "shinu"
+        }
+      ],
+      "why": "wein is where; shinu is what."
+    },
+    {
+      "type": "type",
+      "phrase": "is-soog",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "il-findiq",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "wein-is-soog",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "il-ma6ar",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "wein-is-soog"
+    }
+  ]
+}

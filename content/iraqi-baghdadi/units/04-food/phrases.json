@@ -1,0 +1,566 @@
+[
+  {
+    "id": "ani-joo3an",
+    "ar": "آني جوعان",
+    "arabizi": "ani joo3an",
+    "arabiziAlt": [
+      "ani ju3an",
+      "aani joo3an",
+      "ani jo3an"
+    ],
+    "en": "I'm hungry",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني جوعانَة",
+        "arabizi": "ani joo3ana"
+      }
+    },
+    "use": "Saying you want to eat.",
+    "avoid": "",
+    "dialectNote": "Iraqi says joo3an with a long oo; Saudi says jaw3aan.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "feeling"
+    ]
+  },
+  {
+    "id": "ani-3atshan",
+    "ar": "آني عَطْشان",
+    "arabizi": "ani 3atshan",
+    "arabiziAlt": [
+      "ani 3a6shan",
+      "aani 3atshan",
+      "ani atshan"
+    ],
+    "en": "I'm thirsty",
+    "literal": "",
+    "addressee": null,
+    "speaker": "m",
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "آني عَطْشانَة",
+        "arabizi": "ani 3atshana"
+      }
+    },
+    "use": "Saying you want a drink.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "feeling"
+    ]
+  },
+  {
+    "id": "areed",
+    "ar": "أَريد",
+    "arabizi": "areed",
+    "arabiziAlt": [
+      "arid",
+      "ariid",
+      "ereed"
+    ],
+    "en": "I want",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Say it, then the thing: areed chay, I want tea. Normal in a shop or cafe, not rude.",
+    "avoid": "",
+    "dialectNote": "Iraqi areed; Saudi says abgha, Levantine biddi.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "request"
+    ]
+  },
+  {
+    "id": "ma-areed",
+    "ar": "ما أَريد",
+    "arabizi": "ma areed",
+    "arabiziAlt": [
+      "ma arid",
+      "maa areed",
+      "mareed"
+    ],
+    "en": "I don't want",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Turning something down. Add shukran to be polite.",
+    "avoid": "",
+    "dialectNote": "ma before a verb makes it negative, as in ma afham.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "request",
+      "negative"
+    ]
+  },
+  {
+    "id": "chay",
+    "ar": "چاي",
+    "arabizi": "chay",
+    "arabiziAlt": [
+      "chai",
+      "chaay",
+      "chaai"
+    ],
+    "en": "Tea",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "The drink offered at every visit.",
+    "avoid": "",
+    "dialectNote": "Iraqi chay with a ch; most other dialects say shay.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "drink"
+    ]
+  },
+  {
+    "id": "mayy",
+    "ar": "ماي",
+    "arabizi": "mayy",
+    "arabiziAlt": [
+      "may",
+      "maay",
+      "mai"
+    ],
+    "en": "Water",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking for water.",
+    "avoid": "",
+    "dialectNote": "Iraqi and Gulf; MSA says maa.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "drink"
+    ]
+  },
+  {
+    "id": "shakar",
+    "ar": "شَكَر",
+    "arabizi": "shakar",
+    "arabiziAlt": [
+      "sheker",
+      "shaker",
+      "shakkar"
+    ],
+    "en": "Sugar",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "For your tea.",
+    "avoid": "",
+    "dialectNote": "Iraqi shakar; Saudi and Levantine say sukkar.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "istikan-chay",
+    "ar": "اِسْتِكان چاي",
+    "arabizi": "istikan chay",
+    "arabiziAlt": [
+      "istikan chai",
+      "stikan chay",
+      "istikan chaay"
+    ],
+    "en": "A glass of tea",
+    "literal": "a small glass (of) tea",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Tea comes in a small waisted glass, the istikan this app is named after.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "drink"
+    ]
+  },
+  {
+    "id": "chay-bidun-shakar",
+    "ar": "چاي بِدون شَكَر",
+    "arabizi": "chay bidun shakar",
+    "arabiziAlt": [
+      "chai bidoon shakar",
+      "chay bdoon shakar",
+      "chay bidoon shakar"
+    ],
+    "en": "Tea without sugar",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Iraqi tea usually comes sweet, so say it when you order.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm bidun is natural here, rather than bila shakar or another way of saying it.",
+    "audio": null,
+    "tags": [
+      "food",
+      "drink",
+      "request"
+    ]
+  },
+  {
+    "id": "tfaddal",
+    "ar": "تْفَضَّل",
+    "arabizi": "tfaddal",
+    "arabiziAlt": [
+      "tfadhal",
+      "tfazzal",
+      "itfaddal",
+      "tfadhdhal"
+    ],
+    "en": "Here you go; go ahead (to a man)",
+    "literal": "",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "تْفَضَّلي",
+        "arabizi": "tfaddali"
+      }
+    },
+    "use": "Handing someone something, or inviting them to sit, eat or come in.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "politeness"
+    ]
+  },
+  {
+    "id": "timman",
+    "ar": "تِمَّن",
+    "arabizi": "timman",
+    "arabiziAlt": [
+      "timmen",
+      "temman",
+      "timen"
+    ],
+    "en": "Rice",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Eaten with most meals.",
+    "avoid": "",
+    "dialectNote": "The usual Iraqi word; most other dialects say ruzz, which Iraqis understand too.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "khubuz",
+    "ar": "خُبُز",
+    "arabizi": "khubuz",
+    "arabiziAlt": [
+      "khubz",
+      "khubiz",
+      "5ubuz"
+    ],
+    "en": "Bread",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Flat bread from a clay oven.",
+    "avoid": "",
+    "dialectNote": "A second u slips in: khubuz, not khubz.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "simach",
+    "ar": "سِمَچ",
+    "arabizi": "simach",
+    "arabiziAlt": [
+      "simac",
+      "semach",
+      "simech"
+    ],
+    "en": "Fish",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Baghdad is known for masguf, fish grilled by the fire.",
+    "avoid": "",
+    "dialectNote": "Iraqi turns the k of samak into ch.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "laham",
+    "ar": "لَحَم",
+    "arabizi": "la7am",
+    "arabiziAlt": [
+      "laham",
+      "la7m",
+      "lahm"
+    ],
+    "en": "Meat",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Usually lamb or beef.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "dijaj",
+    "ar": "دِجاج",
+    "arabizi": "dijaj",
+    "arabiziAlt": [
+      "dajaj",
+      "djaj",
+      "dijaaj"
+    ],
+    "en": "Chicken",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "On nearly every menu.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm the first vowel in Baghdad: dijaj or dajaj.",
+    "audio": null,
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "shinu-3idkum",
+    "ar": "شِنو عِدْكُم؟",
+    "arabizi": "shinu 3idkum?",
+    "arabiziAlt": [
+      "shinu 3indkum",
+      "shnu 3idkum",
+      "shino 3idkum"
+    ],
+    "en": "What do you have?",
+    "literal": "what (is) at you",
+    "addressee": "pl",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Asking a cafe or restaurant what is on offer.",
+    "avoid": "",
+    "dialectNote": "-kum speaks to a group, as in shlonkum.",
+    "check": true,
+    "checkNote": "Confirm 3idkum here, or 3indkum. Earlier lessons use 3indak.",
+    "audio": null,
+    "tags": [
+      "food",
+      "question"
+    ]
+  },
+  {
+    "id": "kullish-tayyib",
+    "ar": "كُلِّش طَيِّب",
+    "arabizi": "kullish tayyib",
+    "arabiziAlt": [
+      "kullish tayib",
+      "killish tayyib",
+      "kulish tayyib",
+      "kullish 6ayyib"
+    ],
+    "en": "Very tasty",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Praising the food.",
+    "avoid": "",
+    "dialectNote": "kullish means very, as in kullish zeyn.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "praise"
+    ]
+  },
+  {
+    "id": "3ashat-eedak",
+    "ar": "عاشَت إيدَك",
+    "arabizi": "3ashat eedak",
+    "arabiziAlt": [
+      "3ashat idak",
+      "ashat eedak",
+      "3aashat eedak"
+    ],
+    "en": "Bless your hands (to a man)",
+    "literal": "may your hand live",
+    "addressee": "m",
+    "speaker": null,
+    "register": "neutral",
+    "forms": {
+      "f": {
+        "ar": "عاشَت إيدِچ",
+        "arabizi": "3ashat eedich"
+      }
+    },
+    "use": "To whoever cooked, or did you a good turn.",
+    "avoid": "",
+    "dialectNote": "The reply is w-eedak, and yours.",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "thanks",
+      "blessing"
+    ]
+  },
+  {
+    "id": "shiba3it",
+    "ar": "شِبَعِت",
+    "arabizi": "shiba3it",
+    "arabiziAlt": [
+      "shib3it",
+      "shaba3it",
+      "shaba3t",
+      "shiba3t"
+    ],
+    "en": "I'm full",
+    "literal": "I have become full",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Say it more than once: hosts keep serving. Add il-7amdilla.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Written شبعت. Confirm how it is said in Baghdad: shiba3it, shib3it or shaba3it.",
+    "audio": null,
+    "tags": [
+      "food",
+      "feeling"
+    ]
+  },
+  {
+    "id": "bil-3afya",
+    "ar": "بِالعافِيَة",
+    "arabizi": "bil-3afya",
+    "arabiziAlt": [
+      "bil 3afya",
+      "bil-3afia",
+      "bel3afya"
+    ],
+    "en": "Enjoy your meal",
+    "literal": "with good health",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "To someone eating, or who has just eaten.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": true,
+    "checkNote": "Confirm this is what Baghdadis say around a meal, and the usual reply.",
+    "audio": null,
+    "tags": [
+      "food",
+      "blessing"
+    ]
+  },
+  {
+    "id": "il-hisab",
+    "ar": "الحِساب",
+    "arabizi": "il-7isab",
+    "arabiziAlt": [
+      "il-hisab",
+      "il-7saab",
+      "le7saab",
+      "li-hsaab"
+    ],
+    "en": "The bill",
+    "literal": "",
+    "addressee": null,
+    "speaker": null,
+    "register": "neutral",
+    "forms": {},
+    "use": "Say it with law sima7it to ask for the bill.",
+    "avoid": "",
+    "dialectNote": "",
+    "check": false,
+    "checkNote": "",
+    "audio": null,
+    "tags": [
+      "food",
+      "request"
+    ]
+  }
+]

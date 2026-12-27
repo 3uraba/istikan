@@ -1,0 +1,131 @@
+{
+  "id": "26-foods",
+  "title": "On the table",
+  "minutes": 7,
+  "teaches": [
+    "timman",
+    "khubuz",
+    "simach",
+    "laham",
+    "dijaj",
+    "shinu-3idkum"
+  ],
+  "steps": [
+    {
+      "type": "teach",
+      "phrase": "timman"
+    },
+    {
+      "type": "teach",
+      "phrase": "khubuz"
+    },
+    {
+      "type": "choose",
+      "phrase": "timman",
+      "show": "ar"
+    },
+    {
+      "type": "teach",
+      "phrase": "simach"
+    },
+    {
+      "type": "teach",
+      "phrase": "laham"
+    },
+    {
+      "type": "teach",
+      "phrase": "dijaj"
+    },
+    {
+      "type": "match",
+      "phrases": [
+        "timman",
+        "khubuz",
+        "simach",
+        "laham",
+        "dijaj"
+      ]
+    },
+    {
+      "type": "teach",
+      "phrase": "shinu-3idkum"
+    },
+    {
+      "type": "choose",
+      "phrase": "shinu-3idkum",
+      "show": "arabizi",
+      "why": "shinu is what."
+    },
+    {
+      "type": "dialogue",
+      "title": "Ordering lunch",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shinu-3idkum"
+        },
+        {
+          "who": "B",
+          "phrase": "timman"
+        },
+        {
+          "who": "B",
+          "phrase": "simach"
+        },
+        {
+          "who": "A",
+          "phrase": "areed"
+        },
+        {
+          "who": "A",
+          "phrase": "simach"
+        }
+      ]
+    },
+    {
+      "type": "choose",
+      "phrase": "simach",
+      "show": "en",
+      "why": "Iraqi says simach where others say samak."
+    },
+    {
+      "type": "build",
+      "phrase": "shinu-3idkum",
+      "extra": [
+        {
+          "ar": "وين",
+          "arabizi": "wein"
+        }
+      ],
+      "why": "shinu is what; wein is where."
+    },
+    {
+      "type": "type",
+      "phrase": "timman",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "khubuz",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "laham",
+      "from": "en",
+      "answerIn": "arabizi"
+    },
+    {
+      "type": "type",
+      "phrase": "simach",
+      "from": "en",
+      "answerIn": "ar"
+    },
+    {
+      "type": "listen",
+      "phrase": "timman"
+    }
+  ]
+}

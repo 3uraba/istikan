@@ -1,0 +1,101 @@
+{
+  "id": "41-heart-to-heart",
+  "title": "Longer practice",
+  "minutes": 9,
+  "teaches": [],
+  "steps": [
+    {
+      "type": "sentence",
+      "phrases": [
+        "shbeek",
+        "ani-ta3ban"
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "khosh-fikra",
+        "yalla-nroo7"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "A friend calls",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "shbeek",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "ani-ta3ban",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "leesh",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "ani-mareedh",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "salamtak",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "allah-ysallmak",
+          "you": true
+        }
+      ]
+    },
+    {
+      "type": "sentence",
+      "phrases": [
+        "3ala-rasi",
+        "min-3yooni"
+      ]
+    },
+    {
+      "type": "reply",
+      "title": "You have good news",
+      "lines": [
+        {
+          "who": "A",
+          "phrase": "mabrook",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "allah-ybarik-beek",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "ani-far7an",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "hala-beek",
+          "you": true
+        },
+        {
+          "who": "A",
+          "phrase": "yalla-nroo7",
+          "you": false
+        },
+        {
+          "who": "You",
+          "phrase": "khosh-fikra",
+          "you": true
+        }
+      ]
+    }
+  ]
+}
