@@ -13,16 +13,17 @@ export const DEFAULT_DIALECT = DIALECT_IDS[0];
 type DialectFile = { name: string; short: string; variety: string; units: string[]; arabizi: ArabiziRow[] };
 export const dialects = DIALECT_IDS.map((id) => ({ id, ...get<DialectFile>(`${id}/dialect.json`) }));
 
-/** Recordings, by phrase id: content/<dialect>/audio/<phrase id>.m4a (or mp3, wav...) needs no edit to the phrase. */
-const recordings = (dialect: string): Record<string, string> => {
-  const dir = path.join('content', dialect, 'audio');
+/** Recordings, by phrase id: content/<dialect>/audio/<phrase id>.m4a (or mp3, wav...) needs no edit to the phrase.
+ *  audio/computer/ holds stand-ins made by scripts/make-voice.mjs: used only when there is no real recording, and labelled. */
+const recordings = (dialect: string, sub = ''): Record<string, string> => {
+  const dir = path.join('content', dialect, 'audio', sub);
   if (!fs.existsSync(dir)) return {};
-  return Object.fromEntries(fs.readdirSync(dir).filter((f) => /\.(m4a|mp3|ogg|opus|wav|webm)$/i.test(f)).map((f) => [path.parse(f).name, f]));
+  return Object.fromEntries(fs.readdirSync(dir).filter((f) => /\.(m4a|mp3|ogg|opus|wav|webm)$/i.test(f)).map((f) => [path.parse(f).name, sub ? `${sub}/${f}` : f]));
 };
 
 export type FullUnit = Unit & { dialect: string; phrases: Phrase[]; lessonData: Lesson[] };
 
-export const units: FullUnit[] = dialects.flatMap((d) => { const audio = recordings(d.id); return d.units.map((uid) => {
+export const units: FullUnit[] = dialects.flatMap((d) => { const audio = { ...recordings(d.id, 'computer'), ...recordings(d.id) }; return d.units.map((uid) => {
   const base = `${d.id}/units/${uid}`;
   const unit = get<Unit>(`${base}/unit.json`);
   return {

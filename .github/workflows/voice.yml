@@ -1,0 +1,46 @@
+name: Computer voice
+
+# Makes stand-in audio with Azure Speech and puts it on the branch computer-voice, so it can be heard before it goes live.
+# Needs the secret AZURE_SPEECH_KEY. Region: the variable AZURE_SPEECH_REGION, or uksouth if that isn't set.
+on:
+  workflow_dispatch:
+    inputs:
+      dialect:
+        description: Course
+        type: choice
+        options: [iraqi-baghdadi, saudi-najdi]
+        default: iraqi-baghdadi
+      voice:
+        description: Voice
+        type: choice
+        options: [male, female]
+        default: male
+
+permissions:
+  contents: write
+
+concurrency: computer-voice
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Make the clips
+        run: node scripts/make-voice.mjs "$DIALECT" "$VOICE"
+        env:
+          DIALECT: ${{ inputs.dialect }}
+          VOICE: ${{ inputs.voice }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+      - name: Put them on the computer-voice branch
+        if: ${{ !cancelled() }}
+        run: |
+          git add content/*/audio/computer
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git -c user.name=3uraba -c user.email=3uraba@users.noreply.github.com commit -m "Computer voice clips"
+          git push --force origin HEAD:computer-voice

@@ -4,13 +4,13 @@ import path from 'node:path';
 const out = 'public/audio';
 fs.rmSync(out, { recursive: true, force: true });
 let n = 0;
-for (const d of fs.readdirSync('content')) {
-  const dir = path.join('content', d, 'audio');
+for (const d of fs.readdirSync('content')) for (const sub of ['', 'computer']) {
+  const dir = path.join('content', d, 'audio', sub);
   if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir)) {
     if (!/\.(m4a|mp3|ogg|opus|wav|webm)$/i.test(f)) continue;
-    fs.mkdirSync(out, { recursive: true });
-    fs.copyFileSync(path.join(dir, f), path.join(out, f));
+    fs.mkdirSync(path.join(out, sub), { recursive: true });
+    fs.copyFileSync(path.join(dir, f), path.join(out, sub, f));
     n++;
   }
 }

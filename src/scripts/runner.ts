@@ -69,7 +69,8 @@ function audioBtn(p: Phrase) {
   const play = () => { a.currentTime = 0; a.play().catch(() => {}); };
   b.addEventListener('click', play);
   play(); // heard as soon as it's shown; browsers that block sound before the first tap leave the button
-  return b;
+  // Stand-in clips are always labelled, so nobody takes a computer's accent for a Baghdadi's.
+  return p.audio.startsWith('computer/') ? h('div', { class: 'stack-s' }, b, h('p', { class: 'xs muted' }, 'Computer voice')) : b;
 }
 
 const ADDR: Record<string, string> = { m: 'to a man', f: 'to a woman', pl: 'to a group' };

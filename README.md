@@ -140,7 +140,7 @@ content/iraqi-baghdadi/
     unit.json                      title, summary, lesson order
     phrases.json                   every phrase in the unit
     lessons/01-hello.json          steps that use phrase ids
-  audio/                           recordings (none yet)
+  audio/                           recordings; audio/computer/ holds labelled computer-voice stand-ins
 ```
 
 - Phrases marked `"check": true` still need a native speaker to confirm them, and `checkNote` says what's in doubt. The printable list is at `/check/`.

@@ -7,7 +7,8 @@ export function getStaticPaths() { return dialects.map((d) => ({ params: { diale
 const { d } = Astro.props;
 const mine = units.filter((u) => u.dialect === d.id);
 const all = mine.flatMap((u) => u.phrases);
-const left = all.filter((p) => !p.audio).length;
+const isReal = (a: string | null) => !!a && !a.startsWith('computer/');
+const left = all.filter((p) => !isReal(p.audio)).length;
 ---
 <Base title={`Record the ${d.short} phrases`} bare noindex>
   <main class="wrap"><div class="page stack-l rec">
@@ -29,7 +30,7 @@ const left = all.filter((p) => !p.audio).length;
             <li class="rec__item">
               <p class="ar rec__ar" lang="ar" dir="rtl">{p.ar}</p>
               <p class="small">{p.arabizi} <span class="muted">· {p.en}</span></p>
-              <p class="spec">{p.id}.m4a{p.audio ? ' · recorded' : ''}{p.check ? ' · check first' : ''}</p>
+              <p class="spec">{p.id}.m4a{isReal(p.audio) ? ' · recorded' : ''}{p.check ? ' · check first' : ''}</p>
             </li>
           ))}
         </ol>
