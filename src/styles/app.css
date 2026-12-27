@@ -153,6 +153,7 @@ a.row:active { transform: translateX(var(--s-1)); }
 .entry { padding-block: var(--s-3); border-bottom: var(--hair) solid var(--line); }
 .entry summary { list-style: none; cursor: pointer; min-height: var(--tap); }
 .entry summary::-webkit-details-marker { display: none; }
+.entry__audio { margin-top: var(--s-3); }
 .entry dl { display: grid; grid-template-columns: auto 1fr; gap: var(--s-1) var(--s-3); margin: var(--s-3) 0 0; font-size: var(--t-s); }
 .entry dt { font-family: var(--mono); font-size: var(--t-xs); color: var(--muted); padding-top: var(--dt-nudge); }
 .entry dd { margin: 0; }

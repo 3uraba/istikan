@@ -9,8 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-// Voices by accent from the ElevenLabs library. Saudi has none chosen yet: pass --voice.
-const VOICES = { 'iraqi-baghdadi': '9FHjCdVXgA4tYxIYHTcZ', 'saudi-najdi': '' };
+// Voices from the ElevenLabs library. Iraqi is Ahmed Muhammed (Calm, Friendly). Saudi has none chosen yet: pass --voice.
+const VOICES = { 'iraqi-baghdadi': 'KvjjUiySdVuOZkGn7UQF', 'saudi-najdi': '' };
 const { values: opt, positionals } = parseArgs({ allowPositionals: true, options: { voice: { type: 'string' }, model: { type: 'string' }, only: { type: 'string' }, out: { type: 'string' } } });
 const dialect = positionals[0] ?? 'iraqi-baghdadi';
 const key = process.env.ELEVENLABS_API_KEY;
@@ -58,9 +58,11 @@ async function clip(text) {
 
 console.log(`${todo.length} clips to make, voice ${voice}, model ${model}, ${todo.reduce((n, p) => n + (say[p.id] ?? p.ar).length, 0)} characters.`);
 const failed = [];
-for (const p of todo) {
+const queue = [...todo];
+// Three at a time; a 429 for too many at once is retried in clip().
+await Promise.all([1, 2, 3].map(async () => { for (let p; (p = queue.shift());) {
   try { fs.writeFileSync(path.join(out, `${p.id}.mp3`), await clip(say[p.id] ?? p.ar)); }
   catch (e) { failed.push(p.id); console.error(`${p.id}: ${e.message}`); }
-}
+} }));
 console.log(`Made ${todo.length - failed.length}, failed ${failed.length}.`);
 if (failed.length) process.exitCode = 1;

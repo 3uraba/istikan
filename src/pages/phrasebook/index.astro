@@ -21,6 +21,7 @@ const FORM: Record<string, string> = { m: 'To a man', f: 'Woman', pl: 'To a grou
           {u.phrases.map((p) => (
             <details class="entry" data-id={p.id} data-text={`${p.en} ${p.arabizi} ${p.arabiziAlt.join(' ')} ${bare(p.ar)} ${p.tags.join(' ')}`.toLowerCase()}>
               <summary><Phrase p={p} /></summary>
+              {p.audio && <div class="stack-s entry__audio"><button class="btn btn--quiet" type="button" data-play={`/audio/${p.audio}`} aria-label={`Play ${p.arabizi}`}>Play</button>{p.audio.startsWith('computer/') && <p class="xs muted">Computer voice</p>}</div>}
               <dl>
                 {p.literal && <><dt>literally</dt><dd>{p.literal}</dd></>}
                 {(p.addressee || p.speaker || p.register !== 'neutral') && <><dt>who</dt><dd>{[p.addressee && ADDR[p.addressee], p.speaker && SPK[p.speaker], p.register !== 'neutral' && p.register].filter(Boolean).join(', ')}</dd></>}
@@ -63,6 +64,11 @@ const FORM: Record<string, string> = { m: 'To a man', f: 'Woman', pl: 'To a grou
     empty.hidden = shown > 0;
     count.textContent = nLearned ? `${nLearned} phrase${nLearned === 1 ? '' : 's'} learned so far. Tap one for when to use it.` : 'No lessons done yet, so this shows every phrase. Tap one for when to use it.';
   };
+  const player = new Audio(); // one player, so a new phrase stops the last one
+  document.querySelectorAll<HTMLElement>('[data-play]').forEach((b) => b.addEventListener('click', () => {
+    player.src = b.dataset.play!;
+    player.play().catch(() => {});
+  }));
   search.addEventListener('input', apply);
   all.addEventListener('change', apply);
   apply();
