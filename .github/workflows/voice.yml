@@ -1,7 +1,7 @@
 name: Computer voice
 
-# Makes stand-in audio with Azure Speech and puts it on the branch computer-voice, so it can be heard before it goes live.
-# Needs the secret AZURE_SPEECH_KEY. Region: the variable AZURE_SPEECH_REGION, or uksouth if that isn't set.
+# Makes stand-in audio with ElevenLabs and puts it on the branch computer-voice, so it can be heard before it goes live.
+# Needs the secret ELEVENLABS_API_KEY, on a paid plan (free plans can't use library voices or be used commercially).
 on:
   workflow_dispatch:
     inputs:
@@ -11,10 +11,9 @@ on:
         options: [iraqi-baghdadi, saudi-najdi]
         default: iraqi-baghdadi
       voice:
-        description: Voice
-        type: choice
-        options: [male, female]
-        default: male
+        description: ElevenLabs voice id (empty for the course's usual voice)
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -31,12 +30,11 @@ jobs:
         with:
           node-version: 22
       - name: Make the clips
-        run: node scripts/make-voice.mjs "$DIALECT" "$VOICE"
+        run: node scripts/make-voice.mjs "$DIALECT" --voice "$VOICE"
         env:
           DIALECT: ${{ inputs.dialect }}
           VOICE: ${{ inputs.voice }}
-          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       - name: Put them on the computer-voice branch
         if: ${{ !cancelled() }}
         run: |

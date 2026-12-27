@@ -31,7 +31,7 @@ for (const uid of dialect.units) {
 
   for (const lid of u.lessons) {
     const l = read(`${D}/units/${uid}/lessons/${lid}.json`);
-    const name = `Lesson ${u.order}.${u.lessons.indexOf(lid) + 1} ${l.title}`;
+    const name = `Lesson ${u.order}.${u.lessons.indexOf(lid) + 1} ${l.title.replace(/[<>:"/\\|?*]/g, "")}`; // Windows rejects these in file names
     lessonNames.push(name);
     l.teaches.forEach((id) => (taughtIn[id] = name));
     const counts = {};
