@@ -12,11 +12,9 @@ import { merge, isState } from '../src/lib/merge';
 import type { State } from '../src/lib/store';
 import { NAME_RE, MAX_PASSWORD, passwordProblem, hashPassword, checkPassword, DUMMY, makeCookie, clearCookie, cookieUser, allowed, signupAllowed, failed, sameOrigin, voterId, ipOf, type RateLimit, type UserRec } from './auth';
 
-export { PartyRoom } from './party';
-
 interface Stmt { bind(...v: unknown[]): Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown>; all<T = Record<string, unknown>>(): Promise<{ results: T[] }> }
 interface D1 { prepare(sql: string): Stmt; batch(s: Stmt[]): Promise<unknown> }
-interface Env { DB: D1; PARTY?: { idFromName(n: string): unknown; get(id: unknown): { fetch(r: Request): Promise<Response> } }; RESEND_API_KEY?: string; CONTACT_TO?: string; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; IP_AUTH_LIMIT?: RateLimit; API_LIMIT?: RateLimit; ASSETS?: { fetch(r: Request): Promise<Response> }; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string; REVIEW_PASSCODE?: string }
+interface Env { DB: D1; RESEND_API_KEY?: string; CONTACT_TO?: string; SESSION_SECRET?: string; LOGIN_LIMIT?: RateLimit; IP_AUTH_LIMIT?: RateLimit; API_LIMIT?: RateLimit; ASSETS?: { fetch(r: Request): Promise<Response> }; MAX_ACCOUNTS?: string; SIGNUPS_CLOSED?: string; REVIEW_PASSCODE?: string }
 
 const MAX_BODY = 1_500_000;
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -274,24 +272,6 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
   if (request.method !== 'GET' && !sameOrigin(request)) return json({ error: 'Cross-site request refused.' }, 403);
-  // Party quiz (/party/): POST makes a room and returns its code, GET ?room=CODE is that room's WebSocket, POST ?room=CODE is the same without a socket. No accounts, so it sits before the account checks.
-  if (route === 'GET /api/party' || route === 'POST /api/party') {
-    if (!env.PARTY || !sameOrigin(request)) return json({ error: 'Not found.' }, 404);
-    const playing = request.method === 'POST' && url.searchParams.has('room'); // a tap or an update by plain request: many more of these
-    const limit = playing ? env.API_LIMIT : env.IP_AUTH_LIMIT;
-    if (limit && !(await limit.limit({ key: `party:${ipOf(request)}` })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429);
-    const room = (code: string) => env.PARTY!.get(env.PARTY!.idFromName(`room:${code}`));
-    if (request.method === 'GET' || playing) {
-      const code = (url.searchParams.get('room') ?? '').toUpperCase();
-      return /^[A-Z]{4}$/.test(code) ? room(code).fetch(request) : json({ error: 'No room with that code.' }, 404);
-    }
-    const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ'; // no vowels, so codes don't spell words
-    for (let i = 0; i < 6; i++) {
-      const code = Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => LETTERS[n % LETTERS.length]).join('');
-      if ((await room(code).fetch(new Request(`${url.origin}/create`, { method: 'POST' }))).ok) return json({ code });
-    }
-    return json({ error: 'Could not make a room. Try again.' }, 503);
-  }
   if (!env.SESSION_SECRET || !env.DB) { console.error('accounts not configured: SESSION_SECRET or DB missing'); return json({ error: 'Accounts are not set up yet.' }, 503); }
   // General request limit: 600 a minute per address, loose because a classroom can share one address.
   if (env.API_LIMIT && !(await env.API_LIMIT.limit({ key: `ip:${ipOf(request)}` })).success) return json({ error: 'Too many requests. Wait a minute.' }, 429, { 'retry-after': '60' });
