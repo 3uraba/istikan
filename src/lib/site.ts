@@ -1,1 +1,1 @@
-export const POLICY_UPDATED = '15 December 2026';
+export const POLICY_UPDATED = '27 December 2026';

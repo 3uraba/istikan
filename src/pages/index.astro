@@ -13,11 +13,11 @@ const first = course[0].lessons[0];
 ---
 <Base tab="learn" wide>
   <script is:inline>
-    // First visit, no account, no progress and no choice made yet: show the welcome and log-in page first.
+    // First visit, no account, no progress and no choice made yet: go to the first-minute lesson.
     try {
       var st = JSON.parse(localStorage.getItem('istikan:v1') || 'null');
       var fresh = !st || (!Object.keys(st.cards || {}).length && !Object.keys(st.lessons || {}).length);
-      if (fresh && !localStorage.getItem('istikan:account') && localStorage.getItem('istikan:guest') !== '1') location.replace('/account/');
+      if (fresh && !localStorage.getItem('istikan:account') && localStorage.getItem('istikan:guest') !== '1') location.replace('/start/');
     } catch (e) {}
   </script>
   <div class="spread">

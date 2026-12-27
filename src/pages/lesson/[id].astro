@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Runner from '../../components/Runner.astro';
-import { lessonList, lessonUrl, units } from '../../lib/content';
+import { lessonList, lessonUrl, units, dialects } from '../../lib/content';
 
 export function getStaticPaths() {
   return lessonList.map(({ unit, lesson }, i) => ({ params: { id: lesson.id }, props: { unit, lesson, next: lessonList[i + 1]?.unit.dialect === unit.dialect ? lessonList[i + 1].lesson : undefined } }));
@@ -9,7 +9,10 @@ export function getStaticPaths() {
 const { unit, lesson, next } = Astro.props;
 // This unit's phrases plus earlier units', which later lessons may reuse.
 const bank = Object.fromEntries(units.filter((u) => u.dialect === unit.dialect && u.order <= unit.order).flatMap((u) => u.phrases).map((p) => [p.id, p]));
-const data = { steps: lesson.steps, bank, mode: 'lesson', lessonId: lesson.id, teaches: lesson.teaches, nextHref: next ? lessonUrl(next.id) : '/review/', nextLabel: next ? `Next: ${next.title.toLowerCase()}` : 'Go to review' };
+// The share picture shows a phrase this lesson taught, never one still waiting for a native speaker.
+const shown = lesson.teaches.map((id) => bank[id]).filter((p) => p && !p.check).at(-1);
+const share = shown && { phrase: shown, course: dialects.find((d) => d.id === unit.dialect)!.name, dialect: unit.dialect };
+const data = { steps: lesson.steps, bank, mode: 'lesson', lessonId: lesson.id, teaches: lesson.teaches, nextHref: next ? lessonUrl(next.id) : '/review/', nextLabel: next ? `Next: ${next.title.toLowerCase()}` : 'Go to review', share };
 ---
 <Base title={lesson.title} bare>
   <Runner title={`${unit.title}: ${lesson.title}`} />

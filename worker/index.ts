@@ -7,9 +7,11 @@
 // gated by the REVIEW_PASSCODE secret; read on that page or with `npm run verifications`.
 // report_votes(phrase, kind, answer, voter, day): one row per account per reported answer; voter is a one-way code
 // (voterId), so a report counts once per account without storing who sent it.
+// counts(day, event, dialect, n): anonymous daily totals (src/lib/events.ts), read with `npm run counts`. Nothing about the sender.
 // SESSION_SECRET (secret) signs the cookies. MAX_ACCOUNTS (text, default 1000) caps sign-ups; SIGNUPS_CLOSED=1 stops them.
 import { merge, isState } from '../src/lib/merge';
 import type { State } from '../src/lib/store';
+import { EVENTS } from '../src/lib/events';
 import { NAME_RE, MAX_PASSWORD, passwordProblem, hashPassword, checkPassword, DUMMY, makeCookie, clearCookie, cookieUser, allowed, signupAllowed, failed, sameOrigin, voterId, ipOf, type RateLimit, type UserRec } from './auth';
 
 interface Stmt { bind(...v: unknown[]): Stmt; first<T = Record<string, unknown>>(): Promise<T | null>; run(): Promise<unknown>; all<T = Record<string, unknown>>(): Promise<{ results: T[] }> }
@@ -30,6 +32,7 @@ const schema = (db: D1) => ready.get(db) ?? ready.set(db, db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS verifications (dialect TEXT NOT NULL, phrase TEXT NOT NULL, reviewer TEXT NOT NULL, verdict TEXT NOT NULL, note TEXT NOT NULL, shown TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (phrase, reviewer))'),
   db.prepare('CREATE TABLE IF NOT EXISTS reports (phrase TEXT NOT NULL, kind TEXT NOT NULL, answer TEXT NOT NULL, n INTEGER NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (phrase, kind, answer))'),
   db.prepare('CREATE TABLE IF NOT EXISTS report_votes (phrase TEXT NOT NULL, kind TEXT NOT NULL, answer TEXT NOT NULL, voter TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (phrase, kind, answer, voter))'),
+  db.prepare('CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, event TEXT NOT NULL, dialect TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, event, dialect))'),
   db.prepare('CREATE INDEX IF NOT EXISTS report_votes_voter_day ON report_votes (voter, day)'),
 ]).catch((e) => { ready.delete(db); throw e; })).get(db)!;
 
@@ -61,7 +64,7 @@ async function displayOf(db: D1, name: string): Promise<string> {
   return row?.display || name;
 }
 
-type Body = { email?: unknown; message?: unknown; website?: unknown; t?: unknown; name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown; passcode?: unknown; reviewer?: unknown; dialect?: unknown; answers?: unknown };
+type Body = { email?: unknown; message?: unknown; website?: unknown; t?: unknown; name?: unknown; password?: unknown; state?: unknown; display?: unknown; reports?: unknown; event?: unknown; passcode?: unknown; reviewer?: unknown; dialect?: unknown; answers?: unknown };
 const creds = (b: Body) => ({ name: String(b.name ?? '').trim().toLowerCase().slice(0, 40), password: String(b.password ?? '') });
 
 async function signup(request: Request, env: Env, b: Body) {
@@ -268,6 +271,15 @@ async function verify(request: Request, env: Env, b: Body, action: 'unlock' | 's
   return json({ ok: true, stored: ok.length });
 }
 
+const COUNT_DIALECTS = ['iraqi-baghdadi', 'saudi-najdi'];
+/** Adds one to a daily total. Only known events and courses, so the table can't grow past a few rows a day. */
+async function addCount(env: Env, b: Body) {
+  const event = String(b.event ?? ''), dialect = String(b.dialect ?? '');
+  if (!(EVENTS as readonly string[]).includes(event) || !COUNT_DIALECTS.includes(dialect)) return json({ error: 'Bad request.' }, 400);
+  await env.DB.prepare('INSERT INTO counts (day, event, dialect, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, event, dialect) DO UPDATE SET n = n + 1').bind(new Date().toISOString().slice(0, 10), event, dialect).run();
+  return json({ ok: true });
+}
+
 async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname.replace(/\/$/, '')}`;
@@ -288,6 +300,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
   if (route === 'POST /api/signup') return signup(request, env, b);
   if (route === 'POST /api/login') return login(request, env, b);
+  if (route === 'POST /api/count') return addCount(env, b);
   if (route === 'POST /api/contact') return contact(request, env, b);
   if (route === 'POST /api/verify/unlock') return verify(request, env, b, 'unlock');
   if (route === 'POST /api/verify/submit') return verify(request, env, b, 'submit');

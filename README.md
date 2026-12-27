@@ -144,7 +144,7 @@ content/iraqi-baghdadi/
 ```
 
 - Phrases marked `"check": true` still need a native speaker to confirm them, and `checkNote` says what's in doubt. The printable list is at `/check/`.
-- To add a recording, put the file in `content/iraqi-baghdadi/audio/` and set `"audio"` on the phrase. Its listening exercises then switch on.
+- To add a recording, put it in `content/<dialect>/audio/` named after the phrase's id, such as `shlonak.m4a`. It plays when the phrase is taught, and its listening exercises switch on. `/record/<dialect>/` is a printable list of every phrase and file name.
 - The format, the research behind it and the sources are in [docs/proposal.md](docs/proposal.md).
 
 ## Deploying

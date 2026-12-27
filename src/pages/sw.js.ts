@@ -1,8 +1,8 @@
 // Generates /sw.js at build time with the list of pages to keep offline.
-import { lessonList, lessonUrl, units } from '../lib/content';
+import { lessonList, lessonUrl, units, dialects } from '../lib/content';
 
 export function GET() {
-  const pages = ['/', '/review/', '/phrasebook/', '/settings/', '/check/', '/account/', '/known/', '/privacy/', ...lessonList.map(({ lesson }) => lessonUrl(lesson.id)), ...units.map((u) => `/checkpoint/${u.id}/`)];
+  const pages = ['/', '/start/', ...dialects.map((d) => `/start/${d.id}/`), '/review/', '/phrasebook/', '/settings/', '/check/', '/account/', '/known/', '/privacy/', ...lessonList.map(({ lesson }) => lessonUrl(lesson.id)), ...units.map((u) => `/checkpoint/${u.id}/`)];
   const version = `istikan-${Date.now()}`;
   const body = `// Offline support. Pages: network first, so updates arrive; fall back to cache when offline.
 // Built files under /_astro/ have hashed names, so they are cached forever.
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (e) => {
     let settled = false;
     const timer = setTimeout(() => fromCache().then((hit) => { if (!settled && hit) { settled = true; resolve(hit); } }), 3000);
     fetch(e.request).then((res) => {
-      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(key, copy)); }
+      if (res.status === 200) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(key, copy)); }
       if (!settled) { settled = true; clearTimeout(timer); resolve(res); }
     }).catch(() => fromCache().then((hit) => { if (!settled) { settled = true; clearTimeout(timer); resolve(hit || Response.error()); } }));
   }));

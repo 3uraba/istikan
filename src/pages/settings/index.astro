@@ -64,6 +64,7 @@ import { TARGETS } from '../../lib/progress';
       <p class="small muted" data-acct-guest>You're a guest: progress is saved only in this browser on this device, not to an account. Log in to keep it and use it on your other devices, or save a backup file.</p>
       <p class="small muted" data-acct-in hidden>Logged in as <strong data-acct-name></strong> (change your display name on the Account page). Progress is saved to your account and kept the same on every device you log in on.</p>
       <a class="btn btn--wide" href="/account/" data-acct-link>Log in or create an account</a>
+      <label class="choice"><input type="checkbox" name="count" /> <span>Send anonymous counts<br /><span class="xs muted">Adds one to daily totals such as "lessons finished". Never who you are or what you answered.</span></span></label>
       <p class="xs muted"><a href="/privacy/">Privacy policy</a> · <a href="/contact/">Contact</a></p>
       <div class="stack">
         <button class="btn btn--quiet btn--wide" type="button" data-export>Save a backup file</button>
@@ -81,6 +82,7 @@ import { TARGETS } from '../../lib/progress';
 <script>
   import { load, update, save, reset, applySettings, type Show } from '../../lib/store';
   import { accountName, accountDisplay } from '../../lib/account';
+  import { countingOff, setCounting } from '../../lib/count';
   import { getDialect, setDialect } from '../../lib/dialect';
   import { getTheme, setTheme, type Theme } from '../../lib/theme';
   import { installWay, howTo, promptInstall, onInstallChange } from '../../lib/install';
@@ -121,6 +123,9 @@ import { TARGETS } from '../../lib/progress';
   const heron = document.querySelector<HTMLInputElement>('input[name=heron]')!;
   heron.checked = s.settings.heron;
   heron.addEventListener('change', () => { update((x) => { x.settings.heron = heron.checked; }); const h = document.querySelector<HTMLElement>('[data-heron]'); if (h && !heron.checked) h.hidden = true; });
+  const cnt = document.querySelector<HTMLInputElement>('input[name=count]')!;
+  cnt.checked = !countingOff();
+  cnt.addEventListener('change', () => setCounting(cnt.checked));
   const pk = document.querySelector<HTMLInputElement>('input[name=phoneKeyboard]')!;
   pk.checked = s.settings.phoneKeyboard;
   pk.addEventListener('change', () => update((x) => { x.settings.phoneKeyboard = pk.checked; }));

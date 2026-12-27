@@ -1,0 +1,35 @@
+---
+// The first minute itself. Nothing is scheduled for review; the answers count towards today's glass.
+import Base from '../../layouts/Base.astro';
+import Runner from '../../components/Runner.astro';
+import { dialects, units, lessonUrl } from '../../lib/content';
+import { FIRST } from '../../lib/first';
+export function getStaticPaths() { return dialects.map((d) => ({ params: { dialect: d.id }, props: { d } })); }
+const { d } = Astro.props;
+const unit = units.find((u) => u.dialect === d.id)!;
+const first = FIRST[d.id];
+const bank = Object.fromEntries(unit.phrases.filter((p) => !p.check).map((p) => [p.id, p]));
+const lesson = unit.lessonData[0];
+const data = { steps: first.steps, bank, mode: 'practice', nextHref: lessonUrl(lesson.id), nextLabel: 'Start lesson 1', share: { phrase: bank[first.share], course: d.name, dialect: d.id }, can: first.can };
+---
+<Base title={`${d.name} in a minute`} description={`Try spoken ${d.name}: three phrases in one minute, free, with no account.`} bare>
+  <Runner title={`${d.name} in a minute`} />
+  <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+</Base>
+<script>
+  import { run } from '../../scripts/runner';
+  import { load } from '../../lib/store';
+  import { setDialect } from '../../lib/dialect';
+  import { accountName, chooseGuest } from '../../lib/account';
+  import { count } from '../../lib/count';
+  const { can, ...o } = JSON.parse(document.getElementById('data')!.textContent!);
+  const s = load();
+  // A link must not switch the course of someone who is already learning.
+  if (!Object.keys(s.lessons).length && !Object.keys(s.cards).length) setDialect(o.share.dialect);
+  if (!accountName()) chooseGuest();
+  count('start-opened', { once: true, dialect: o.share.dialect });
+  run({ ...o, onFinish: () => {
+    count('start-finished', { once: true, dialect: o.share.dialect });
+    return { title: 'Your first conversation', lines: [can], nextHref: o.nextHref, nextLabel: o.nextLabel, links: accountName() ? [] : [{ href: '/account/#signup', label: 'Make a free account to keep your progress' }] };
+  } });
+</script>

@@ -1,0 +1,37 @@
+---
+// The first page a new visitor sees: pick a kind of Arabic and go straight into a one-minute lesson (first.ts).
+// Accounts come afterwards. Adverts and bios can skip this page and link to /start/<dialect>/.
+import Base from '../../layouts/Base.astro';
+import { dialects } from '../../lib/content';
+const place: Record<string, string> = { 'iraqi-baghdadi': 'As spoken in Baghdad', 'saudi-najdi': 'As spoken in Riyadh' };
+---
+<Base bare>
+  <main class="wrap"><div class="page start">
+    <p class="start__brand">Isti<em>kan</em> <span class="ar" lang="ar">استكان</span></p>
+    <div class="stack">
+      <h1 class="start__title">Learn the Arabic people <em>actually speak</em></h1>
+      <p class="start__lede">Try it now: three phrases, one minute, no account.</p>
+    </div>
+    <div class="start__pick">
+      {dialects.map((d) => (
+        <a class="opt start__opt" href={`/start/${d.id}/`}><span class="h-l">{d.name}</span><span class="small muted">{place[d.id] ?? d.variety}</span></a>
+      ))}
+    </div>
+    <p class="small muted">Free, with no adverts. <a href="/account/">Log in</a> or <a href="/" data-look>look around first</a>.</p>
+  </div></main>
+</Base>
+<script>
+  import { chooseGuest } from '../../lib/account';
+  document.querySelector('[data-look]')!.addEventListener('click', () => chooseGuest());
+</script>
+<style>
+  .start { display: grid; gap: var(--s-5); padding-block: var(--s-5); }
+  .start__brand { font-family: var(--display); font-size: var(--t-l); font-weight: var(--w-display); }
+  .start__brand em { font-style: italic; font-weight: var(--w-accent); color: var(--accent); }
+  .start__brand .ar { font-size: var(--t-ar-s); color: var(--muted); }
+  .start__title { font-family: var(--display); font-size: var(--t-display); font-weight: var(--w-display); line-height: var(--lh-snug); font-variation-settings: 'SOFT' 100; }
+  .start__title em { font-style: italic; font-weight: var(--w-accent); color: var(--accent); }
+  .start__lede { font-size: var(--t-m); }
+  .start__pick { display: grid; gap: var(--s-3); }
+  .start__opt { display: grid; justify-content: start; gap: var(--s-1); text-decoration: none; }
+</style>

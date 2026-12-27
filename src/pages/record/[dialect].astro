@@ -1,0 +1,45 @@
+---
+// Recording list for a native speaker: every phrase in one dialect with the file name to save it under. Not linked
+// from the app. A file dropped into content/<dialect>/audio/ under that name is picked up by itself (content.ts).
+import Base from '../../layouts/Base.astro';
+import { units, dialects } from '../../lib/content';
+export function getStaticPaths() { return dialects.map((d) => ({ params: { dialect: d.id }, props: { d } })); }
+const { d } = Astro.props;
+const mine = units.filter((u) => u.dialect === d.id);
+const all = mine.flatMap((u) => u.phrases);
+const left = all.filter((p) => !p.audio).length;
+---
+<Base title={`Record the ${d.short} phrases`} bare noindex>
+  <main class="wrap"><div class="page stack-l rec">
+    <header class="stack">
+      <h1 class="h-xl">Record the {d.name} phrases</h1>
+      <p>{all.length} phrases, {left} still to record. Check them first on the <a href={`/verify/${d.id}/`}>questionnaire</a>, so nothing wrong gets recorded.</p>
+      <ul class="stack-s small">
+        <li>Say each phrase once, at normal speed, the way you would to a friend. Don't slow down or make it formal.</li>
+        <li>Quiet room, phone about a hand's width from your mouth. Leave half a second of silence at each end.</li>
+        <li>One file per phrase, saved under the name shown. m4a, mp3 or wav are all fine.</li>
+      </ul>
+      <p class="noprint"><button class="btn btn--quiet" type="button" onclick="print()">Print this list</button></p>
+    </header>
+    {mine.map((u) => (
+      <section class="stack">
+        <h2 class="h-l">{u.title}</h2>
+        <ol class="rows rec__list">
+          {u.phrases.map((p) => (
+            <li class="rec__item">
+              <p class="ar rec__ar" lang="ar" dir="rtl">{p.ar}</p>
+              <p class="small">{p.arabizi} <span class="muted">· {p.en}</span></p>
+              <p class="spec">{p.id}.m4a{p.audio ? ' · recorded' : ''}{p.check ? ' · check first' : ''}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div></main>
+</Base>
+<style>
+  .rec { padding-block: var(--s-5); }
+  .rec__list { list-style: none; padding: 0; }
+  .rec__item { padding-block: var(--s-3); border-bottom: var(--hair) solid var(--line); break-inside: avoid; }
+  .rec__ar { font-size: var(--t-ar-m); }
+</style>

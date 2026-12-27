@@ -165,6 +165,17 @@ describe('accounts worker', () => {
     expect((await call('/api/signup', { t: 5000, website: '', name: 'person', password: 'tea glass river' })).status).toBe(200);
   });
 
+  it('counts add up per day, event and course, store nothing else, and refuse anything unknown', async () => {
+    for (let i = 0; i < 3; i++) expect((await call('/api/count', { event: 'start-opened', dialect: 'iraqi-baghdadi' })).status).toBe(200);
+    await call('/api/count', { event: 'start-opened', dialect: 'saudi-najdi', name: 'sami' });
+    expect((await call('/api/count', { event: 'made-up', dialect: 'iraqi-baghdadi' })).status).toBe(400);
+    expect((await call('/api/count', { event: 'start-opened', dialect: 'x' })).status).toBe(400);
+    expect((await call('/api/count', { event: 'start-opened', dialect: 'iraqi-baghdadi' }, '', 'https://evil.test')).status).toBe(403);
+    const { results } = await env.DB.prepare('SELECT * FROM counts ORDER BY dialect').all();
+    const day = new Date().toISOString().slice(0, 10);
+    expect(results.map((r: object) => ({ ...r }))).toEqual([{ day, event: 'start-opened', dialect: 'iraqi-baghdadi', n: 3 }, { day, event: 'start-opened', dialect: 'saudi-najdi', n: 1 }]);
+  });
+
   it('contact form: stores the message, emails it, and refuses bots and junk', async () => {
     const sent: { url: string; body: Record<string, unknown> }[] = [];
     vi.stubGlobal('fetch', async (url: string, init: { body: string }) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response('{}', { status: 200 }); });

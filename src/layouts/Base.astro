@@ -1,8 +1,11 @@
 ---
 import '../styles/app.css';
 import Heron from '../components/Heron.astro';
-interface Props { title?: string; tab?: 'learn' | 'review' | 'phrases' | 'settings'; bare?: boolean; wide?: boolean }
-const { title, tab, bare = false, wide = false } = Astro.props;
+interface Props { title?: string; tab?: 'learn' | 'review' | 'phrases' | 'settings'; bare?: boolean; wide?: boolean; description?: string; noindex?: boolean }
+const { title, tab, bare = false, wide = false, noindex = false, description = 'Short lessons in spoken Arabic (Iraqi and Saudi), in Arabic script, Arabizi and English.' } = Astro.props;
+const full = title ? `${title} · Istikan` : 'Istikan · spoken Arabic';
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
 const tabs = [
   { id: 'learn', href: '/', label: 'Learn' },
   { id: 'review', href: '/review/', label: 'Review' },
@@ -15,8 +18,20 @@ const tabs = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title ? `${title} · Istikan` : 'Istikan · spoken Arabic'}</title>
-    <meta name="description" content="Short lessons in spoken Arabic (Iraqi and Saudi), in Arabic script, Arabizi and English." />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Istikan" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Istikan: learn the Arabic people actually speak" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f6efe1" media="(prefers-color-scheme: light)" data-tc="light" /><!-- check-style-ignore: browser chrome needs a literal colour (tokens --paper) -->
     <meta name="theme-color" content="#1d1915" media="(prefers-color-scheme: dark)" data-tc="dark" /><!-- check-style-ignore: browser chrome needs a literal colour (tokens --paper) -->
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -61,10 +76,12 @@ const tabs = [
   import { streak } from '../lib/progress';
   import { startHeron } from '../scripts/heron';
   import { startSync } from '../lib/account';
+  import { countReturn } from '../lib/count';
   const el = document.querySelector('[data-streak]');
   const n = streak(load().days).days;
   if (el && n > 0) el.textContent = `${n} day${n === 1 ? '' : 's'} in a row`;
   askPersist();
   startHeron();
   startSync();
+  countReturn();
 </script>

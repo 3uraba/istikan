@@ -1,5 +1,5 @@
 ---
-// Native-speaker questionnaire: the phrases marked `check` for one dialect, each ticked correct or incorrect,
+// Native-speaker questionnaire: every phrase in one dialect, the ones marked `check` first, each ticked correct or incorrect,
 // with a note when incorrect. Locked by the REVIEW_PASSCODE secret (checked by the Worker, never in this page).
 // Answers go to D1 `verifications`; anyone with the passcode can see what has been sent so far.
 import Base from '../../layouts/Base.astro';
@@ -10,15 +10,18 @@ export function getStaticPaths() {
 }
 const { dialect } = Astro.params;
 const d = dialects.find((x) => x.id === dialect)!;
-const groups = units.filter((u) => u.dialect === d.id).map((u) => ({ u, flagged: u.phrases.filter((p) => p.check) })).filter((g) => g.flagged.length);
-const total = groups.reduce((n, g) => n + g.flagged.length, 0);
+const mine = units.filter((u) => u.dialect === d.id);
+const pick = (check: boolean) => mine.map((u) => ({ title: check ? `Least sure: ${u.title}` : u.title, list: u.phrases.filter((p) => p.check === check) })).filter((g) => g.list.length);
+const groups = [...pick(true), ...pick(false)];
+const total = groups.reduce((n, g) => n + g.list.length, 0);
+const unsure = mine.reduce((n, u) => n + u.phrases.filter((p) => p.check).length, 0);
 ---
-<Base title={`Check the ${d.short} phrases`} bare>
+<Base title={`Check the ${d.short} phrases`} bare noindex>
   <main class="wrap"><div class="page stack-l vf" data-vf data-dialect={d.id} data-total={total}>
     <header class="stack">
       <p class="vf__brand">Isti<em>kan</em></p>
       <h1 class="h-xl">Check the {d.name} phrases</h1>
-      <p>Istikan is a small app for learning spoken {d.name}, {d.variety}. Its phrases were written with an AI tool, not by a native speaker. These {total} are the ones we are least sure of, and each comes with a question. Thank you for checking them.</p>
+      <p>Istikan is a small app for learning spoken {d.name}, {d.variety}. Its phrases were written with an AI tool, not by a native speaker. There are {total}. The first {unsure} are the ones we are least sure of, and each comes with a question, so if you are short of time, do those. Thank you for checking them.</p>
     </header>
 
     <form class="stack" data-gate novalidate>
@@ -37,17 +40,17 @@ const total = groups.reduce((n, g) => n + g.flagged.length, 0);
         <p>For each phrase, tick <strong>Correct</strong> if it is right and natural in {d.variety} speech, spelling included. Tick <strong>Incorrect</strong> if anything is off, and write what is wrong and how you would say it. Your answers are kept on this device as you go, so you can stop and come back.</p>
         <p class="spec vf__count" aria-live="polite" data-count>0 of {total} done</p>
       </div>
-      {groups.map(({ u, flagged }) => (
+      {groups.map(({ title, list }) => (
         <section class="stack">
-          <h2 class="h-l">{u.title}</h2>
+          <h2 class="h-l">{title}</h2>
           <ol class="rows vf__list">
-            {flagged.map((p) => (
+            {list.map((p) => (
               <li class="vf__item stack" data-id={p.id} data-shown={`${p.ar} ${p.arabizi}`}>
                 <p class="ar vf__ar" lang="ar" dir="rtl">{p.ar}</p>
                 <p><span class="vf__arabizi">{p.arabizi}</span> <span class="muted">· {p.en}</span></p>
                 {p.forms.f && <p class="small muted">To a woman or said by a woman: <span class="ar vf__form" lang="ar" dir="rtl">{p.forms.f.ar}</span> {p.forms.f.arabizi}</p>}
                 {p.use && <p class="small muted">Used for: {p.use}</p>}
-                <p class="small vf__q">{p.checkNote}</p>
+                {p.checkNote && <p class="small vf__q">{p.checkNote}</p>}
                 <fieldset class="vf__choices">
                   <legend class="xs muted vf__legend">Is it right?</legend>
                   <label class="vf__choice"><input type="radio" name={`v-${p.id}`} value="right" /> Correct</label>

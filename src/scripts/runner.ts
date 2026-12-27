@@ -6,6 +6,8 @@ import { review, isDue } from '../lib/srs';
 import { streak, dayKey } from '../lib/progress';
 import { sendReport, flushReports } from '../lib/report';
 import { accountName } from '../lib/account';
+import { count } from '../lib/count';
+import { shareButton, type ShareInfo } from './share';
 import { installWay, howTo, promptInstall, snoozed } from '../lib/install';
 
 type Opts = {
@@ -16,6 +18,8 @@ type Opts = {
   teaches?: string[];
   nextHref: string;
   nextLabel: string;
+  /** A phrase to offer as a picture on the done screen. */
+  share?: ShareInfo;
   /** Checkpoints: called once at the end with every phrase's first-try result; returns what the done screen says. */
   onFinish?: (r: { firstTry: Map<string, boolean>; right: number; total: number }) => { title: string; lines: string[]; nextHref: string; nextLabel: string; links?: { href: string; label: string }[] };
 };
@@ -62,7 +66,9 @@ function audioBtn(p: Phrase) {
   if (!p.audio) return null;
   const a = new Audio(audioUrl(p));
   const b = h('button', { class: 'btn btn--quiet', type: 'button' }, 'Play');
-  b.addEventListener('click', () => { a.currentTime = 0; void a.play(); });
+  const play = () => { a.currentTime = 0; a.play().catch(() => {}); };
+  b.addEventListener('click', play);
+  play(); // heard as soon as it's shown; browsers that block sound before the first tap leave the button
   return b;
 }
 
@@ -111,6 +117,7 @@ export function run(o: Opts) {
     }
     if (!first) return makeRight;
     scored++; if (right) scoredRight++;
+    if (!Object.keys(state.days).length) count('first-answer', { once: true });
     const before = state.days[dayKey()]?.n ?? 0;
     state = update((s) => {
       countAnswer(s, right);
@@ -423,6 +430,7 @@ export function run(o: Opts) {
         s.lessons[o.lessonId] = { done: Date.now(), firstTry: scoredRight, total };
       }
     });
+    if (o.mode === 'lesson') { count('lesson-finished'); if (newcomer) count('first-lesson-finished', { once: true }); }
     const cp = o.onFinish?.({ firstTry, right: scoredRight, total });
     if (cp) state = load();
     const today = state.days[dayKey()]?.n ?? 0;
@@ -439,6 +447,7 @@ export function run(o: Opts) {
       added ? h('p', { class: 'muted small' }, `${added} new phrases will come back for review tomorrow.`) : null,
       h('p', { class: 'muted small' }, today >= target ? `Today's target done: ${today} answers.` : `${today} of ${target} answers today.`),
       h('p', { class: 'muted small' }, `${st} day${st === 1 ? '' : 's'} in a row.`),
+      o.share ? shareButton(o.share) : null,
       installNudge()));
     footer.className = 'footer';
     const go = h('a', { class: 'btn btn--accent btn--wide', href: cp?.nextHref ?? o.nextHref }, cp?.nextLabel ?? o.nextLabel);
@@ -478,6 +487,8 @@ export function run(o: Opts) {
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
 
+  const newcomer = o.mode === 'lesson' && !Object.keys(state.lessons).length;
+  if (newcomer) count('first-lesson-started', { once: true });
   void flushReports();
   next();
 }

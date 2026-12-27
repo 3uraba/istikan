@@ -156,6 +156,11 @@ for (const dialect of fs.readdirSync(ROOT)) {
     for (const id of bank.keys()) if (!taught.has(id)) err(pfile, `"${id}" is never taught in any lesson`);
     for (const [id, ph] of bank) prior.set(id, ph);
   }
+  // Recordings are matched to phrases by file name (src/lib/content.ts), so a name that matches nothing would be silently unused.
+  if (fs.existsSync(audioDir)) for (const f of fs.readdirSync(audioDir)) {
+    if (f.startsWith('.')) continue;
+    if (!prior.has(path.parse(f).name) && ![...prior.values()].some((p) => p.audio === f)) err(path.join(audioDir, f), 'no phrase has this id; rename it to <phrase id>.m4a (see /record/)');
+  }
 }
 
 if (errors.length) {
